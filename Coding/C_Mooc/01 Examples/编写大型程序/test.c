@@ -2,6 +2,12 @@
 
 #include<stdio.h>
 
+/* Select one complete experiment. Reference fragments are labelled in place. */
+#ifndef COURSE_EXAMPLE
+#define COURSE_EXAMPLE 1
+#endif
+
+#if COURSE_EXAMPLE == 1 /* global state */
 //全局变量
 
 int f(void);
@@ -27,6 +33,9 @@ int f(void) {
 	return gAll;
 }
 
+#endif
+
+#if 0 /* Reference excerpts: independent declarations, diagnostics or invalid operations. */
 int gAll = 12;
 int g = gAll;
 
@@ -43,6 +52,9 @@ int main(void) {
 	return 0;
 }
 
+#endif
+
+#if COURSE_EXAMPLE == 2 /* shadowing */
 int f(void);
 
 int gAll = 12;
@@ -69,6 +81,9 @@ int f(void) {
 	return gAll;
 }
 
+#endif
+
+#if COURSE_EXAMPLE == 3 /* static local */
 int f(void);
 
 int main(void) {
@@ -90,6 +105,9 @@ int f(void) {
 	return All;
 }
 
+#endif
+
+#if COURSE_EXAMPLE == 4 /* object addresses */
 int f(void);
 
 int gAll = 12;
@@ -110,14 +128,17 @@ int f(void) {
 	int b = 0;
 	static int All = 1;
 
-	printf("&All :  %p\n", &All);
-	printf("&gAll:  %p\n", &gAll);
-	printf("&a :    %p\n", &a);
-	printf("&b :    %p\n", &b);
+	printf("&All :  %p\n", (void *)&All);
+	printf("&gAll:  %p\n", (void *)&gAll);
+	printf("&a :    %p\n", (void *)&a);
+	printf("&b :    %p\n", (void *)&b);
 
 	return All;
 }
 
+#endif
+
+#if 0 /* Reference excerpts: independent declarations, diagnostics or invalid operations. */
 int* f(void);
 void g(void);
 
@@ -148,6 +169,9 @@ void g(void) {
 
 编译预处理 与 宏
 
+#endif
+
+#if COURSE_EXAMPLE == 5 /* named constant */
 #include<stdio.h>
 
 const double PI = 3.14159;
@@ -158,6 +182,9 @@ int main(void) {
 	return 0;
 }
 
+#endif
+
+#if COURSE_EXAMPLE == 6 /* macro constant */
 #include<stdio.h>
 
 #define PI  3.14159
@@ -169,6 +196,9 @@ int main(void) {
 	return 0;
 }
 
+#endif
+
+#if COURSE_EXAMPLE == 7 /* source location */
 int main(void) {
 
 	printf("%s : %d\n", __FILE__, __LINE__);
@@ -177,6 +207,9 @@ int main(void) {
 	return 0;
 }
 
+#endif
+
+#if COURSE_EXAMPLE == 8 /* cube */
 #define cube(x) ((x) * (x) * (x))
 
 int main(void) {
@@ -185,6 +218,9 @@ int main(void) {
 	return 0;
 }
 
+#endif
+
+#if COURSE_EXAMPLE == 9 /* macro precedence */
 #define ERROR1(x) (x * 57)
 #define ERROR2(x) (x) * 57
 
@@ -197,6 +233,9 @@ int main(void) {
 	return 0;
 }
 
+#endif
+
+#if 0 /* Reference excerpts: independent declarations, diagnostics or invalid operations. */
 #define PRETTY_PRINT(msg) printf(msg);
 
 int main(void) {
@@ -231,4 +270,8 @@ int main(void) {
 
 大程序结构
 
+#endif
 
+#if COURSE_EXAMPLE < 1 || COURSE_EXAMPLE > 9
+#error Unknown course example number
+#endif

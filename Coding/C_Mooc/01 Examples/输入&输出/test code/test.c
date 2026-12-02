@@ -1,5 +1,11 @@
 #include<stdio.h>
 
+/* Select one complete experiment. Reference fragments are labelled in place. */
+#ifndef COURSE_EXAMPLE
+#define COURSE_EXAMPLE 1
+#endif
+
+#if COURSE_EXAMPLE == 1 /* integer width */
 int main(void) {
 
 	printf("%+09d\n", 123);
@@ -7,6 +13,9 @@ int main(void) {
 	return 0;
 }
 
+#endif
+
+#if COURSE_EXAMPLE == 2 /* float width */
 int main(void) {
 
 	printf("%+09.2f\n", 12.3);
@@ -14,6 +23,9 @@ int main(void) {
 	return 0;
 }
 
+#endif
+
+#if COURSE_EXAMPLE == 3 /* dynamic width */
 int main(void) {
 
 	int len = 5;
@@ -23,6 +35,9 @@ int main(void) {
 	return 0;
 }
 
+#endif
+
+#if COURSE_EXAMPLE == 4 /* length modifiers */
 int main(void) {
 
 	printf("%hhd\n", (char)12345);//当作 1 个字节输出
@@ -30,6 +45,9 @@ int main(void) {
 	return 0;
 }
 
+#endif
+
+#if COURSE_EXAMPLE == 5 /* characters written */
 int main() {
 
 	int num;
@@ -39,6 +57,9 @@ int main() {
 	return 0;
 }
 
+#endif
+
+#if COURSE_EXAMPLE == 6 /* discard field */
 int main() {
 
 	int num;
@@ -48,6 +69,9 @@ int main() {
 	return 0;
 }
 
+#endif
+
+#if COURSE_EXAMPLE == 7 /* read float */
 int main(void) {
 	
 	float x;
@@ -57,6 +81,9 @@ int main(void) {
 	return 0;
 }
 
+#endif
+
+#if COURSE_EXAMPLE == 8 /* io counts */
 int main(void) {
 
 	int num = 0;
@@ -70,7 +97,9 @@ int main(void) {
 	return 0;
 }
 
+#endif
 
+#if 0 /* Reference excerpts: independent declarations, diagnostics or invalid operations. */
 FILE* fp = fopen("file", "r");
 
 if (fp) {
@@ -193,3 +222,9 @@ void read(FILE* fp, int index) {
 		printf("\t年龄：%d\n", stu.age);
 	}
 }
+
+#endif
+
+#if COURSE_EXAMPLE < 1 || COURSE_EXAMPLE > 8
+#error Unknown course example number
+#endif

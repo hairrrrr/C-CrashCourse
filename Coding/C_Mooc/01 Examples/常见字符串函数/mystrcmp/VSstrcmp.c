@@ -12,7 +12,7 @@ int mystrcmp(char* str1, char* str2) {
 
 
 //原版在这里
-int __cdecl strcmp(
+static int reference_strcmp(
 	const char* src,
 	const char* dst
 )

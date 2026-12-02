@@ -20,7 +20,8 @@ int main(void) {
 		printf("A new number has been chosen.\n");
 		read_guesses();
 		printf("Play again?(Y/N)");
-		scanf(" %c", &command);// 注意 %c 前的空格，这很重要
+		if (scanf(" %c", &command) != 1)
+			break;// 注意 %c 前的空格，这很重要
 		printf("\n");
 	} while (command == 'y' || command == 'Y');
 
@@ -59,7 +60,8 @@ void read_guesses() {
 
 	for (;;) {
 		printf("Enter guess: ");
-		scanf("%d", &guess);
+		if (scanf("%d", &guess) != 1)
+			return;
 		count++;
 		if (guess > secret_number) {
 			printf("Too high; try again\n");
@@ -72,3 +74,4 @@ void read_guesses() {
 			return;
 		}
 	}
+}

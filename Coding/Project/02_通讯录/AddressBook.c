@@ -1,5 +1,6 @@
 #define _CRT_SECURE_NO_WARNINGS
 
+#include <errno.h>
 #include"AddressBook.h"
 
 #define PRIVATE static

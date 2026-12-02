@@ -16,7 +16,7 @@
 #define COL 3
 
 void printArr(int arr[ROW][COL]);
-int searchYangMatri(int arr[ROW][COL], int row, int col, int target, int position[2]);
+int searchYangMatrix(int arr[ROW][COL], int row, int col, int target, int position[2]);
 
 int main(void) {
 
@@ -64,7 +64,7 @@ int searchYangMatrix(int arr[ROW][COL], int row, int col, int target, int positi
 	int i = 0;
 	int j = col - 1;
 
-	while (i < ROW && j >= 0) {
+	while (i < row && j >= 0) {
 
 		//如果目标数比右上角的数大，则去掉这一行（因为右上角的数是这一行中最大的）
 		if (target > arr[i][j])

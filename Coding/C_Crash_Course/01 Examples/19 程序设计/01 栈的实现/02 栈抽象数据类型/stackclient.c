@@ -1,14 +1,23 @@
 #define _CRT_SECURE_NO_WARNINGS 1
 
 #include<stdio.h>
-#include"stackADT.h"
+#if defined(COURSE_STACK_DYNAMIC)
+#include "stackADT3.h"
+#define NEW_STACK() create(8)
+#elif defined(COURSE_STACK_LINKED)
+#include "stackADT4.h"
+#define NEW_STACK() create()
+#else
+#include "stackADT.h"
+#define NEW_STACK() create()
+#endif
 
 int main(void) {
 
 	Stack s1, s2;
 
-	s1 = create();
-	s2 = create();
+	s1 = NEW_STACK();
+	s2 = NEW_STACK();
 
 	push(s1, 1);
 	push(s1, 2);

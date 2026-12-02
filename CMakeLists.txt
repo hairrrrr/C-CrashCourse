@@ -1,0 +1,168 @@
+cmake_minimum_required(VERSION 3.16)
+project(CCrashCourse LANGUAGES C)
+
+set(CMAKE_C_STANDARD 11)
+set(CMAKE_C_STANDARD_REQUIRED ON)
+set(CMAKE_C_EXTENSIONS OFF)
+set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+
+# Some MinGW assemblers open object filenames in the active Windows code page.
+# Keep their output paths ASCII while preprocessing the original source in place.
+function(course_sources out target)
+    if(WIN32 AND CMAKE_C_COMPILER_ID STREQUAL "GNU")
+        set(units "")
+        foreach(source IN LISTS ARGN)
+            get_filename_component(name "${source}" NAME)
+            get_filename_component(original "${source}" ABSOLUTE)
+            set(unit "${CMAKE_CURRENT_BINARY_DIR}/units/${target}/${name}")
+            file(GENERATE OUTPUT "${unit}" CONTENT "#include \"${original}\"\n")
+            list(APPEND units "${unit}")
+        endforeach()
+        set(${out} "${units}" PARENT_SCOPE)
+    else()
+        set(${out} "${ARGN}" PARENT_SCOPE)
+    endif()
+endfunction()
+
+function(course_executable target)
+    course_sources(units "${target}" ${ARGN})
+    add_executable(${target} ${units})
+endfunction()
+
+function(course_library target)
+    course_sources(units "${target}" ${ARGN})
+    add_library(${target} STATIC ${units})
+endfunction()
+
+set(lessons "Coding/C_Crash_Course/01 Examples")
+set(guess "${lessons}/10 程序结构/01 猜数")
+course_executable(guess_global "${guess}/global_variable.c")
+course_executable(guess_local "${guess}/no_global_variable.c")
+
+set(formatter "${lessons}/15 编写大型程序/01 文本格式化")
+course_executable(justify "${formatter}/justify.c" "${formatter}/word.c" "${formatter}/line.c")
+
+# A directory may have multiple independent implementations of an exercise.
+set(exercises "Coding/Advanced_C/02 Exercises")
+course_executable(pascal_table     "${exercises}/01/01 打印杨辉三角/test1.c")
+course_executable(pascal_rows      "${exercises}/01/01 打印杨辉三角/test2.c")
+course_executable(rotation_check   "${exercises}/01/02 字符串旋转/test1.c")
+course_executable(rotate_string    "${exercises}/01/03 字符串左旋/test1.c")
+course_executable(matrix_lookup    "${exercises}/01/04 杨氏矩阵/test1.c")
+course_executable(sort_demo        "${exercises}/01/05 qsort实现/test1.c")
+course_executable(logic_suspects   "${exercises}/01/06 猜凶手/test1.c")
+course_executable(logic_ranks      "${exercises}/01/07 猜名次/test1.c")
+course_executable(atoi_basic       "${exercises}/02/01 实现atoi/MyAtoi.c")
+course_executable(atoi_checked     "${exercises}/02/01 实现atoi/MyAtoi2.c")
+course_executable(bounded_append   "${exercises}/02/02 strncpy & strncat/MyStrncat.c")
+course_executable(bounded_copy     "${exercises}/02/02 strncpy & strncat/MyStrncpy.c")
+course_executable(unpaired_numbers "${exercises}/02/03 单身狗问题/SingleDog.c")
+course_executable(integer_average  "${exercises}/02/04 两数平均值/main.c")
+course_executable(rotate_reversal  "${exercises}/02/05 字符串左旋问题/StringLeftRotate.c")
+
+course_executable(ledger        "${lessons}/06 循环/01 账簿计算/main.c")
+course_executable(interest      "${lessons}/08 数组/01 计算利息/main.c")
+course_executable(deal_cards    "${lessons}/08 数组/02 发牌/main.c")
+course_executable(prime         "${lessons}/09 函数/01 判定素数/main.c")
+course_executable(poker_hand    "${lessons}/10 程序结构/02 手牌分类/main.c")
+course_executable(minmax        "${lessons}/11 指针/01 数组的最大元素和最小元素/main.c")
+course_library(read_line "${lessons}/13 字符串/01 设计字符串读取函数/read_line.c")
+course_executable(reminders     "${lessons}/13 字符串/02 显示一个月的提醒列表/remind.c")
+course_executable(planets       "${lessons}/13 字符串/03 核对行星名字/planets.c")
+set(parts "${lessons}/16 结构&联合&枚举/01 维护零件数据库")
+course_library(parts_input "${parts}/readline.c")
+target_include_directories(parts_input PUBLIC "${parts}")
+course_executable(inventory "${parts}/inventory.c")
+target_link_libraries(inventory PRIVATE parts_input)
+course_executable(reminders_heap "${lessons}/17 指针的高级应用/01 显示一个月的提醒列表/reminder.c")
+course_executable(inventory_list "${lessons}/17 指针的高级应用/02 维护零件数据库（链表）/inventory2.c")
+target_link_libraries(inventory_list PRIVATE parts_input)
+
+set(stacks "${lessons}/19 程序设计/01 栈的实现")
+course_library(stack_array "${stacks}/01 栈模块/array_stack.c")
+course_library(stack_list "${stacks}/01 栈模块/linkedlist_stack.c")
+set(adt "${stacks}/02 栈抽象数据类型")
+course_executable(stack_fixed "${adt}/stackclient.c" "${adt}/01 定长数组实现/stackADT.c")
+target_include_directories(stack_fixed PRIVATE "${adt}/01 定长数组实现")
+course_executable(stack_dynamic "${adt}/stackclient.c" "${adt}/02 动态数组实现/stackADT3.c")
+target_include_directories(stack_dynamic PRIVATE "${adt}/02 动态数组实现")
+target_compile_definitions(stack_dynamic PRIVATE COURSE_STACK_DYNAMIC)
+course_executable(stack_linked "${adt}/stackclient.c" "${adt}/03 链表实现/stackADT4.c")
+target_include_directories(stack_linked PRIVATE "${adt}/03 链表实现")
+target_compile_definitions(stack_linked PRIVATE COURSE_STACK_LINKED)
+course_executable(stack_final "${adt}/04 最终形态/stackclient.c" "${adt}/04 最终形态/final_stackADT.c")
+
+set(io "${lessons}/22 输入&输出")
+course_executable(xor_stream   "${lessons}/20 底层程序设计/01 XOR加密/xor.c")
+course_executable(object_bytes "${lessons}/20 底层程序设计/02 查看内存单元/view_memory.c")
+course_executable(file_open    "${io}/01 fopen 使用框架/frame.c")
+course_executable(can_open     "${io}/02 检查文件是否可以打开/canopen.c")
+course_executable(copy_file    "${io}/03 复制文件/fcopy.c")
+course_executable(clear_stock  "${io}/04 修改零件记录文件/invclear.c")
+
+set(mooc "Coding/C_Mooc/01 Examples")
+set(cmp "${mooc}/常见字符串函数/mystrcmp")
+course_executable(compare_strings "${cmp}/main.c" "${cmp}/mystrcmp.c")
+course_executable(compare_unsigned "${cmp}/main.c" "${cmp}/VSstrcmp.c")
+course_executable(next_date "${mooc}/结构/stucture-as-func-parameter/main.c")
+set(students "${mooc}/输入&输出/binary file/fwrite/student information")
+course_executable(student_read "${students}/read.c")
+course_executable(student_write "${students}/write.c")
+
+set(search "Coding/C_Traps_and_Pitfalls/Exercises/03 语义陷阱/01 二分查找")
+course_executable(binary_search "${search}/bsearch.c" "${search}/bsearch_test.c")
+set(worker "Coding/Project/01_信息管理系统/01_工人信息管理系统")
+course_executable(worker "${worker}/worker.c" "${worker}/worker_store.c")
+set(address "Coding/Project/02_通讯录")
+course_executable(address_book "${address}/Main.c" "${address}/AddressBook.c")
+course_executable(address_book_array "Coding/Advanced_C/01 Examples/Address_Book/AddressBook.c")
+
+function(course_notebook source)
+    set(number 0)
+    foreach(target IN LISTS ARGN)
+        math(EXPR number "${number} + 1")
+        course_executable("${target}" "${source}")
+        target_compile_definitions("${target}" PRIVATE COURSE_EXAMPLE=${number})
+    endforeach()
+endfunction()
+
+course_notebook("${mooc}/常见字符串函数/Test/main.c"
+    lab_put_byte lab_echo_bytes lab_measure_string lab_compare_bytes
+    lab_compare_chars lab_copy_field lab_copy_string lab_append_string)
+course_notebook("${mooc}/结构/test/test.c"
+    lab_enum_values lab_enum_names lab_enum_constants lab_enum_zero
+    lab_date_fields lab_initializers lab_assign_struct lab_type_sizes
+    lab_next_date lab_date_pointer lab_pass_point lab_clock_ticks
+    lab_rectangles lab_typedefs lab_union_fields lab_union_bytes)
+course_notebook("${mooc}/编写大型程序/test.c"
+    lab_global_state lab_shadowing lab_static_local lab_object_addresses
+    lab_named_constant lab_macro_constant lab_source_location lab_cube
+    lab_macro_precedence)
+course_notebook("${mooc}/输入&输出/test code/test.c"
+    lab_integer_width lab_float_width lab_dynamic_width lab_length_modifiers
+    lab_characters_written lab_discard_field lab_read_float lab_io_counts)
+
+include(CTest)
+if(BUILD_TESTING)
+    course_executable(line_reader tests/line_reader.c)
+    target_link_libraries(line_reader PRIVATE read_line)
+    foreach(module IN ITEMS stack_array stack_list)
+        course_executable("${module}_demo" tests/stack_module.c)
+        target_include_directories("${module}_demo" PRIVATE "${stacks}/01 栈模块")
+        target_link_libraries("${module}_demo" PRIVATE "${module}")
+        add_test(NAME "${module}_contract" COMMAND "${module}_demo")
+    endforeach()
+    add_test(NAME search_boundaries COMMAND binary_search)
+    foreach(variant IN ITEMS stack_fixed stack_dynamic stack_linked stack_final)
+        add_test(NAME ${variant}_lifo COMMAND ${variant})
+        set_tests_properties(${variant}_lifo PROPERTIES PASS_REGULAR_EXPRESSION "2[\r\n]+1")
+    endforeach()
+    find_package(Python3 COMPONENTS Interpreter QUIET)
+    if(Python3_Interpreter_FOUND)
+        add_test(NAME introductory_examples COMMAND "${Python3_EXECUTABLE}"
+            "${CMAKE_CURRENT_SOURCE_DIR}/tests/lesson_examples.py"
+            "$<TARGET_FILE:justify>" "$<TARGET_FILE:guess_global>" "$<TARGET_FILE:guess_local>")
+        add_test(NAME worker_persistence COMMAND "${Python3_EXECUTABLE}"
+            "${CMAKE_CURRENT_SOURCE_DIR}/${worker}/test_worker.py" "$<TARGET_FILE:worker>")
+    endif()
+endif()
