@@ -10,18 +10,19 @@
 #include<stdio.h>
 #include<stdlib.h>
 #include<ctype.h>
+#include<limits.h>
 
 int MyAtoi_2(const char* str) {
 	
 	int flg = 1;
 	int ret = 0;
 
-	if (str == NULL || str == '\0') {
+	if (str == NULL || *str == '\0') {
 		return 0;
 	}
 
 	// 判断是否为空白字符（空格，换行，制表，翻页 ...）
-	while (isspace(*str)) {
+	while (isspace((unsigned char)*str)) {
 		str++;
 	}
 
@@ -30,11 +31,11 @@ int MyAtoi_2(const char* str) {
 	// 如果符号位的下一个不是数字，则返回 0 
 	if (*str == '+' || *str == '-' ) {
 		
-		if (*(str + 1) == NULL) {
+		if (str[1] == '\0') {
 			return 0;
 		}
 
-		if (!isdigit(*(str + 1))) {
+		if (!isdigit((unsigned char)str[1])) {
 			return 0;
 		}
 
@@ -46,10 +47,10 @@ int MyAtoi_2(const char* str) {
 
 	// 处理数字字符
 	while (*str != '\0') {
-		if (isdigit(*str)) {
+		if (isdigit((unsigned char)*str)) {
 			
 			// 判断一下会不会超过 int 的范围
-			if (((unsigned long)ret * 10 + (*str - '0')) > INT_MAX) {
+			if (ret > (INT_MAX - (*str - '0')) / 10) {
 				return INT_MAX;
 			}
 			ret = ret * 10 + (*str - '0');
@@ -71,7 +72,7 @@ int main(void) {
 	char str[100];
 	int ret;
 
-	scanf("%s", str);
+	if (scanf("%99s", str) != 1) return 1;
 
 	ret = MyAtoi_2(str);
 	

@@ -1,11 +1,21 @@
 #define _CRT_SECURE_NO_WARNINGS 1
+#include <stdio.h>
 
+/* Select one complete experiment. Reference fragments are labelled in place. */
+#ifndef COURSE_EXAMPLE
+#define COURSE_EXAMPLE 1
+#endif
+
+#if 0 /* Reference excerpts: independent declarations, diagnostics or invalid operations. */
 enum color {
 	red, yellow, blue
 };
 
 #include<stdio.h>
 
+#endif
+
+#if COURSE_EXAMPLE == 1 /* enum values */
 enum color {
 	red, yellow, blue
 };
@@ -23,13 +33,18 @@ int main() {
 
 	printf("%d\n", y);
 
-	scanf("%d", &t);//可以当作整数输入输出
+	int choice;
+	if (scanf("%d", &choice) != 1) return 1;
+	t = (enum color)choice;//可以当作整数输入输出
 
 	f(t);
 
 	return 0;
 }
 
+#endif
+
+#if COURSE_EXAMPLE == 2 /* enum names */
 enum color {
 	red, yellow, blue, NumColors
 };
@@ -56,6 +71,9 @@ int main() {
 	return 0;
 }
 
+#endif
+
+#if COURSE_EXAMPLE == 3 /* enum constants */
 enum COLOR { RED = 1, YELLOW, GREEN = 5, NumColors, };
 
 int main(void) {
@@ -65,6 +83,9 @@ int main(void) {
 	return 0;
 }
 
+#endif
+
+#if COURSE_EXAMPLE == 4 /* enum zero */
 enum color {
 	red = 1, greem, yellow
 };
@@ -78,6 +99,9 @@ int main(void) {
 	return 0;
 }
 
+#endif
+
+#if COURSE_EXAMPLE == 5 /* date fields */
 struct date {
 	int year;
 	int month;
@@ -97,6 +121,9 @@ int main(void) {
 	return 0;
 }
 
+#endif
+
+#if COURSE_EXAMPLE == 6 /* initializers */
 struct point {
 	int x;
 	int y;
@@ -107,7 +134,7 @@ struct point p1, p2;
 struct {
 	int x;
 	int y;
-}; p1
+} anonymous_point;
 
 struct date {
 	int year;
@@ -126,6 +153,9 @@ int main(void) {
 	return 0;
 }
 
+#endif
+
+#if COURSE_EXAMPLE == 7 /* assign struct */
 struct date {
 	int year;
 	int month;
@@ -144,14 +174,21 @@ int main(void) {
 
 	return 0;
 }
+
+#endif
+
+#if COURSE_EXAMPLE == 8 /* type sizes */
 int main(void) {
 
-	printf("%d\n", sizeof(char*));
-	printf("%d\n", sizeof(short));
-	printf("%d\n", sizeof(long));
+	printf("%zu\n", sizeof(char*));
+	printf("%zu\n", sizeof(short));
+	printf("%zu\n", sizeof(long));
 	return 0;
 }
 
+#endif
+
+#if COURSE_EXAMPLE == 9 /* next date */
 #include<stdbool.h>
 
 struct date {
@@ -252,6 +289,9 @@ bool isleap(struct date d) {
 	return leap;
 }
 
+#endif
+
+#if COURSE_EXAMPLE == 10 /* date pointer */
 struct date {
 	int month;
 	int day;
@@ -270,6 +310,9 @@ int main(void) {
 	return 0;
 }
 
+#endif
+
+#if COURSE_EXAMPLE == 11 /* pass point */
 struct point {
 	int month;
 	int day;
@@ -319,6 +362,9 @@ void printStruct(const struct point* p) {
 	printf("%d - %d - %d\n", p->month, p->day, p->year);
 }
 
+#endif
+
+#if COURSE_EXAMPLE == 12 /* clock ticks */
 struct date {
 	int month;
 	int day;
@@ -378,6 +424,10 @@ int main(void) {
 }
 
 //这个结构体表示 二维坐标系中点的坐标
+
+#endif
+
+#if 0 /* Reference excerpts: independent declarations, diagnostics or invalid operations. */
 struct point {
 	int x;
 	int y;
@@ -426,6 +476,9 @@ int main(void) {
 	return 0;
 }
 
+#endif
+
+#if COURSE_EXAMPLE == 13 /* rectangles */
 struct point {
 	int x;
 	int y;
@@ -460,6 +513,9 @@ int main(void) {
 	return 0;
 }
 
+#endif
+
+#if 0 /* Reference excerpts: independent declarations, diagnostics or invalid operations. */
 struct {
 	int x, y;
 } s[2] = {
@@ -485,7 +541,10 @@ struct { int x; int y; }y;
 A: √
 B : ×
 
-typedef long int64_t;
+#endif
+
+#if COURSE_EXAMPLE == 14 /* typedefs */
+#include <stdint.h>
 
 typedef struct Adate {
 	int month;
@@ -495,12 +554,15 @@ typedef struct Adate {
 
 int main(void) {
 
-	int64_t i = (int64_t)1e+10;
+	int64_t i = INT64_C(10000000000);
 	date d = { 2, 10, 2020 };
 
 	return 0;
 }
 
+#endif
+
+#if COURSE_EXAMPLE == 15 /* union fields */
 typedef struct {
 	int month;
 	int day;
@@ -521,6 +583,9 @@ int main(void) {
 	return 0;
 }
 
+#endif
+
+#if COURSE_EXAMPLE == 16 /* union bytes */
 typedef union {
 	int i;
 	char ch[sizeof(int)];
@@ -539,4 +604,8 @@ int main(void) {
 	return 0;
 }
 
+#endif
 
+#if COURSE_EXAMPLE < 1 || COURSE_EXAMPLE > 16
+#error Unknown course example number
+#endif

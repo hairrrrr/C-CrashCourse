@@ -1,3 +1,5 @@
+#include <stdio.h>
+
 int read_line(char str[], int read_num) {
 	
 	int ch, i = 0;

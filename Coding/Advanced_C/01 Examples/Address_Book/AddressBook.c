@@ -12,6 +12,8 @@ typedef struct AddressBook {
 	PersonInfo all_address[Max_SIZE];
 	int size;
 }AddressBook;
+
+int FindName(AddressBook *address_book, char search_name[100]);
 //size 的含义是：
 //数组 all_address 下标范围在 [0,size) 内的元素是有意义的
 //                            [size, 200) 是我们没有用到的
@@ -107,7 +109,7 @@ int FindName(AddressBook* address_book, char search_name[100]) {
 	
 	for (int i = 0; i < address_book->size; i++) {
 		//找到返回数组下标
-		if (strcmp(address_book->all_address->name, search_name) == 0) {
+		if (strcmp(address_book->all_address[i].name, search_name) == 0) {
 			return i;
 		}
 	}
@@ -210,7 +212,7 @@ void SortPersonInfo(AddressBook* address_book) {
 			//看着有规律，但再多试试会发现很多情况并没有规律。
 			//也还有很多可以排血的函数。比如：strcoll,wcsscoll,wcscmp 这些只要你能弄懂，我想你也可以用。
 			//或者有其他更好的实现办法，但这并不是我们在这里的重点。
-			if (strcmp(info->name, info_next) > 0) {
+			if (strcmp(info->name, info_next->name) > 0) {
 				PersonInfo tmp;
 				tmp = *info;
 				*info = *info_next;

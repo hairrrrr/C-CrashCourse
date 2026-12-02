@@ -34,7 +34,7 @@ void push(int i) {
 
 int pop() {
 	if (is_empty())
-		printf("Error in pop: stack is empty\n");
+		terminate("Error in pop: stack is empty\n");
 	return contents[--top];
 }
 

@@ -1,66 +1,72 @@
-#include<stdio.h>
-#include<stdlib.h>
+#ifndef _WIN32
+#define _POSIX_C_SOURCE 200809L
+#endif
+#include <fcntl.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <sys/stat.h>
+#ifdef _WIN32
+#include <io.h>
+#else
+#include <unistd.h>
+#endif
 #include "student.h"
 
-void getList(Student* Stu, int num);
-int save(Student* Stu, int num);
-
-int main(void) {
-
-	int num = 0;
-
-	printf("ÇëÊäÈëÑ§ÉúÊıÁ¿£º\n");
-	scanf("%d", &num);
-	Student* Stu = (Student*)malloc(sizeof(Student) * num);
-
-	getList(Stu, num);
-
-	if (save(Stu, num)) {
-		printf("±£´æ³É¹¦\n");
-	}
-	else
-		printf("±£´æÊ§°Ü\n");
-
-	return 0;
+static FILE *create_file(void)
+{
+#ifdef _WIN32
+    int fd = _open("student.data", _O_WRONLY | _O_CREAT | _O_EXCL | _O_BINARY,
+                   _S_IREAD | _S_IWRITE);
+    if (fd < 0)
+        return NULL;
+    FILE *out = _fdopen(fd, "wb");
+    if (out == NULL)
+        _close(fd);
+#else
+    int fd = open("student.data", O_WRONLY | O_CREAT | O_EXCL, 0600);
+    if (fd < 0)
+        return NULL;
+    FILE *out = fdopen(fd, "wb");
+    if (out == NULL)
+        close(fd);
+#endif
+    if (out == NULL)
+        remove("student.data");
+    return out;
 }
 
-void getList(Student* Stu, int num) {
-
-	char format[STR_LEN];
-	sprintf(format, "%%%ds", STR_LEN - 1);
-	//Ïò format ÖĞĞ´Èë %19s
-	//%%%ds Ç°Á½¸ö%µÄÒâÒåÊÇĞ´Èë% 
-	//%d Êä³öºóÃæµÄ²ÎÊı£¬¼´£º19 
-	//×îÖÕĞ´ÈëµÄ¾ÍÊÇ %19s
-
-	int i = 0;
-
-	for (i = 0; i < num; i++) {
-
-		printf("µÚ %d ¸öÑ§Éú \n", i + 1);
-		printf("\tĞÕÃû£º");
-		scanf(format, Stu[i].name);
-		printf("\tĞÔ±ğ£¨0-ÄĞ 1-Å® 2-ÆäËû£©:");
-		scanf("%d", &Stu[i].gender);
-		printf("\tÄêÁä:");
-		scanf("%d", &Stu[i].age);
-		//¼ÇµÃÓÃscanfÊ±£¬ºÎÊ±ÓÃ & 
-	}
-
-}
-
-int save(Student* Stu, int num) {
-
-	int ret = -1;
-	FILE* fp = fopen("student.data", "wx");//Èç¹ûÒªÏòstudent.data·´¸´Ğ´ÈëÊı¾İ£¬½« wx ¸ÄÎª x
-	if (fp) {
-		ret = fwrite(Stu, sizeof(Student), num, fp);
-		//¼ÇÂ¼ fwrite µÄ·µ»ØÖµ£ºĞ´ÈëÎÄ¼şµÄÑ§Éú¸öÊı
-		fclose(fp);
-	}
-	else
-		printf("ÎÄ¼ş´ò¿ªÊ§°Ü£¡");
-
-	return (ret == num);
-	//Èç¹ûĞ´ÈëµÄ¸öÊı²»µÈÓÚ×ÜÈËÊı£¬·µ»Ø0
+int main(void)
+{
+    int count;
+    puts("è¯·è¾“å…¥å­¦ç”Ÿæ•°é‡ï¼š");
+    if (scanf("%d", &count) != 1 || count < 0)
+        return 1;
+    FILE *out = create_file();
+    if (!out) {
+        perror("student.data");
+        return 1;
+    }
+    int ok = 1;
+    for (int i = 0; i < count; ++i) {
+        Student s = {0};
+        int gender, age;
+        printf("ç¬¬ %d ä¸ªå­¦ç”Ÿï¼šå§“åã€æ€§åˆ«ï¼ˆ0/1/2ï¼‰ã€å¹´é¾„\n", i + 1);
+        if (scanf("%19s%d%d", s.name, &gender, &age) != 3 ||
+            gender < 0 || gender > 2 || age < 0 || age > 127) {
+            ok = 0;
+            break;
+        }
+        s.gender = (char)gender;
+        s.age = (char)age;
+        if (fwrite(&s, sizeof s, 1, out) != 1) {
+            ok = 0;
+            break;
+        }
+    }
+    if (fclose(out) == EOF)
+        ok = 0;
+    if (!ok)
+        remove("student.data");
+    puts(ok ? "ä¿å­˜æˆåŠŸ" : "ä¿å­˜å¤±è´¥");
+    return ok ? 0 : 1;
 }

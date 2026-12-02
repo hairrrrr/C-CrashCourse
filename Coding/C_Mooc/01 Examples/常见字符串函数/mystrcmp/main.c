@@ -1,3 +1,6 @@
+#include <stdio.h>
+
+int mystrcmp(char *left, char *right);
 
 
 int main() {

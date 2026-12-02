@@ -3,6 +3,13 @@
 #include<stdio.h>
 #include<string.h>
 
+
+/* Select one complete experiment. Reference fragments are labelled in place. */
+#ifndef COURSE_EXAMPLE
+#define COURSE_EXAMPLE 1
+#endif
+
+#if COURSE_EXAMPLE == 1 /* put byte */
 int main(void) {
 
 	char ch = -1;
@@ -17,6 +24,9 @@ int main(void) {
 
 }
 
+#endif
+
+#if COURSE_EXAMPLE == 2 /* echo bytes */
 int main(void) {
 
 	int ch;
@@ -30,6 +40,9 @@ int main(void) {
 	return 0;
 }
 
+#endif
+
+#if 0 /* Reference excerpts: independent declarations, diagnostics or invalid operations. */
 int main() {
 
 	char str[] = { 'H', 'E', 'L', 'L', 'O', };
@@ -58,9 +71,12 @@ int main() {
 	return 0;
 }
 
+#endif
+
+#if COURSE_EXAMPLE == 3 /* measure string */
 int mystrlen(const char* str) {
 
-	char* end = str;
+	const char* end = str;
 
 	while (*end++);
 
@@ -78,6 +94,9 @@ int main() {
 	return 0;
 }
 
+#endif
+
+#if COURSE_EXAMPLE == 4 /* compare bytes */
 int mystrcmp(char* str1, char* str2) {
 
 	int ret = 0;
@@ -89,7 +108,6 @@ int mystrcmp(char* str1, char* str2) {
 	return ret;
 }
 
-UINT_MAX
 
 int main() {
 
@@ -101,6 +119,9 @@ int main() {
 	return 0;
 }
 
+#endif
+
+#if 0 /* Reference excerpts: independent declarations, diagnostics or invalid operations. */
 int main() {
 
 	char* str1 = NULL;
@@ -112,6 +133,9 @@ int main() {
 	return 0;
 }
 
+#endif
+
+#if COURSE_EXAMPLE == 5 /* compare chars */
 int mystrcmp(char* str1, char* str2) {
 
 	while (*str1 == *str2 && *str1)
@@ -130,6 +154,9 @@ int main() {
 	return 0;
 }
 
+#endif
+
+#if 0 /* Reference excerpts: independent declarations, diagnostics or invalid operations. */
 int main() {
 
 	char* str1 = "Hello";
@@ -143,6 +170,9 @@ int main() {
 	return 0;
 }
 
+#endif
+
+#if COURSE_EXAMPLE == 6 /* copy field */
 int main() {
 
 	char str1[] = "Hello";
@@ -156,6 +186,9 @@ int main() {
 	return 0;
 }
 
+#endif
+
+#if 0 /* Reference excerpts: independent declarations, diagnostics or invalid operations. */
 int main() {
 
 	char str1[] = "hello";
@@ -194,6 +227,9 @@ int main() {
 	return 0;
 }
 
+#endif
+
+#if COURSE_EXAMPLE == 7 /* copy string */
 int main() {
 
 	char str1[] = "Hello World";
@@ -206,6 +242,9 @@ int main() {
 	return 0;
 }
 
+#endif
+
+#if 0 /* Reference excerpts: independent declarations, diagnostics or invalid operations. */
 #include<assert.h>
 
 char* mystrcpy(char* str1, char* str2) {
@@ -255,6 +294,9 @@ int main() {
 	return 0;
 }
 
+#endif
+
+#if COURSE_EXAMPLE == 8 /* append string */
 int main() {
 
 	char str1[8] = "hi";
@@ -266,6 +308,9 @@ int main() {
 	return 0;
 }
 
+#endif
+
+#if 0 /* Reference excerpts: independent declarations, diagnostics or invalid operations. */
 char* mystrcat(char* str1, char* str2) {
 
 	while (str1[strlen(str1)] = *str2++);
@@ -283,3 +328,9 @@ int main() {
 
 	return 0;
 }
+
+#endif
+
+#if COURSE_EXAMPLE < 1 || COURSE_EXAMPLE > 8
+#error Unknown course example number
+#endif

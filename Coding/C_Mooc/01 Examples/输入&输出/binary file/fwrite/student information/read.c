@@ -1,45 +1,31 @@
-#include<stdio.h>
-#include"student.h"
+#include <stdio.h>
+#include "student.h"
 
-void read(FILE* fp, int index);
-
-int main(void) {
-
-	FILE* fp = fopen("student.data", "r");
-	if (fp) {
-		fseek(fp, 0L, SEEK_END);//½«ÎÄ¼þ¶Á/Ð´¿ªÊ¼µÄÎ»ÖÃ¶¨µ½½áÎ²
-		long size = ftell(fp);//»ñµÃ´ÓÎÄ¼þ¿ªÊ¼µ½ÎÄ¼þ½áÎ²µÄ×Ö½ÚÊý
-		int index = 0;
-		int number = size / sizeof(Student);
-		printf("ÓÐ %d ¸öÑ§ÉúÊý¾Ý£¬ÄãÒª¿´µÚ¼¸¸ö\n", number);
-		scanf("%d", &index);
-		read(fp, index - 1);
-	}
-	else
-		printf("ÎÄ¼þ´ò¿ªÊ§°Ü£¡\n");
-}
-
-void read(FILE* fp, int index) {
-
-	fseek(fp, index * sizeof(Student), SEEK_SET);
-
-	Student stu;
-
-	if (fread(&stu, sizeof(Student), 1, fp) == 1) {
-		printf("µÚ %d ¸öÑ§Éú£º\n", index + 1);
-		printf("\tÐÕÃû£º%s\n", stu.name);
-		printf("\tÐÔ±ð£º");
-		switch (stu.gender) {
-		case 0:
-			printf("ÄÐ\n");
-			break;
-		case 1:
-			printf("Å®\n");
-			break;
-		default:
-			printf("ÆäËû\n");
-			break;
-		}
-		printf("\tÄêÁä£º%d\n", stu.age);
-	}
+int main(void)
+{
+    FILE *in = fopen("student.data", "rb");
+    if (!in) {
+        perror("student.data");
+        return 1;
+    }
+    int ok = 0;
+    if (fseek(in, 0, SEEK_END) == 0) {
+        long bytes = ftell(in);
+        if (bytes >= 0 && bytes % (long)sizeof(Student) == 0) {
+            long count = bytes / (long)sizeof(Student);
+            long index;
+            Student s;
+            printf("æœ‰ %ld ä¸ªå­¦ç”Ÿæ•°æ®ï¼Œä½ è¦çœ‹ç¬¬å‡ ä¸ª\n", count);
+            if (scanf("%ld", &index) == 1 && index >= 1 && index <= count &&
+                fseek(in, (index - 1) * (long)sizeof s, SEEK_SET) == 0 &&
+                fread(&s, sizeof s, 1, in) == 1) {
+                printf("ç¬¬ %ld ä¸ªå­¦ç”Ÿï¼š\n\tå§“åï¼š%.*s\n\tæ€§åˆ«ï¼š%s\n\tå¹´é¾„ï¼š%d\n",
+                       index, STR_LEN, s.name,
+                       s.gender == 0 ? "ç”·" : s.gender == 1 ? "å¥³" : "å…¶ä»–", (int)s.age);
+                ok = 1;
+            }
+        }
+    }
+    fclose(in);
+    return ok ? 0 : 1;
 }
