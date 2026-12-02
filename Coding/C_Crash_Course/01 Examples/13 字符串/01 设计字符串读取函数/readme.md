@@ -1,3 +1,7 @@
+# 逐个字符读取一行
+
+[English](./readme.en.md)
+
 #### 3. 逐个字符读取字符串
 
 因为对许多程序而言，scanf 函数和 gets 函数都有风险而且不够灵活，C 程序员经常会自己编写输入函数。通过每次读一个字符的方式读取字符串。
@@ -22,4 +26,6 @@ int read_line(char str[], int read_num);
 
 使用 getchar 实现按字符读入。
 
+## 源文件
 
+- [read_line.c](./read_line.c)
