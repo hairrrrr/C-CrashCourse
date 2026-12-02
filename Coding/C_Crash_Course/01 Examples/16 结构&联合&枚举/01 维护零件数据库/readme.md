@@ -1,4 +1,6 @@
-#### 程序：维护零件数据库
+# 用数组维护零件记录
+
+[English](./readme.en.md)
 
 此程序用来维护仓库存储的零件信息的数据库。程序围绕一个结构数组构建，且每个结构包含以下信息：零件编号，名称和数量。程序将支持下列操作：
 
@@ -49,3 +51,9 @@ Enter operation code: q
 注意：菜单可以没有
 
 因为 readline 函数和这个程序的主干没有太大关系，我们用单独的头文件和源文件包含它。
+
+## 源文件
+
+- [inventory.c](./inventory.c)
+- [readline.c](./readline.c)
+- [readline.h](./readline.h)

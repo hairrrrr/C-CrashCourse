@@ -1,3 +1,6 @@
+# if 与 else 的配对
+
+[English](./if-else%E8%AF%AD%E5%8F%A5%E8%AF%A6%E8%A7%A3.en.md)
 
 **关于 if else 选择结构 的两种写法：**
 ```c
@@ -31,12 +34,12 @@ else {
 上面两种写法有区别吗？
 
 直接看程序吧：
-####  多个if 直接并列
+#### 多个if 直接并列
 ```c
 int main() {
 
 	int a = 5;
-	
+
 	if (a > 0)
 		printf("a > 0\n");
 	if (a > 2)
@@ -63,7 +66,7 @@ a < 5
 int main() {
 
 	int a = 0;
-	
+
 	if (a > 0)
 		printf("a > 0\n");
 	else if (a > 2)

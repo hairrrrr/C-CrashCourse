@@ -159,6 +159,8 @@ if(BUILD_TESTING)
     endforeach()
     find_package(Python3 COMPONENTS Interpreter QUIET)
     if(Python3_Interpreter_FOUND)
+        add_test(NAME bilingual_documentation COMMAND "${Python3_EXECUTABLE}"
+            "${CMAKE_CURRENT_SOURCE_DIR}/tests/check_docs.py")
         add_test(NAME introductory_examples COMMAND "${Python3_EXECUTABLE}"
             "${CMAKE_CURRENT_SOURCE_DIR}/tests/lesson_examples.py"
             "$<TARGET_FILE:justify>" "$<TARGET_FILE:guess_global>" "$<TARGET_FILE:guess_local>")

@@ -1,3 +1,7 @@
+# 多文件文本格式化器
+
+[English](./readme.en.md)
+
 ### 二  把程序划分成多个文件
 
 #### 程序：文本格式化
@@ -8,13 +12,13 @@
   C 	is quirky,  flawed,		and an
 enormous success.		Although accidents of	  history
    surely helped,	it evidently	satisfied  a    need
-       
+
        for a system implementation	language		efficient
  enough		to  displace		assembly  language,
 yet sufficiently	abstract	and fluent	 to describe
-  algorithms  and		interactions   in  a   wide variety 
+  algorithms  and		interactions   in  a   wide variety
 of	  environments.
-    				--		Dennis		M.		Ritchie
+                    --		Dennis		M.		Ritchie
 ```
 
 程序完成对这段文字的调整：
@@ -41,3 +45,11 @@ variety of environments. -- Dennis M. Ritchie
 最后用 justify.c 包含 main 函数
 
 ![](./重定向.png)
+
+## 源文件
+
+- [justify.c](./justify.c)
+- [line.c](./line.c)
+- [line.h](./line.h)
+- [word.c](./word.c)
+- [word.h](./word.h)

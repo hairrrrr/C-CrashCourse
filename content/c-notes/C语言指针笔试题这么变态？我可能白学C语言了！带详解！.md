@@ -1,3 +1,7 @@
+# 指针与数组笔试题
+
+[English](./C%E8%AF%AD%E8%A8%80%E6%8C%87%E9%92%88%E7%AC%94%E8%AF%95%E9%A2%98%E8%BF%99%E4%B9%88%E5%8F%98%E6%80%81%EF%BC%9F%E6%88%91%E5%8F%AF%E8%83%BD%E7%99%BD%E5%AD%A6C%E8%AF%AD%E8%A8%80%E4%BA%86%EF%BC%81%E5%B8%A6%E8%AF%A6%E8%A7%A3%EF%BC%81.en.md)
+
 ### 6.指针和数组笔试题
 
 环境：**32 位机器**
@@ -147,17 +151,16 @@ printf("%d\n", sizeof(*p));// 1
 printf("%d\n", sizeof(p[0]));// 1
 printf("%d\n", sizeof(&p));// 4 (char**)
 printf("%d\n", sizeof(&p+1));// 4 (char**)
-printf("%d\n", sizeof(&p[0]+1));// 4 
+printf("%d\n", sizeof(&p[0]+1));// 4
 
 printf("%d\n", strlen(p));// 6
 printf("%d\n", strlen(p+1));// 5
-printf("%d\n", strlen(*p));// 错误的参数类型 
+printf("%d\n", strlen(*p));// 错误的参数类型
 printf("%d\n", strlen(p[0]));// 错误的参数类型
-printf("%d\n", strlen(&p));// 同上 (&p 的类型是 char**，将char** 强转成的 char* 并不是一个字符串) 
+printf("%d\n", strlen(&p));// 同上 (&p 的类型是 char**，将char** 强转成的 char* 并不是一个字符串)
 printf("%d\n", strlen(&p+1));// 未定义
 printf("%d\n", strlen(&p[0]+1));// 5 (对于 &p[0] 来说，p 先与 [] 结合)
 ```
-
 
 
 > 指针为什么也可以用 `[]`运算符？
@@ -169,11 +172,9 @@ printf("%d\n", strlen(&p[0]+1));// 5 (对于 &p[0] 来说，p 先与 [] 结合)
 > 这是因为数组很多时候可以隐式转换成指针。
 
 
-
 重点注意：`printf("%d\n", strlen(&p));`
 
 `&p`的类型是 `char**`,但是C语言会将其隐式类型转换成 `char*`，但是 strlen 访问的是地址p的内存空间，那这其实是未定义行为。
-
 
 
 #### 第五组
@@ -232,13 +233,11 @@ a[0] 与 &a[0] 的差异比较：
 ```
 
 
-
 `printf("%d\n",sizeof(*(&a[0]+1)));`
 
 我们来一步一步分析：
 
 `a[0] -> int[4] ; &a[0] -> int (\*)[4] ; &a[0] + 1 -> int (\*)[4] ; *(&a[0] + 1) -> int[4]`
-
 
 
 `printf("%d\n",sizeof(a[3]))`
@@ -259,7 +258,6 @@ int* const p = &num;
 对于第一种写法，*p 是不能改变的；对于第三种写法，地址 p 是不能被改变的。
 
 
-
 ### 7. 指针笔试题
 
 #### Ⅰ
@@ -275,11 +273,9 @@ return 0;
 ```
 
 
-
 `a + 1`：a 隐式转换成 指针，指向 首地址后移 4 个字节。（a 隐式转换后是 int* 类型，它指向的 int 大小是 4 个字节，所以后移 4 个字节）
 
 `&a` 的类型是 `int(*)[5]` ,所以 `&a + 1` 后移 int[5] 的长度
-
 
 
 所以最后输出的是：2，5
@@ -302,11 +298,10 @@ int main(void)
 	printf("%p\n", p + 0x1);
 	printf("%p\n", (unsigned long)p + 0x1);
 	printf("%p\n", (unsigned int*)p + 0x1);
-	
+
     return 0;
 }
 ```
-
 
 
 `p + 0x1` p 加十六进制的 1，p 所指向的结构体大小是 20，所以 p 会增加 20 。但是注意 `%p` 输出的是 16 进制的地址，所以输出的是 0x100014
@@ -324,11 +319,10 @@ int main(void)
 	int *ptr1 = (int *)(&a + 1);
 	int *ptr2 = (int *)((int)a + 1);
 	printf( "%x,%x", ptr1[-1], *ptr2);
-	
+
     return 0;
 }
 ```
-
 
 
 `ptr1[-1]`: 前面我们说过，这个操作相当于 `*(ptr1 - 1)`
@@ -345,21 +339,19 @@ int main(void)
 {
 	int a[3][2] = { (0, 1), (2, 3), (4, 5) };
 	int *p;
-	p = a[0];	
+	p = a[0];
 	printf( "%d", p[0]);
-	
+
     return 0;
 }
 ```
-
 
 
 p[0] -> a[0] [0] ，所以输出的是 0 吗？
 
 并不是，注意看 a[3] [2]大括号内的内容，里面是圆括号而不是大括号，这是**逗号表达式**。
 
-所以，a[0] [0] == 1 
-
+所以，a[0] [0] == 1
 
 
 #### Ⅴ
@@ -370,11 +362,10 @@ int main(void){
 	int(*p)[4];
 	p = a;
 	printf( "%p,%d\n", &p[4][2] - &a[4][2], &p[4][2] - &a[4][2]);
-	
+
     return 0;
 }
 ```
-
 
 
 指针（同类型）相减的意义是**两个指针之间间隔的元素个数**
@@ -384,9 +375,7 @@ int main(void){
 `&a[4][2]` -> 数组中的第 23 个元素  (4 * 5 + 3)
 
 
-
 答案：FFFFFFFC,-4
-
 
 
 #### Ⅵ
@@ -398,7 +387,7 @@ int main(void)
 	int *ptr1 = (int *)(&aa + 1);
 	int *ptr2 = (int *)(*(aa + 1));
 	printf( "%d,%d", *(ptr1 - 1), *(ptr2 - 1));
-    
+
 	return 0;
 }
 
@@ -407,7 +396,6 @@ int main(void)
 `&aa` 的类型是 `int(*)[2][5]`，所以 `&aa + 1` 指向的是整个数组后面的内存 。所以 `*(ptr1 - 1)` 的值是 10
 
 `aa`  aa + 1 让 aa 隐式转换为 `int(*)[5]` ,所以 `aa + 1` 指向的是元素 6 所在的地址。所以 `*(ptr2 - 1)` 的值是 5
-
 
 
 #### Ⅶ
@@ -420,9 +408,9 @@ int main(void)
 	char**pa = a;
 	pa++;
 	printf("%s\n", *pa);
-	
+
     return 0;
-} 
+}
 ```
 ![在这里插入图片描述](https://img-blog.csdnimg.cn/20200306012601867.png?x-oss-process=image/watermark,type_ZmFuZ3poZW5naGVpdGk,shadow_10,text_aHR0cHM6Ly9ibG9nLmNzZG4ubmV0L3FxXzQ0OTU0MDEw,size_16,color_FFFFFF,t_70)
 
@@ -439,15 +427,13 @@ int main(void)
 	printf("%s\n", *--*++cpp+3);//
 	printf("%s\n", *cpp[-2]+3);//-2 并没有改变 cpp
 	printf("%s\n", cpp[-1][-1]+1);
-	
+
     return 0;
 }
 ```
 
 
-
 ![在这里插入图片描述](https://img-blog.csdnimg.cn/20200306012612708.png?x-oss-process=image/watermark,type_ZmFuZ3poZW5naGVpdGk,shadow_10,text_aHR0cHM6Ly9ibG9nLmNzZG4ubmV0L3FxXzQ0OTU0MDEw,size_16,color_FFFFFF,t_70)
-
 
 
 单目运算符从右向左依次运算。
@@ -456,5 +442,3 @@ int main(void)
 char* p = "ENTER";
 printf("%s", p + 3);// 输出 ER，p + 3 增加 3 个字节，因为 p 指向的类型是 char 大小是 1 个字节。
 ```
-
-
