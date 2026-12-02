@@ -8,7 +8,7 @@
 typedef struct stack_type {
 	int top;
 	int size;
-	Item contents[]; // 柔性数组
+	Item contents[]; // Flexible array member.
 }stack_type;
 
 
@@ -20,7 +20,7 @@ static void terminate(char* message) {
 
 Stack create(int size) {
 
-	// sizeof(stack_type) 的大小不含有柔性数组
+	// sizeof(stack_type) excludes the flexible array's elements.
 	Stack s = (Stack)malloc(sizeof(stack_type) + sizeof(Item) * size);
 	if (s == NULL) {
 		terminate("Error in create: stack could not be created.\n");
@@ -35,7 +35,7 @@ Stack create(int size) {
 
 void destory(Stack s) {
 
-	free(s); // 柔性数组只需要释放一次
+	free(s); // Free the containing allocation once, including its flexible array.
 }
 
 

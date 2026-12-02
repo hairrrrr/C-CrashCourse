@@ -1,4 +1,4 @@
-//这是我能理解的格式
+// This version expands the comparison into explicit steps.
 int mystrcmp(char* str1, char* str2) {
 
 	int ret = 0;
@@ -11,7 +11,7 @@ int mystrcmp(char* str1, char* str2) {
 }
 
 
-//原版在这里
+// The following version illustrates the runtime library's comparison idiom.
 static int reference_strcmp(
 	const char* src,
 	const char* dst
@@ -24,6 +24,6 @@ static int reference_strcmp(
 		++src, ++dst;
 	}
 	
-	//这里不太理解，那个大神理解了可以给我讲一下，谢谢
+	// The final expression normalizes the sign of the comparison result.
 	return ((-ret) < 0) - (ret < 0); // (if positive) - (if negative) generates branchless code
 }

@@ -3,7 +3,7 @@
 #include<stdio.h>
 #include"word.h"
 
-// 解决换行符和制表符问题
+// Treat newlines and tabs as word separators.
 int read_char(void) {
 
 	int ch = getchar();

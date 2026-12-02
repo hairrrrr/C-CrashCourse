@@ -1,13 +1,13 @@
 #define _CRT_SECURE_NO_WARNINGS 1
 
-// atoi 实现
+// Implement an integer conversion exercise.
 // ElementType atoi( const char *str );
-//转译 str 所指的字节字符串中的整数值。
+// Convert an integer represented in the byte string pointed to by str.
 
-//舍弃任何空白符，直至找到首个非空白符，然后接收尽可能多的字符以组成合法的整数表示，并转换之为整数值。合法的整数值含下列部分：
+// The library conversion skips leading whitespace and reads the longest valid integer prefix.
 
-//(可选) 正或负号
-//数位
+// An optional plus or minus sign may precede the digits.
+// Decimal digits follow the optional sign.
 
 #include<stdio.h>
 #include<stdlib.h>
@@ -28,7 +28,7 @@ int main(void) {
 	
 	NumInStr = MyAtoi(str);
 	
-	printf("%lld\n", NumInStr);// 转换成大的类型需要改变 printf 的转换说明
+	printf("%lld\n", NumInStr);// Use a printf conversion that matches the wider integer type.
 
 	return 0;
 }
@@ -44,14 +44,14 @@ ElementType MyAtoi(const char* str) {
 	while (*str != '\0') {
 		
 		if (*str >= '0' && *str <= '9') {
-			// 判断这个数是否为第一个出现的数字，如果是，我们要判断前一个字符是否是 - 号
+			// When the first digit is found, check whether a minus sign immediately precedes it.
 			if (isFirstNumber) {
 				if (*(str - 1) == '-')
 					flg = -1;
 				isFirstNumber = 0;
 			}
-			// 直接将字符转化为数字放入数组内，数组放置的是目标数字的每一位（不带权重）。
-			numbers[size++] = *str - '0';// 数字对应的 ACSII 码值减去 ‘0’对应的 ASCII 值就是实际上数组表示的值
+			// Store the numerical value of each digit before applying its positional weight.
+			numbers[size++] = *str - '0';// Subtract the value of '0' to convert a decimal digit character to its value.
 		}
 		++str;
 	}

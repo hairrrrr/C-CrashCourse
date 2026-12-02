@@ -5,12 +5,12 @@ struct date {
 	int month;
 	int day;
 	int year;
-	//月 - 日 - 年 咱得国际化！
+	// Fields are stored in month, day, year order.
 };
 
-bool isleap(struct date d);//判断是否为闰年
-int NumberOfDays(struct date d);//判断天数
-bool ErrorInputCheck(struct date d);//检查是否是合法输入
+bool isleap(struct date d);// Test for a leap year.
+int NumberOfDays(struct date d);// Return the number of days in the selected month.
+bool ErrorInputCheck(struct date d);// Check whether the entered date is valid.
 
 int main(void) {
 	

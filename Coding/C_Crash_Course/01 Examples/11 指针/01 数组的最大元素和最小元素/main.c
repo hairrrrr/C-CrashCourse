@@ -27,14 +27,14 @@ void max_min(int a[], int len, int* max, int* min) {
 
 	*max = *min = a[0];
 	for (i = 1; i < len; i++) {
-		// a[i] 如果比 *max 大 那肯定不会比 *min 小，反之也成立 
+		// A value greater than the maximum cannot also be smaller than the minimum.
 		if (a[i] > * max)
 			*max = a[i];
 		else if (a[i] < *min)
 			*min = a[i];
 	}
 
-	// 我自己写的，因为我这个算法每一次循环都要判断两次 if，效率肯定不如上面的高
+	// This alternative performs both comparisons on each iteration.
 	//for (i = 1; i < len; i++) {
 	//	if (*max < a[i])
 	//		*max = a[i];

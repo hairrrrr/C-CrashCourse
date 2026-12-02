@@ -15,7 +15,7 @@ int main(void) {
 		exit(EXIT_FAILURE);
 	}
 	
-	// Ö´ÐÐ²Ù×÷
+	// Perform the file operations here.
 
 	fclose(fp);
 

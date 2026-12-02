@@ -79,7 +79,7 @@ part* find_part(part* head, int number) {
 
 	part* cur;
 
-	// 链表是按照编号升序排序的
+	// Keep the list in ascending order by part number.
 	for (cur = head->next; cur != NULL && cur->number > number;
 		cur = cur->next)
 		;
@@ -110,24 +110,24 @@ void insert(part* head) {
 	printf("Enter part number: ");
 	scanf("%d", &part_number);
 	
-	// 寻找 part_number 所应插入的位置，我们需要 cur 遍历链表，但是应该保留 cur 前面的结点 prev 
-	// 退出循环条件：cur == NULL 说明是头插或尾插
-	//				 cur->number > part_number 说明 输入的编号重复
-	//												应该在 cur 和 prev 之间插入新的零件 或 头插
+	// Track both the current node and its predecessor while locating the insertion point.
+	// A null current node means the search reached the end of the list.
+	//				 A larger current number means the new part belongs before this node.
+	//												Insert between prev and cur, updating the first link when needed.
 	for (cur = head->next, prev = NULL;cur != NULL && cur->number < part_number ;
 		prev = cur, cur = cur->next)
 		;
 	
-	// 判断输入的编号是否于数据库中的现有重复
+	// Reject a part number that already exists in the inventory.
 	if (cur != NULL && cur->number == part_number) {
 		printf("Part already exists.\n");
 		return;
 	}
 
-	// 申请新结点
+	// Allocate a new node.
 	new_part = (part*)malloc(sizeof(part));
 
-	// 判断申请是否成功
+	// Check whether allocation succeeded.
 	if (new_part == NULL) {
 		printf("Database is full; can't add more parts.\n");
 		return;
@@ -140,12 +140,12 @@ void insert(part* head) {
 	printf("Enter quantity on hand: ");
 	scanf("%d", &new_part->on_hand);
 	
-	// 插入的方式：
-	// 链表为空时：对 head 进行操作（prev == NULL, cur == NULL）
-	// 链表不为空：
-	//			  头插：对 head 操作 (prev == NULL, cur != NULL)
-	//			  尾插：对 prev 操作 (prev != NULL, cur == NULL)
-	//			  普通位置插入：对 prev 操作(prev,cur 都不为 NULL)
+	// Update the link that precedes the new node.
+	// An empty list has neither a previous nor a current data node.
+	// For a nonempty list, consider three positions.
+	//			  At the front, update the first link when prev is null and cur exists.
+	//			  At the end, update prev when cur is null.
+	//			  In the middle, both prev and cur exist.
 	new_part->next = cur;
 
 	if (prev == NULL)

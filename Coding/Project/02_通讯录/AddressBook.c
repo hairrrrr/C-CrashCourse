@@ -8,19 +8,19 @@
 PRIVATE int FindName(AddressBook* address_book, char search_name[100]) {
 
 	for (int i = 0; i < address_book->size; i++) {
-		// ÕÒµ½·µ»ØÊı×éÏÂ±ê
-		// ×¢Òâ all_address[i] µÄ³ÉÔ±·ÃÎÊ·½Ê½Îª . ¶ø²»ÊÇ ->
+		// Return the matching array index.
+		// all_address[i] denotes a structure, so access its members with a dot.
 		if (strcmp(address_book->all_address[i].name, search_name) == 0) {
 			return i;
 		}
 	}
-	//Ã»ÓĞÕÒµ½£¬·µ»Ø -1
+	// Return -1 when no contact matches.
 	return -1;
 }
 
-// À©Èİ
+// Grow the contact array.
 PRIVATE void ReallocBook(AddressBook* address_book){
-	// ³õÊ¼ capacity Îª 1£¬¶ş±¶ÔöÈİ
+	// Start with capacity one, then double it on each growth.
 	int newSize = address_book->capacity == 0 ? 1 : 2 * address_book->capacity;
 	
 	PersonInfo* newAddress = realloc(address_book->all_address, newSize * sizeof(PersonInfo));
@@ -28,12 +28,12 @@ PRIVATE void ReallocBook(AddressBook* address_book){
 		strerror(errno);
 		exit(EXIT_FAILURE);
 	}
-	// ¸üĞÂ
+	// Save the new allocation and its capacity.
 	address_book->all_address = newAddress;
 	address_book->capacity = newSize;
 }
 
-// ´ÓÎÄ¼ş¶ÁÈ¡Êı¾İµ½»º³åÇøÖĞ
+// Load the stored records into the contact array.
 PRIVATE void LoadBook(AddressBook* address_book){
 	FILE* fp = fopen("address_book.txt", "r");
 	
@@ -42,26 +42,26 @@ PRIVATE void LoadBook(AddressBook* address_book){
 		exit(EXIT_FAILURE);
 	}
 
-	// Ïò»º³åÇø¶ÁÈ¡£¬ÒÔÎª²»ÖªµÀÎÄ¼şÖĞÓĞ¶àÉÙÑ§ÉúĞÅÏ¢£¬ËùÒÔÎÒÃÇ²»ÄÜÒ»´ÎĞÔ¶ÁÍê
-	// Ê¹ÓÃ while Ñ­»·²»¶ÏÖØ¸´¶ÁÈ¡µ¥¸öÑ§ÉúĞÅÏ¢
+	// The file does not store a record count, so read one record at a time.
+	// Repeat until a whole record can no longer be read.
 	while (1) {
 		if (address_book->size == address_book->capacity) {
 			ReallocBook(address_book);
 		}
 		PersonInfo tmp = {0};
 		int n = fread(&tmp, sizeof(PersonInfo), 1, fp);
-		// ¶ÁÈ¡Íê³É
+		// Stop after the last complete record.
 		if (n < 1) {
 			break;
 		}
-		// ½« tmp ·ÅÈë»º³åÇø£¬²¢ÇÒ½« size ¼Ó 1
+		// Copy this record into the next slot and increment size.
 		address_book->all_address[address_book->size++] = tmp;
 	}
-	printf("ÎÄ¼şÒÑÔØÈë£¡\n");
+	printf("æ–‡ä»¶å·²è½½å…¥ï¼\n");
 	fclose(fp);
 }
 
-// ±£´æ»º³åÇøµÄÊı¾İµ½ÎÄ¼şÖĞ
+// Save the live contacts to the file.
 PRIVATE void SaveBook(AddressBook* address_book) {
 	FILE* fp = fopen("address_book.txt", "w");
 	
@@ -69,54 +69,54 @@ PRIVATE void SaveBook(AddressBook* address_book) {
 		strerror(errno);
 		exit(EXIT_FAILURE);
 	}
-	// ½«»º³åÇøÄÚµÄËùÓĞÄÚÈİĞ´ÈëÎÄ¼ş
+	// Write all live records from the array.
 	int n = fwrite(address_book->all_address, sizeof(PersonInfo), address_book->size, fp);
 	if (n != address_book->size) {
 		strerror(errno);
 		exit(EXIT_FAILURE);
 	}
-	printf("ÎÄ¼şÒÑ±£´æ£¡\n");
+	printf("æ–‡ä»¶å·²ä¿å­˜ï¼\n");
 	fclose(fp);
 }
 
 
 int Menu(void) {
 	printf("\n\n\n\n\n\t\t\t\t\t\t AddressBook Management System\n");
-	printf("\t\t\t\t\t\t     @author£ºShepard Wang \n");
-	printf("\t\t\t\t\t\033[0;42m ´úÂëÏêÏ¸×¢ÊÍÒÔ¼°½²½â¼û¹«ÖÚºÅ£º²»»á±à³ÌµÄ³ÌĞòÔ² \033[0m \n");
+	printf("\t\t\t\t\t\t     @authorï¼šShepard Wang \n");
+	printf("\t\t\t\t\t\033[0;42m ä»£ç è¯¦ç»†æ³¨é‡Šä»¥åŠè®²è§£è§å…¬ä¼—å·ï¼šä¸ä¼šç¼–ç¨‹çš„ç¨‹åºåœ† \033[0m \n");
 	printf("\t\t\t\t\t\t    ======================\n");
-	printf("\t\t\t\t\t\t    ***     0.ÍË³ö     ***\n");
-	printf("\t\t\t\t\t\t    ***  1.ĞÂÔöÁªÏµÈË  ***\n");
-	printf("\t\t\t\t\t\t    ***  2.É¾³ıÁªÏµÈË  ***\n");
-	printf("\t\t\t\t\t\t    ***  3.²éÕÒÁªÏµÈË  ***\n");
-	printf("\t\t\t\t\t\t    ***  4.ĞŞ¸ÄÁªÏµÈË  ***\n");
-	printf("\t\t\t\t\t\t    ***  5.´òÓ¡ÁªÏµÈË  ***\n");
-	printf("\t\t\t\t\t\t    ***  6.Çå³ıÁªÏµÈË  ***\n");
-	printf("\t\t\t\t\t\t    ***  7.ÅÅĞòÁªÏµÈË  ***\n");
+	printf("\t\t\t\t\t\t    ***     0.é€€å‡º     ***\n");
+	printf("\t\t\t\t\t\t    ***  1.æ–°å¢è”ç³»äºº  ***\n");
+	printf("\t\t\t\t\t\t    ***  2.åˆ é™¤è”ç³»äºº  ***\n");
+	printf("\t\t\t\t\t\t    ***  3.æŸ¥æ‰¾è”ç³»äºº  ***\n");
+	printf("\t\t\t\t\t\t    ***  4.ä¿®æ”¹è”ç³»äºº  ***\n");
+	printf("\t\t\t\t\t\t    ***  5.æ‰“å°è”ç³»äºº  ***\n");
+	printf("\t\t\t\t\t\t    ***  6.æ¸…é™¤è”ç³»äºº  ***\n");
+	printf("\t\t\t\t\t\t    ***  7.æ’åºè”ç³»äºº  ***\n");
 	printf("\t\t\t\t\t\t    ======================\n");
 
-	printf("ÇëÊäÈëÄãµÄÑ¡Ôñ£º");
+	printf("è¯·è¾“å…¥ä½ çš„é€‰æ‹©ï¼š");
 	int choice;
 	scanf("%d", &choice);
 
 	return choice;
 }
 
-//³õÊ¼»¯
+// Initialize an empty address book.
 void InitBook(AddressBook* address_book) {
 
 	address_book->size = 0;
-	//¾¡Á¿ÉÙÓÃ magic number(²»Ã÷º¬ÒåµÄÊı×Ö)
+	// Name limits so their purpose is visible at the call site.
 	address_book->all_address = NULL;
 	address_book->capacity = 0;
 
-	// ³õÊ¼»¯ºÃ»º³åÇøºó´ÓÎÄ¼ş¶ÁÈ¡Êı¾İ
+	// Initialize the array before loading the saved contacts.
 	LoadBook(address_book);
 }
 
 void AddPersonInfo(AddressBook* address_book) {
 	
-	printf("ĞÂÔöÁªÏµÈË\n");
+	printf("æ–°å¢è”ç³»äºº\n");
 
 	if (address_book->size >= address_book->capacity) {
 		ReallocBook(address_book);
@@ -124,9 +124,9 @@ void AddPersonInfo(AddressBook* address_book) {
 
 	PersonInfo* info = &address_book->all_address[address_book->size];
 	
-	printf("ÇëÊäÈëÁªÏµÈËĞÕÃû£º");
+	printf("è¯·è¾“å…¥è”ç³»äººå§“åï¼š");
 	scanf("%s", info->name);
-	printf("ÇëÊäÈëÁªÏµÈËµç»°£º");
+	printf("è¯·è¾“å…¥è”ç³»äººç”µè¯ï¼š");
 	scanf("%s", info->phone);
 
 	address_book->size++;
@@ -136,39 +136,39 @@ void AddPersonInfo(AddressBook* address_book) {
 
 void DelPersonInfo(AddressBook* address_book) {
 	
-	//É¾³ıµÄ·½·¨ºÜ¶à£¬¿ÉÒÔ¸ù¾İĞÕÃû£¬µç»°£¬ĞòºÅµÈµÈÀ´É¾³ı£¬
-	//ÕâÀïÎÒÃÇ¾ÍÓÃÎÒ¸öÈË±È½Ï³£ÓÃµÄ ËÑË÷Ãû×ÖµÄÉ¾³ı·½·¨
+	// A contact can be selected by name, phone number, or index.
+	// This operation selects contacts by name.
 
 	char search_name[100] = { 0 };
 
-	printf("É¾³ıÁªÏµÈË\n");
-	printf("ÇëÊäÈëÁªÏµÈËĞÕÃû£º");
+	printf("åˆ é™¤è”ç³»äºº\n");
+	printf("è¯·è¾“å…¥è”ç³»äººå§“åï¼š");
 	scanf("%s", search_name);
 
 	int name_exist = FindName(address_book, search_name);
 	
-	//ÕâÀï×¢Òâ FindName ·µ»ØÖµÉè¶¨£¬Òª±»É¾³ıµÄÔªËØÏÂ±ê¿ÉÄÜÊÇ 0£¬ÕâÖÖÇé¿öÏÂ»á·µ»Ø 0 
+	// Zero is a valid index returned by FindName.
 	if (name_exist == -1) {
-		printf("¸ÃÁªÏµÈË²»´æÔÚ£¡\n");
+		printf("è¯¥è”ç³»äººä¸å­˜åœ¨ï¼\n");
 		system("pause");
 		return;
 	}
 
-	//É¾³ıÁËÏàÍ¬ĞÕÃûµÄµÚÒ»¸öºó£¬¼ÌĞøÑ°ÕÒ¸ÄÃû×Ö£¬Èç¹ûÕÒµ½ÁË£¬ÖØ¸´ÉÏÃæµÄ²Ù×÷£¬Èç¹ûÃ»ÕÒµ½£¬ÍË³öÑ­»·
-	//ÏàÍ¬µÄĞÕÃûµÄÇé¿ö±È½Ï¸´ÔÓ£¬ÔÚĞŞ¸Ä£¬²éÕÒ£¬ÅÅĞòµÈµÈ³¡¾°¶¼»á´øÀ´Âé·³£¬
-	//¶øÇÒÆ½Ê±ÄãµÄÍ¨Ñ¶Â¼ÖĞÄÑµÀ»á½«Á½¸öÏàÍ¬ĞÕÃûµÄÈËµÄ±¸×¢Ğ´³ÉÒ»ÑùµÄÂğ£¿
-	//ËùÒÔ£¬ÎÒ½ö½öÔÚÉ¾³ı¹¦ÄÜÖĞÊµÏÖÒ»ÖÖÕë¶ÔÏàÍ¬ĞÕÃûµÄÇé¿öµÄÉè¼ÆË¼Â·£¬ºóÃæµÄÆäËû¹¦ÄÜÄ¬ÈÏÃ»ÓĞÖØ¸´ĞÕÃûµÄÇé¿ö¡£
+	// After each deletion, search again for another contact with the same name.
+	// Duplicate names also affect lookup, editing, and sorting.
+	// A real address book may distinguish these people with different labels.
+	// This example handles duplicates during deletion. The other operations assume distinct names.
 	while (name_exist != -1) {
 		
-		//½« all_address Êı×éµÄ×îºóÒ»¸öÔªËØ¸³Öµ¸øÒªÉ¾³ıµÄÔªËØ£¬Íê³ÉÉ¾³ı
-		//½á¹¹ÌåÀàĞÍÊÇ¿ÉÒÔÖ±½Ó¸³ÖµµÄ
+		// Fill the vacated slot with the last live entry.
+		// A structure assignment copies all its fields.
 		address_book->all_address[name_exist] = address_book->all_address[address_book->size - 1];
 		address_book->size--;
-		// ¼ÌĞøÑ°ÕÒÍ¬ÃûÈË
+		// Continue searching for contacts with the same name.
 		name_exist = FindName(address_book, search_name);
 	}
 
-	printf("É¾³ı³É¹¦£¡\n");
+	printf("åˆ é™¤æˆåŠŸï¼\n");
 	
 	system("pause");
 }
@@ -178,13 +178,13 @@ void FindPersonInfo(AddressBook* address_book) {
 
 	char search_name[100] = { 0 };
 
-	//ËÑË÷ÈËµÄ·½Ê½Ò²ºÜ¶à£¬ÎÒÃÇÕâÀïÓÃËÑË÷Ãû×ÖµÄ·½·¨
-	printf("¸üĞÂÁªÏµÈË\n");
-	printf("ÇëÊäÈëÈËÃû£º");
+	// Look up the contact by name.
+	printf("æ›´æ–°è”ç³»äºº\n");
+	printf("è¯·è¾“å…¥äººåï¼š");
 	scanf("%s", search_name);
 
 	for (int i = 0; i < address_book->size; i++) {
-		PersonInfo* info = &address_book->all_address[i];// ´´½¨Ò»¸ö PersonInfo ÀàĞÍµÄ±äÁ¿¼ò»¯³ÌĞò£¬²»È»ÏÂÃæµÄĞÕÃû·ÃÎÊ¾ÍÌ«³¤ÁË
+		PersonInfo* info = &address_book->all_address[i];// Use a local PersonInfo pointer to keep the field access readable.
 		if (strcmp(info->name, search_name) == 0) {
 			printf("[%d] %s  %s\n", i, info->name, info->phone);
 		}
@@ -198,31 +198,31 @@ void ModifyPersonInfo(AddressBook* address_book) {
 	char search_name[100] = { 0 };
 	int isjump = 1;
 
-	printf("ĞŞ¸ÄÁªÏµÈË\n");
-	printf("ÇëÊäÈëÁªÏµÈËĞÕÃû£º");
+	printf("ä¿®æ”¹è”ç³»äºº\n");
+	printf("è¯·è¾“å…¥è”ç³»äººå§“åï¼š");
 	scanf("%s", search_name);
 
 	int name_exist = FindName(address_book, search_name);
 
 	if (name_exist == -1) {
-		printf("¸ÃÁªÏµÈË²»´æÔÚ£¡\n");
+		printf("è¯¥è”ç³»äººä¸å­˜åœ¨ï¼\n");
 		system("pause");
 		return;
 	}
 	
-	//ÓÅ»¯ÓÃ»§µÄÌåÑé
-	printf("ÇëÊäÈëĞÂµÄĞÕÃû£¬ÊäÈë 0 Ìø¹ı£º");
+	// Give the user feedback before the next operation.
+	printf("è¯·è¾“å…¥æ–°çš„å§“åï¼Œè¾“å…¥ 0 è·³è¿‡ï¼š");
 	scanf("%d", &isjump);
 	if (isjump) {
 		scanf("%s", address_book->all_address[name_exist].name);
 	}
-	printf("ÇëÊäÈëĞÂµÄµç»°£¬ÊäÈë 0 Ìø¹ı£º");
+	printf("è¯·è¾“å…¥æ–°çš„ç”µè¯ï¼Œè¾“å…¥ 0 è·³è¿‡ï¼š");
 	scanf("%d", &isjump);
 	if (isjump) {
 		scanf("%s", address_book->all_address[name_exist].phone);
 	}
 
-	printf("¸üĞÂ³É¹¦£¡\n");
+	printf("æ›´æ–°æˆåŠŸï¼\n");
 	system("pause");
 }
 
@@ -231,12 +231,12 @@ void PrintPersonInfo(AddressBook* address_book) {
 	PersonInfo* info;
 
 	if (address_book->size == 0) {
-		printf("µ±Ç°Ã»ÓĞÁªÏµÈË£¡\n");
+		printf("å½“å‰æ²¡æœ‰è”ç³»äººï¼\n");
 		system("pause");
 		return;
 	}
 
-	printf("ËùÓĞÁªÏµÈËĞÅÏ¢ÈçÏÂ£º\n");
+	printf("æ‰€æœ‰è”ç³»äººä¿¡æ¯å¦‚ä¸‹ï¼š\n");
 	
 	for (int i = 0; i < address_book->size; i++) {
 		info = &address_book->all_address[i];
@@ -248,34 +248,34 @@ void PrintPersonInfo(AddressBook* address_book) {
 
 void ClearPersonInfo(AddressBook* address_book) {
 	
-	//Çå³ıËùÓĞĞÅÏ¢ÊÇÒ»ÖÖ Î£ÏÕµÄĞĞÎª£¬ÎÒÃÇ×îºÃÈÃÓÃ»§È·ÈÏÒ»´Î
-	//Ïà±ÈÄãÓ¦¸ÃÔÚ×Ô¼ºµÄÊÖ»úÉÏ»Ø¸´¹ı³ö³§ÉèÖÃ£¬ÏµÍ³Ó¦¸Ã»áÈÃÄãÈ·ÈÏ²»Ö¹Ò»´Î£¡
+	// Ask for confirmation before clearing every contact.
+	// The extra prompt gives the user a chance to cancel.
 	int is_continue = 0;
 
-	printf("Çå³ıËùÓĞÁªÏµÈË£¬ÄãÈ·¶¨Âğ£¿ÊäÈë 0 ¼ÌĞø: ");
+	printf("æ¸…é™¤æ‰€æœ‰è”ç³»äººï¼Œä½ ç¡®å®šå—ï¼Ÿè¾“å…¥ 0 ç»§ç»­: ");
 	scanf("%d", &is_continue);
 	if(is_continue == 0) {
-		//½« size ÖÃÎª 0 ¼´¿É£¬²»¹ıÄãÒ²¿ÉÒÔ½«Êı×éµÄÃ¿¸öÔªËØ¶¼½øĞĞÖØÖÃ
+		// Resetting size to zero makes all slots available again.
 		address_book->size = 0;
-		printf("Çå³ıÍê³É£¡\n");
+		printf("æ¸…é™¤å®Œæˆï¼\n");
 	}
-	printf("ÒÑÈ¡Ïû£¡\n");
+	printf("å·²å–æ¶ˆï¼\n");
 	
 	system("pause");
 }
 
 void SortPersonInfo(AddressBook* address_book) {
 
-	printf("ÅÅĞòÍ¨Ñ¶Â¼\n");
+	printf("æ’åºé€šè®¯å½•\n");
 
 	for (int i = 0; i < address_book->size - 1; i++) {
 		for (int j = 0; j < address_book->size - 1 - i; j++) {
 			PersonInfo* info = &address_book->all_address[j];
 			PersonInfo* info_next = &address_book->all_address[j + 1];
-			//¼òµ¥µÄÓÃ strcmp ½øĞĞÅÅĞò£¬²»¹ıÅÅĞòµÄĞĞÎª¸Ğ¾õÊÇ¡°Î´¶¨Òå¡±µÄ£¬
-			//¿´×ÅÓĞ¹æÂÉ£¬µ«ÔÙ¶àÊÔÊÔ»á·¢ÏÖºÜ¶àÇé¿ö²¢Ã»ÓĞ¹æÂÉ¡£
-			//Ò²»¹ÓĞºÜ¶à¿ÉÒÔÅÅĞòµÄº¯Êı¡£±ÈÈç£ºstrcoll,wcsscoll,wcscmp ÕâĞ©Ö»ÒªÄãÄÜÅª¶®£¬ÎÒÏëÄãÒ²¿ÉÒÔÓÃ¡£
-			//»òÕßÓĞÆäËû¸üºÃµÄÊµÏÖ°ì·¨£¬µ«Õâ²¢²»ÊÇÎÒÃÇÔÚÕâÀïµÄÖØµã¡£
+			// strcmp orders names by their unsigned byte values.
+			// Encoded names can sort differently from the order a speaker expects.
+			// For other ordering rules, see strcoll, wcscoll, and wcscmp.
+			// This exercise uses bytewise comparison.
 			if (strcmp(info->name, info_next->name) > 0) {
 				PersonInfo tmp;
 				tmp = *info;
@@ -284,14 +284,14 @@ void SortPersonInfo(AddressBook* address_book) {
 			}
 		}
 	}
-	printf("ÅÅĞò³É¹¦£¡\n");
+	printf("æ’åºæˆåŠŸï¼\n");
 
 	system("pause");
 }
 
 void DestoryBook(AddressBook* address_book) {
 
-	// ÔÚÒªÍË³ö³ÌĞòÊ±½«»º³åÇøÄÚµÄÄÚÈİĞ´ÈëÎÄ¼şÖĞ
+	// Save the contacts when leaving the program.
 	SaveBook(address_book);
 
 	free(address_book->all_address);

@@ -80,7 +80,7 @@ int mystrlen(const char* str) {
 
 	while (*end++);
 
-	//退出while循环时，多加了一次 1
+	// The final test advances the pointer past the terminating null character.
 	return end - str - 1;
 
 }
@@ -252,7 +252,7 @@ char* mystrcpy(char* str1, char* str2) {
 	assert(str1 != NULL && str2 != NULL);
 	assert(strlen(str1) >= strlen(str2));
 
-	//核心代码从这里开始， 上面的不懂可以加QQ群问我（群在我公众号关注回复的消息里）
+	// The character-copy loop starts here.
 	char* after = str1;
 
 	while (*str1++ = *str2++);

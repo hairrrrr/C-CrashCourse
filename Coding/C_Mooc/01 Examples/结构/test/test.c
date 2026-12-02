@@ -26,7 +26,7 @@ void f(enum color x) {
 
 int main() {
 
-	// ±äÁ¿ t µÄÀàÐÍÊÇ enum color 
+	// The variable t has type enum color.
 	enum  color t = yellow;
 
 	int y = blue;
@@ -35,7 +35,7 @@ int main() {
 
 	int choice;
 	if (scanf("%d", &choice) != 1) return 1;
-	t = (enum color)choice;//¿ÉÒÔµ±×÷ÕûÊýÊäÈëÊä³ö
+	t = (enum color)choice;// Read an integer before converting it to the enum type.
 
 	f(t);
 
@@ -58,7 +58,7 @@ int main() {
 	char* colorName = NULL;
 	int color = 0;
 
-	printf("ÊäÈëÄãÏ²»¶µÄÑÕÉ«Ëù¶ÔÓ¦µÄ´úÂë£º\n");
+	printf("è¾“å…¥ä½ å–œæ¬¢çš„é¢œè‰²æ‰€å¯¹åº”çš„ä»£ç ï¼š\n");
 	scanf("%d", &color);
 
 	if (color >= 0 && color < NumColors)
@@ -116,7 +116,7 @@ int main(void) {
 	today.month = 2;
 	today.day = 9;
 
-	printf("%dÄê - %dÔÂ - %dÈÕ\n", today.year, today.month, today.day);
+	printf("%då¹´ - %dæœˆ - %dæ—¥\n", today.year, today.month, today.day);
 
 	return 0;
 }
@@ -195,12 +195,12 @@ struct date {
 	int month;
 	int day;
 	int year;
-	//ÔÂ - ÈÕ - Äê ÔÛµÃ¹ú¼Ê»¯£¡
+	// Fields are stored in month, day, year order.
 };
 
-bool isleap(struct date d);//ÅÐ¶ÏÊÇ·ñÎªÈòÄê
-int NumberOfDays(struct date d);//ÅÐ¶ÏÌìÊý
-bool ErrorInputCheck(struct date d);//¼ì²éÊÇ·ñÊÇºÏ·¨ÊäÈë
+bool isleap(struct date d);// Test for a leap year.
+int NumberOfDays(struct date d);// Return the number of days in the selected month.
+bool ErrorInputCheck(struct date d);// Check whether the entered date is valid.
 
 int main(void) {
 
@@ -302,7 +302,7 @@ int main(void) {
 
 	struct date* p = &myday;
 
-	//Á½ÖÖ·ÃÎÊÖ¸Õë½á¹¹Ìå±äÁ¿³ÉÔ±·½Ê½
+	// Two equivalent ways to access a structure member through a pointer.
 	(*p).month = 12;
 
 	p->month = 12;
@@ -319,11 +319,11 @@ struct point {
 	int year;
 };
 
-struct point* getStruct(struct point* p);//ÊäÈë½á¹¹Ìåº¯Êý
+struct point* getStruct(struct point* p);// Read the fields of a structure.
 
-void outputStruct(struct point p);//Êä³ö½á¹¹Ìåº¯Êý
+void outputStruct(struct point p);// Display the fields of a structure.
 
-void printStruct(const struct point* p);//Êä³ö½á¹¹Ìåº¯Êý
+void printStruct(const struct point* p);// Display the fields of a structure.
 
 int main(void) {
 
@@ -352,7 +352,7 @@ struct point* getStruct(struct point* p) {
 
 void outputStruct(struct point p) {
 
-	printf("outputStruct£º\n");
+	printf("outputStructï¼š\n");
 	printf("%d - %d - %d\n", p.month, p.day, p.year);
 }
 
@@ -423,7 +423,7 @@ int main(void) {
 	return 0;
 }
 
-//Õâ¸ö½á¹¹Ìå±íÊ¾ ¶þÎ¬×ø±êÏµÖÐµãµÄ×ø±ê
+// A point in two-dimensional coordinates.
 
 #endif
 
@@ -433,7 +433,7 @@ struct point {
 	int y;
 };
 
-//Õâ¸ö½á¹¹Ìå±íÊ¾Ò»¸ö¾ØÐÎ (Á½µãÈ·¶¨Ò»¸ö¾ØÐÎ)
+// Two opposite corners describe this axis-aligned rectangle.
 struct rectangle {
 	struct point p1;
 	struct point p2;
@@ -468,8 +468,8 @@ int main(void) {
 
 	pr->p1.x;
 	(pr->p1).x;
-	//ÎªÊ²Ã´·ÃÎÊ point ²»ÐèÒªÓÃ -> ÄØ£¿
-	//ÒòÎªÔÚ rectangle ÖÐ point ²¢²»ÊÇÖ¸Õë½á¹¹Ìå
+	// Use the dot operator to select fields of the embedded point.
+	// The rectangle stores the point directly as a structure member.
 
 	pr->p3->x;
 
@@ -538,8 +538,8 @@ D:	p.data.a;
 struct { int x; int y; }x;
 struct { int x; int y; }y;
 
-A: ¡Ì
-B : ¡Á
+A: âˆš
+B : Ã—
 
 #endif
 
