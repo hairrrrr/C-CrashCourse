@@ -1,30 +1,21 @@
-#ifndef _WORKER_H_
-#define _WORKER_H_
+#ifndef COURSE_WORKER_H
+#define COURSE_WORKER_H
 
-#include<stdio.h> 
-#include<stdlib.h>
-#include<string.h>
+#include <stddef.h>
+#include <stdio.h>
 
-#define WORKER_MAX 20
+/* Keep the five 15-byte fields in their original on-disk order. */
+typedef struct {
+    char jobNo[15], name[15], gender[15], position[15], tel[15];
+} Worker;
 
-typedef struct workers
-{
-	char jobNo[15];			     //职工号
-	char name[15];				 //姓名
-	char gender[15];			 //性别
-	char position[15];			 //职务 
-	char tel[15];				 //电话 
+typedef struct {
+    Worker *items;
+    size_t count;
+} Roster;
 
-}struct_worker;
+FILE *lock_roster(const char *path);
+int load_roster(const char *path, Roster *roster);
+int save_roster(const char *path, const Roster *roster);
 
-int worker_cnt;
-
-void input_workers();
-void list_workers();
-void append_workers();
-void sort_workers();
-void inquiry_worker();
-void delete_worker();
-
-
-#endif 
+#endif

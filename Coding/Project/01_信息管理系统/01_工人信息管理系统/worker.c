@@ -1,315 +1,167 @@
 #define _CRT_SECURE_NO_WARNINGS
+#include "worker.h"
 
-#include"worker.h"
+#include <ctype.h>
+#include <errno.h>
+#include <stdint.h>
+#include <stdlib.h>
+#include <string.h>
 
-// ½»»»Á½¸ö×Ö·û´®Êı×é
-static void swap(char* str1, char* str2)
+static int read_word(const char *prompt, char *word, size_t size)
 {
-	char tmp[15];
-	strcpy(tmp, str1);
-	strcpy(str1, str2);
-	strcpy(str2, tmp);
+    int ch, fits = 1;
+    size_t n = 0;
+    fputs(prompt, stdout);
+    fflush(stdout);
+    do {
+        ch = getchar();
+    } while (ch != EOF && isspace((unsigned char)ch));
+    if (ch == EOF)
+        return 0;
+    do {
+        if (n + 1 < size)
+            word[n++] = (char)ch;
+        else
+            fits = 0;
+        ch = getchar();
+    } while (ch != EOF && !isspace((unsigned char)ch));
+    word[n] = '\0';
+    return fits;
 }
 
-/*ÊäÈëº¯Êı£¬Íê³É½«¼üÅÌÊäÈëµÄÖ°¹¤Êı¾İĞ´Èë´ÅÅÌ*/
-void input_workers()
+static int read_number(const char *prompt, long *value)
 {
-	int i;
-	struct_worker worker;			
-	FILE* fp;
-
-	system("cls");/*ÇåÆÁ*/
-
-	if ((fp = fopen("d:\\file1.txt", "wb")) == NULL)
-	{
-		printf("error in func: %s line: %d %s: \n", __func__, __LINE__, strerror(errno));
-		exit(EXIT_FAILURE);
-	}
-
-	printf("\n\tÇëÊäÈëÖ°¹¤ÈËÊı:");
-	scanf("%d", &worker_cnt); /*ÊäÈëÖ°¹¤ÈËÊı*/
-	for (i = 0; i < worker_cnt; i++)		
-	{
-		printf("\n\tÇëÊäÈëµÚ%dÃûÖ°¹¤ĞÅÏ¢:\n", i + 1);
-		printf("\tÖ°¹¤ºÅ:");
-		scanf("%s", worker.jobNo);
-		printf("\tĞÕÃû:");
-		scanf("%s", worker.name);
-		printf("\tĞÔ±ğ:");
-		scanf("%s", worker.gender);
-		printf("\tÖ°Îñ:");
-		scanf("%s", worker.position);
-		printf("\tµç»°:");
-		scanf("%s", worker.tel);
-
-		fwrite(&worker, sizeof(struct_worker), 1, fp);
-	}
-	fclose(fp);
-
-	printf("\n\tpress any key to continue...");
-	getchar();
-	getchar();
+    char text[32], *end;
+    if (!read_word(prompt, text, sizeof text))
+        return 0;
+    errno = 0;
+    *value = strtol(text, &end, 10);
+    return errno == 0 && *end == '\0' && *value >= 0;
 }
 
-
-/*ÏÔÊ¾º¯Êı£¬Íê³É½«ÎÄ¼şÖĞµÄÖ°¹¤Êı¾İÏÔÊ¾ÔÚÆÁÄ»ÉÏ*/
-void list_workers(){							
-	struct_worker worker;			
-	FILE* fp;
-	int cnt = worker_cnt;
-
-	system("cls");
-
-	if ((fp = fopen("d:\\file1.txt", "rb")) == NULL)
-	{
-		printf("error in func: %s line: %d %s: \n", __func__, __LINE__, strerror(errno));
-		exit(EXIT_FAILURE);
-	}
-
-	printf("\n\n\n\tÖ°¹¤ºÅ\tĞÕÃû\tĞÔ±ğ\tÖ°Îñ\tµç»°\n\n");
-	
-	while (cnt-- && (fread(&worker, sizeof(struct_worker), 1, fp) != 0))
-		printf("\t%s  \t%s \t%s \t%s \t%s\n", worker.jobNo, worker.name, worker.gender, worker.position, worker.tel);
-	
-	fclose(fp);
-	printf("\n\tpress any key to continue...");
-	getchar(); // ½ÓÊÜÊäÈë 2 ºóÇÃÏÂµÄ»Ø³µ
-	getchar();
-}
-
-
-/*×·¼Óº¯Êı£¬Íê³É½«¼üÅÌÉÏÊäÈëµÄÖ°¹¤Êı¾İ×·¼Óµ½ÎÄ¼şÖĞ*/
-void append_workers()			
+static int read_worker(Worker *w)
 {
-	int i, cnt;
-	struct_worker worker;
-	FILE* fp;
-
-	system("cls");
-
-	if ((fp = fopen("d:\\file1.txt", "ab")) == NULL)
-	{
-		printf("error in func: %s line: %d %s: \n", __func__, __LINE__, strerror(errno));
-		exit(EXIT_FAILURE);
-	}
-
-	printf("\tÇëÊäÈë×·¼ÓÈËÊı:");
-	scanf("%d", &cnt);
-	
-	for (i = 0; i < cnt; i++)
-	{
-		printf("\n\tÖ°¹¤ºÅ:");
-		scanf("%s", worker.jobNo);
-		printf("\tĞÕÃû:");
-		scanf("%s", worker.name);
-		printf("\tĞÔ±ğ:");
-		scanf("%s", worker.gender);
-		printf("\tÖ°Îñ:");
-		scanf("%s", worker.position);
-		printf("\tµç»°:");
-		scanf("%s", worker.tel);
-
-		fwrite(&worker, sizeof(struct_worker), 1, fp);
-	}
-	
-	worker_cnt += cnt;
-	fclose(fp);
-
-	printf("\n\tappend success! press any key to continue...");
-	getchar(); 
-	getchar();
+    return read_word("èŒå·¥å·: ", w->jobNo, sizeof w->jobNo)
+        && read_word("å§“å: ", w->name, sizeof w->name)
+        && read_word("æ€§åˆ«: ", w->gender, sizeof w->gender)
+        && read_word("èŒåŠ¡: ", w->position, sizeof w->position)
+        && read_word("ç”µè¯: ", w->tel, sizeof w->tel);
 }
 
-
-/*ÅÅĞòº¯Êı£¬Íê³É¶ÔÎÄ¼şÖĞµÄÖ°¹¤Êı¾İ°´Ö°¹¤ºÅÅÅĞò²¢ÏÔÊ¾ÔÚÆÁÄ»ÉÏ*/
-void sort_workers(){
-	int i, j;
-	struct_worker workers[WORKER_MAX];	
-	struct_worker tmp;
-	FILE* fp;
-
-	system("cls");
-
-	if ((fp = fopen("d:\\file1.txt", "rb+")) == NULL)
-	{
-		printf("error in func: %s line: %d %s: \n", __func__, __LINE__, strerror(errno));
-		exit(EXIT_FAILURE);
-	}
-
-	if (fread(workers, sizeof(struct_worker), worker_cnt, fp) != worker_cnt)
-	{
-		printf("error in func: %s line: %d %s: \n", __func__, __LINE__, strerror(errno));
-		exit(EXIT_FAILURE);
-	}
-
-	for (i = 0; i < worker_cnt - 1; i++)
-	{
-		for (j = i; j < worker_cnt - 1 - i; j++)
-		{
-			
-			if (strcmp(workers[j].jobNo, workers[j + 1].jobNo) > 0)
-			{
-				swap(workers[j].jobNo, workers[j + 1].jobNo);
-				swap(workers[j].gender, workers[j + 1].gender);
-				swap(workers[j].name, workers[j + 1].name);
-				swap(workers[j].position, workers[j + 1].position);
-				swap(workers[j].tel, workers[j + 1].tel);
-			}
-		}
-	}
-	
-	
-	fseek(fp, 0L, SEEK_SET); // ½«ÎÄ¼şÖ¸ÕëÖÃÓÚÎÄ¼şÍ·£¬ÖØĞÂ¿ªÊ¼Ğ´
-	fwrite(workers, sizeof(struct_worker), worker_cnt, fp);
-
-	printf("\n\n\n\t°´Ö°¹¤ÅÅĞò:\n");
-	printf("\n\tÖ°¹¤ºÅ\tĞÕÃû\tĞÔ±ğ\tÖ°Îñ\tµç»°\n\n");
-	for (i = 0; i < worker_cnt; i++)
-		printf("\t%s\t%s\t%s\t%s\t%s\n", workers[i].jobNo, workers[i].name, workers[i].gender, workers[i].position, workers[i].tel);
-	
-	fclose(fp);
-	printf("\n\tpress any key to continue...");
-	getchar();		
-	getchar();
-}
-
-
-/*²éÑ¯Ö°¹¤ */
-void inquiry_worker()         
-{	
-	int flg = 0;
-	struct_worker worker[WORKER_MAX];
-	char tar_name[15];
-	FILE* fp;
-
-	system("cls");
-
-	if ((fp = fopen("d:\\file1.txt", "rb")) == NULL)
-	{
-		printf("error in func: %s line: %d %s: \n", __func__, __LINE__, strerror(errno));
-		exit(EXIT_FAILURE);
-	}
-
-	printf("\n\tÇëÊäÈëÖ°¹¤µÄÖ°¹¤ºÅ:");
-	scanf("%s", tar_name);
-
-	if (fread(worker, sizeof(struct_worker), worker_cnt, fp) != worker_cnt)
-	{
-		printf("error in func: %s line: %d %s: \n", __func__, __LINE__, strerror(errno));
-		exit(EXIT_FAILURE);
-	}
-	
-	for (int i = 0; i < worker_cnt; i++) {
-
-		if (strcmp(tar_name, worker[i].name) == 0)
-		{
-			printf("\n\n\n\tÖ°¹¤ºÅ\tĞÕÃû\tĞÔ±ğ\tÖ°Îñ\tµç»°\n\n");
-			printf("\t%s\t%s\t%s\t%s\t%s\n", worker[i].jobNo, worker[i].name, worker[i].gender, worker[i].position, worker[i].tel);
-			flg = 1;
-			break;
-		}
-	}
-
-	if (flg == 0)
-		printf("¸ÃÖ°¹¤²»´æÔÚ£¡");
-
-	fclose(fp);
-
-	printf("\n\tpress any key to continue...");
-	getchar();
-	getchar();
-}
-
-
-/*É¾³ıº¯Êı£¬Íê³É½«ÎÄ¼şÖĞµÄÖ°¹¤Êı¾İÉ¾³ı*/
-void delete_worker()            
+static int enter_workers(Roster *roster, int append)
 {
-	int i, j, flg = 0;
-	struct_worker workers[WORKER_MAX], del_jobNo[15];
-	FILE* fp;
-
-	system("cls");
-
-	if ((fp = fopen("d:\\file1.txt", "rb+")) == NULL)
-	{
-		printf("error in func: %s line: %d %s: \n", __func__, __LINE__, strerror(errno));
-		exit(EXIT_FAILURE);
-	}
-
-	printf("\n\n ÇëÊäÈëÒªÉ¾³ıÖ°¹¤µÄÖ°¹¤ºÅ:  ");
-	scanf("%s", del_jobNo);
-	
-	if (fread(workers, sizeof(struct_worker), worker_cnt, fp) != worker_cnt)
-	{
-		printf("error in func: %s line: %d %s: \n", __func__, __LINE__, strerror(errno));
-		exit(EXIT_FAILURE);
-	}
-
-	
-	for (i = 0; i < worker_cnt; i++)
-		if (strcmp(workers[i].jobNo, del_jobNo) == 0)
-		{
-			flg = 1;
-			break;
-		}
-			
-
-	if (flg == 0)
-		printf("¸ÃÖ°¹¤²»´æÔÚ£¡");
-	else
-	{
-		for (j = i; j < worker_cnt - 1; j++) 
-		{
-			strcpy(workers[j].jobNo, workers[j + 1].jobNo);
-			strcpy(workers[j].gender, workers[j + 1].gender);
-			strcpy(workers[j].name, workers[j + 1].name);
-			strcpy(workers[j].position, workers[j + 1].position);
-			strcpy(workers[j].tel, workers[j + 1].tel);
-		}
-		worker_cnt--;
-
-		fseek(fp, 0L, SEEK_SET);
-		fwrite(workers, sizeof(struct_worker), worker_cnt, fp);
-
-		printf("É¾³ı³É¹¦£¡");
-	}
-
-	fclose(fp);
-	getchar();
-	getchar();
+    long count;
+    size_t base = append ? roster->count : 0;
+    if (!read_number("èŒå·¥äººæ•°: ", &count) ||
+        (size_t)count > SIZE_MAX / sizeof(Worker) - base)
+        return 0;
+    size_t total = base + (size_t)count;
+    Worker *items = total ? calloc(total, sizeof *items) : NULL;
+    if (total && !items)
+        return 0;
+    if (base)
+        memcpy(items, roster->items, base * sizeof *items);
+    for (size_t i = base; i < total; ++i) {
+        if (!read_worker(&items[i])) {
+            free(items);
+            return 0;
+        }
+    }
+    free(roster->items);
+    roster->items = items;
+    roster->count = total;
+    return 1;
 }
 
-
-int main(void)			/*Ö÷º¯Êı£¬Íê³É³ÌĞò²Ëµ¥µÄÏÔÊ¾²¢µ÷ÓÃÒÔÉÏ¸÷º¯Êı*/
+static void print_worker(const Worker *w)
 {
-	int choice;
-	do
-	{
-		system("cls");	/*ÇåÆÁ*/
-		printf("\n\n\n\n\n\t\t\t\t\t Personnel File Management System\n");	/*ÏÔÊ¾³ÌĞò²Ëµ¥*/
-		printf("\n\n\t\t\t\t\t*********************************\n\n");
-		printf("\t\t\t\t\t\t1----ÊäÈëÖ°¹¤ĞÅÏ¢\n");
-		printf("\t\t\t\t\t\t2----ÏÔÊ¾Ö°¹¤ĞÅÏ¢\n");
-		printf("\t\t\t\t\t\t3----×·¼ÓÖ°¹¤ĞÅÏ¢\n");
-		printf("\t\t\t\t\t\t4----ÅÅĞòÖ°¹¤ĞÅÏ¢\n");
-		printf("\t\t\t\t\t\t5----²éÑ¯Ö°¹¤ĞÅÏ¢\n");
-		printf("\t\t\t\t\t\t6----É¾³ıÖ°¹¤ĞÅÏ¢\n");
-		printf("\t\t\t\t\t\t0----ÍË³ö\n");
-		printf("\n\t\t\t\t\t*********************************\n");
-		printf("\n\t\t\tÇëÑ¡Ôñ:");
-		scanf("%d", &choice);
-		
-		switch (choice)
-		{
-			case 1:	input_workers();    break;		/*µ÷ÓÃÊäÈëº¯Êı*/
-			case 2:	list_workers();		break;		/*µ÷ÓÃÏÔÊ¾º¯Êı*/
-			case 3:	append_workers();   break;		/*µ÷ÓÃ×·¼Óº¯Êı*/
-			case 4:	sort_workers();		break;		/*µ÷ÓÃÅÅĞòº¯Êı*/
-			case 5:	inquiry_worker();	break;		/*µ÷ÓÃ²éÑ¯º¯Êı*/
-			case 6:	delete_worker();	break;		/*µ÷ÓÃÉ¾³ıº¯Êı*/
-			case 0:	exit(0);						/*½áÊø³ÌĞòµÄÔËĞĞ*/
-		}
-	} while (choice != 0);
+    printf("%s\t%s\t%s\t%s\t%s\n", w->jobNo, w->name, w->gender, w->position, w->tel);
 }
 
+static void list_workers(const Roster *roster)
+{
+    puts("èŒå·¥å·\tå§“å\tæ€§åˆ«\tèŒåŠ¡\tç”µè¯");
+    for (size_t i = 0; i < roster->count; ++i)
+        print_worker(&roster->items[i]);
+}
 
+static int by_job_number(const void *a, const void *b)
+{
+    const Worker *left = a, *right = b;
+    return strcmp(left->jobNo, right->jobNo);
+}
+
+static int menu(const char *path, Roster *roster)
+{
+    for (;;) {
+        long choice;
+        puts("\nPersonnel File Management System\n1 è¾“å…¥èŒå·¥ä¿¡æ¯  2 æ˜¾ç¤ºèŒå·¥ä¿¡æ¯  3 è¿½åŠ èŒå·¥ä¿¡æ¯"
+             "\n4 æ’åºèŒå·¥ä¿¡æ¯  5 æŒ‰èŒå·¥å·æŸ¥è¯¢  6 åˆ é™¤èŒå·¥ä¿¡æ¯  0 é€€å‡º");
+        if (!read_number("è¯·é€‰æ‹©: ", &choice))
+            return feof(stdin) && !ferror(stdin);
+        if (choice == 0)
+            return 1;
+        if (choice == 2) {
+            list_workers(roster);
+            continue;
+        }
+        if (choice == 1 || choice == 3) {
+            if (!enter_workers(roster, choice == 3)) {
+                fputs("è¾“å…¥ä¸å®Œæ•´æˆ–æ— æ³•åˆ†é…å†…å­˜ã€‚\n", stderr);
+                return 0;
+            }
+        } else if (choice == 4) {
+            if (roster->count > 1)
+                qsort(roster->items, roster->count, sizeof *roster->items, by_job_number);
+            list_workers(roster);
+        } else if (choice == 5 || choice == 6) {
+            char id[sizeof roster->items[0].jobNo];
+            if (!read_word("è¯·è¾“å…¥èŒå·¥å·: ", id, sizeof id))
+                return 0;
+            size_t i = 0;
+            while (i < roster->count && strcmp(id, roster->items[i].jobNo) != 0)
+                ++i;
+            if (i == roster->count) {
+                puts("è¯¥èŒå·¥ä¸å­˜åœ¨ï¼");
+                continue;
+            }
+            if (choice == 5) {
+                print_worker(&roster->items[i]);
+                continue;
+            }
+            memmove(&roster->items[i], &roster->items[i + 1],
+                    (roster->count - i - 1) * sizeof *roster->items);
+            --roster->count;
+        } else {
+            puts("è¯·è¾“å…¥ 0 åˆ° 6ã€‚");
+            continue;
+        }
+        if (!save_roster(path, roster)) {
+            perror(path);
+            return 0;
+        }
+    }
+}
+
+int main(int argc, char **argv)
+{
+    if (argc > 2) {
+        fprintf(stderr, "Usage: %s [record-file]\n", argv[0]);
+        return EXIT_FAILURE;
+    }
+    const char *path = argc == 2 ? argv[1] : "file1.txt";
+    Roster roster = {NULL, 0};
+    FILE *lock = lock_roster(path);
+    if (!lock) {
+        perror(path);
+        return EXIT_FAILURE;
+    }
+    int ok = load_roster(path, &roster);
+    if (ok)
+        ok = menu(path, &roster);
+    else
+        perror(path);
+    free(roster.items);
+    fclose(lock);
+    return ok ? EXIT_SUCCESS : EXIT_FAILURE;
+}
