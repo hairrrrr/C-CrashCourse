@@ -1,3 +1,7 @@
+# 常用字符串函数
+
+[English](./%E4%B8%80%E7%AF%87%E7%9C%8B%E6%87%82%20C%E8%AF%AD%E8%A8%80%E5%B8%B8%E7%94%A8%20%E5%AD%97%E7%AC%A6%E4%B8%B2%E5%87%BD%E6%95%B0%EF%BC%8C%E5%85%A8%E7%BD%91%E6%9C%80%E5%85%A8%E6%95%B4%E7%90%86%EF%BC%81.en.md)
+
 字符串函数 指的是头文件 ` stdio.h ` 中的输入输出函数 和 头文件`string.h`里定义的我们平时直接使用的函数。
 一下是本节重点讲解的 10 个函数。对于生僻点的字符串函数我们以后再讲。
 
@@ -56,7 +60,7 @@ A
 ```
 
 上面我说慢慢来的时候也许有同学不屑：“这还用慢慢来？早会了！”
-那好吧，`putchar` 的上面的定义中说它等价于 `putc` 
+那好吧，`putchar` 的上面的定义中说它等价于 `putc`
 要不我们再来看看 putc 是怎么定义的？与 putc 类似的还有个 `fputc`
 要想真正理解它们还得看看 `ferror`，一个个来呗？
 ![](https://img-blog.csdnimg.cn/202002062210064.jpg)
@@ -80,7 +84,7 @@ A watched pot never boils —— 心急吃不了热豆腐
 int main(void) {
 
 	int ch;
-	
+
 	while ((ch = getchar()) != EOF) {
 		putchar(ch);
 	}
@@ -101,8 +105,8 @@ int main(void) {
 
 ### （二）strlen & strnlen_s
 帮你理解：
-strlen： string lenth 
-####  strlen 
+strlen： string lenth
+#### strlen
 >`size_t strlen( const char *str )`
 >**头文件**：`string.h`
 >**参数**：str	-	指向要检测的空终止字符串的指针
@@ -133,10 +137,10 @@ strlen： string lenth
 int main() {
 
 	char* str = NULL;
-	
+
 	//str为空指针，行为未定义。程序会崩溃
 	printf("%d\n", strlen(str));
-	
+
 	//str为空指针，返回 0
 	printf("%d\n", strnlen_s(str, 1));
 
@@ -148,7 +152,7 @@ int main() {
 int main() {
 
 	char str[] = { 'H', 'E', 'L', 'L', 'O', };
-	
+
 	printf("%d\n", strlen(str));
 
 	printf("%d\n", strnlen_s(str, (size_t)sizeof(str)));
@@ -213,9 +217,9 @@ mystrlen 的写法有很多，如果你的编译器是 VS，你甚至可以直�
 
 ```c
 int mystrlen(const char* str) {
-	
+
 	char* end = str;
-	
+
 	while ( *end++ );
 
 	//退出while循环时，多加了一次 1
@@ -233,7 +237,7 @@ int main() {
 }
 ```
 ![](https://img-blog.csdnimg.cn/2020020814321837.jpg)
-###  (三) strcmp & strncmp
+### (三) strcmp & strncmp
 如何记忆？
 strcmp:string compare
 lhs:left-hand side
@@ -283,9 +287,9 @@ int main() {
 	//'M' 后的字符是不可预测的。但是肯定都比0大，所以输出 0 或 1
 	//你可以试试将 str1 也改为 str2 的数组形式， 试试结果会不会为 -1
 	char str1[3] = "JIM";
-	
+
 	printf("%d\n", strcmp(str1, str2));
-	
+
 
 	return 0;
 }
@@ -299,7 +303,7 @@ int main() {
 
 	printf("%d\n", strcmp(str1, str2));
 	//输出 1, str1 > str2
-	
+
 	printf("%d\n", strncmp(str1, str2, 5));
 	//输出 0， str1 = str2
 	return 0;
@@ -337,7 +341,7 @@ int main() {
 
 ```c
 int mystrcmp(char* str1, char* str2) {
-	
+
 	while (1) {
 		if (*str1 != *str2)
 			break;
@@ -440,7 +444,7 @@ int main() {
 
 	char str1[] = "hello";
 	char str2[] = "hello world";
-	
+
 	//两个函数都会报错
 	strcpy(str1, str2);
 	//strncpy(str1, str2, 12);
@@ -483,7 +487,7 @@ Hello烫烫蘢
 #include<assert.h>
 
 char* mystrcpy(char* str1, char* str2) {
-	
+
 	assert(str1 != NULL && str2 != NULL);
 	assert(strlen(str1) >= strlen(str2));
 
@@ -549,7 +553,7 @@ int main() {
 
 	char str1[11] = "Hello";
 	char* str2 = " World";
-	
+
 	//11刚好可以放下"Hello World"，但是因为没有'\0' 的位置，程序崩溃。
 	strcat(str1, str2);
 	puts(str1);
@@ -563,7 +567,7 @@ int main() {
 
 	char str1[11] = "Hello";
 	char str2[3] = {'J', 'I', 'M'};//程序崩溃
-	
+
 	strcat(str1, str2);
 	puts(str1);
 
@@ -630,9 +634,6 @@ int main() {
 
 [指针入门](https://mp.weixin.qq.com/s/0DD10hQQ4411ycbKSpghTw)
 [你不知道的素数判断方法](https://mp.weixin.qq.com/s/T-ovU-PIunKFrgH1ZVLOLw)
-
-
-
 
 
 参考资料：cppreference.com

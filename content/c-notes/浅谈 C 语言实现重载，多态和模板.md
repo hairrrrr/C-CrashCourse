@@ -1,3 +1,7 @@
+# 在 C 中表达重载与多态
+
+[English](./%E6%B5%85%E8%B0%88%20C%20%E8%AF%AD%E8%A8%80%E5%AE%9E%E7%8E%B0%E9%87%8D%E8%BD%BD%EF%BC%8C%E5%A4%9A%E6%80%81%E5%92%8C%E6%A8%A1%E6%9D%BF.en.md)
+
 ### C 语言实现重载，多态和模板
 
 #### 为什么 C 语言不支持重载
@@ -18,7 +22,7 @@
 
 `gcc` 编译器下，C 程序的函数名没有变化，但是 Cpp 程序的函数名称有了参数相关的后缀，这使得重载的 sum 函数底层的函数名称不同，编译器可以区分。
 
-####  C 语言实现重载
+#### C 语言实现重载
 
 | 函数                    | 描述                                                         |
 | ----------------------- | ------------------------------------------------------------ |
@@ -51,8 +55,8 @@ static void va_overload(int p1, int p2, ...)
   {
     va_list v;
     va_start(v, p2);
-    
-    int p3 = va_arg(v, int); 
+
+    int p3 = va_arg(v, int);
     va_end(v);
     va_overload3(p1, p2, p3);
 
@@ -86,11 +90,11 @@ static void print_nt_strings(const char* s, ...)
   va_list v;
   va_start(v, s);
 
-  /* Stop on NULL */ 
+  /* Stop on NULL */
   while(s)
   {
     printf("%s\n", s);
-    /* Grab next parameter */ 
+    /* Grab next parameter */
     s = va_arg(v, const char*);
   }
 
@@ -109,7 +113,6 @@ Hello
 World
 brrrrr~~~
 ```
-
 
 
 上面的函数将会打印传递给他的 C 字符串。无论最后一个指针是否是 NULL 。这里的问题是需要记得最后在参数列表后加上 NULL 。如果它丢掉了，上面的函数将会把栈上的值当作 `const char*` 指针然后尝试将其打印出来。这回引发未定义行为，这可能会使这个程序崩溃。
@@ -154,8 +157,7 @@ World
 ```
 
 
-
-####  C 语言实现多态
+#### C 语言实现多态
 
 下面程序的本质就是 C++ 多态的实现
 
@@ -173,16 +175,16 @@ typedef struct VFunTable
 }VFunTable;
 
 // 基类
-typedef struct base 
+typedef struct base
 {
-  VFunTable vptr; 
+  VFunTable vptr;
   const char kind[20];
 }Base;
 
 // 派生类
-typedef struct derive 
+typedef struct derive
 {
- Base base; 
+ Base base;
  const char kind[20];
 }Derive;
 
@@ -209,10 +211,10 @@ void derive_sleep()
 void init(Base* b, Derive* d)
 {
   b->vptr.eat   = base_eat;
-  b->vptr.sleep = base_sleep; 
+  b->vptr.sleep = base_sleep;
 
   d->base.vptr.eat   = derive_eat;
-  d->base.vptr.sleep = derive_sleep; 
+  d->base.vptr.sleep = derive_sleep;
 }
 
 int main(void)
@@ -235,8 +237,7 @@ derive eat
 ```
 
 
-
-####  C 语言实现模板
+#### C 语言实现模板
 
 `##` 运算符可以将两个表达式“拼”起来
 

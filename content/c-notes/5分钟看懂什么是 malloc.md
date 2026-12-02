@@ -1,7 +1,9 @@
+# 用 malloc 分配数组
 
+[English](./5%E5%88%86%E9%92%9F%E7%9C%8B%E6%87%82%E4%BB%80%E4%B9%88%E6%98%AF%20malloc.en.md)
 
-# 初识 动态内存分配 
-###      动态内存分配的引入
+## 初识 动态内存分配
+### 动态内存分配的引入
 初学数组的时候，有一个问题经常困扰着我，就是：我们可不可以**自己在程序里定义一个数组的大小**而不是在函数开头先声明一个很大的数组，然后仅仅使用它的一小部分？
 
 请看下面的程序：
@@ -34,16 +36,16 @@ int main(void) {
 可以这么做：
 `int* arr = (int*)malloc(sizeof(int) * N)`
 
-`sizeof(int)` 代表数组中每个元素的类型
+`sizeof(int)` 是一个 int 对象占用的字节数
 `N` 代表数组的元素个数
 
 所以malloc的意义是向 堆区 要了一块`sizeof(int) * N` 这么大的空间
 
 ### malloc 与  free ——好哥俩
 #### malloc
->**头文件**：`stdlib`
+>**头文件**：`<stdlib.h>`
 >**原型**：`void* malloc(size_t size)`
->所以需要根据实际你需要的类型对其强制类型转换
+> 在 C 中，`malloc` 返回的 `void *` 可以直接赋给对象指针。包含 `<stdlib.h>` 后，可以写 `int *arr = malloc(N * sizeof *arr);`，并在使用前检查分配是否成功。[C11 草案 §6.3.2.3、§7.22.3.4](https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf)
 >**返回值**：
 >成功时，返回指向新分配内存的指针。为避免内存泄漏，必须用 free() 或 realloc() 解分配返回的指针。
 >失败时，返回空指针（NULL）
@@ -58,7 +60,7 @@ int main(void) {
 
 
 #### free
->**头文件**：`stdlib`
+>**头文件**：`<stdlib.h>`
 >**原型**：`void free( void* ptr );`
 >**参数**：指向要解分配的内存的指针
 >**返回值**：无
@@ -103,7 +105,7 @@ int main() {
 	int* p;
 
 	p = (int*)malloc(100 * 1024);
-	
+
 	p++;	//改变了 p 的首地址;
 
 	free(p);//free 没有得到 malloc时 分配给p的首地址，程序崩溃
@@ -111,7 +113,7 @@ int main() {
 }
 ```
 
-注释3：free释放空间后，被释放的指针成为野指针，不能直接使用它 
+注释3：free释放空间后，被释放的指针成为野指针，不能直接使用它
 
 ```c
 #include<stdio.h>
@@ -121,7 +123,7 @@ int main() {
 	int* p;
 
 	p = (int*)malloc(100 * 1024);
-	
+
 	p++;
 
 	free(p);
@@ -187,10 +189,10 @@ int main(void) {
 #include<stdlib.h>
 
 int main(void) {
-	
+
 	void* p;
 	int i = 0;
-     
+
     //每次申请100M，失败返回空指针0，退出循环
 	while ((p = malloc(1024 * 1024 * 100)))
 		i++;

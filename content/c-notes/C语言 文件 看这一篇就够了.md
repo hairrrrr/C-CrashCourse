@@ -1,3 +1,7 @@
+# C 文件输入输出
+
+[English](./C%E8%AF%AD%E8%A8%80%20%E6%96%87%E4%BB%B6%20%E7%9C%8B%E8%BF%99%E4%B8%80%E7%AF%87%E5%B0%B1%E5%A4%9F%E4%BA%86.en.md)
+
 **想看更好排版，可以看原文**
 [点击看原文](https://mp.weixin.qq.com/s/H1Yp5miEf8NP4HdP8OECqg)
 
@@ -285,11 +289,11 @@ int main(void) {
 >·`int scanf( const char          *format, ... )`;(C99 前)
 >
 >`int scanf( const char *restrict format, ... )`;(C99 起)
->(2)	
+>(2)
 >`int fscanf( FILE          *stream, const char          *format, ... )`;(C99 前)
 >
 >`int fscanf( FILE *restrict stream, const char *restrict format, ... )`;(C99 起)
->(3)	
+>(3)
 >`int sscanf( const char          *buffer, const char          *format, ... )`;(C99 前)
 >
 >`int sscanf( const char *restrict buffer, const char *restrict format, ... )`;(C99 起)
@@ -319,19 +323,19 @@ int main(void) {
 >
 >`int printf( const char *restrict format, ... )`;(C99 起)
 >
->(2)	
+>(2)
 >
 >`int fprintf( FILE *stream, const char *format, ... )`;(C99 前)
 >
 >`int fprintf( FILE *restrict stream, const char *restrict format, ... );`(C99 起)
 >
->(3)	
+>(3)
 >
 >`int sprintf( char *buffer, const char *format, ... )`;(C99 前)
 >
 >`int sprintf( char *restrict buffer, const char *restrict format, ... )`;(C99 起)
 >
->(4)	
+>(4)
 >
 >`int snprintf( char *restrict buffer, int bufsz,  const char *restrict format, ... )`;(C99 起)
 >
@@ -377,7 +381,6 @@ else {
 例：
 ![写一个c程序](https://img-blog.csdnimg.cn/20200211232202971.png?x-oss-process=image/watermark,type_ZmFuZ3poZW5naGVpdGk,shadow_10,text_aHR0cHM6Ly9ibG9nLmNzZG4ubmV0L3FxXzQ0OTU0MDEw,size_16,color_FFFFFF,t_70)
 ![测试](https://img-blog.csdnimg.cn/20200211232237160.png?x-oss-process=image/watermark,type_ZmFuZ3poZW5naGVpdGk,shadow_10,text_aHR0cHM6Ly9ibG9nLmNzZG4ubmV0L3FxXzQ0OTU0MDEw,size_16,color_FFFFFF,t_70)
-
 
 
 #### 二进制文件
@@ -483,7 +486,7 @@ else {
 ###### 可移植性
 这一节，我们看了到各种比较复杂的函数，
 
-如`fprintf` `fscanf` `sprintf` `fopen` `fclose` `fread`  `fwrite` 
+如`fprintf` `fscanf` `sprintf` `fopen` `fclose` `fread`  `fwrite`
 
 我们也看到了文本文件的一些操作和二进制文件比较复杂的读写，而且你也不能直接从windows 上读我们到底以二进制的形式向文件内写了什么
 >这样的二进制文件不具备可移植性，因为在int 为32为的机器上写成的数据文件无法直接在int为64位的机器上正确读出
@@ -495,4 +498,3 @@ else {
 时至今日，我们已经很少用c语言这种最底层的文件读写方式了，要么用数据库，要么用第三方库
 
 *参考网站：https://zh.cppreference.com/*
-
