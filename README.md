@@ -194,8 +194,8 @@ C 语言初阶和进阶的内容来自我的博客
 
 <div id="exam">
 
-- <a href="https://mp.weixin.qq.com/s/qC0o0Gd7fxFGaCpbJKPdBQ">通讯录（基于文件）</a>
-- <a href="https://mp.weixin.qq.com/s/qen0ub82GCcF4s7RiE0C0A">信息管理系统（基于文件）</a>
+- 通讯录（基于文件） · [源码](./Coding/Project/02_通讯录) · [作者讲解](https://mp.weixin.qq.com/s/qC0o0Gd7fxFGaCpbJKPdBQ)
+- 工人信息管理系统（基于文件） · [源码和运行说明](./Coding/Project/01_信息管理系统/01_工人信息管理系统/README.md) · [作者讲解](https://mp.weixin.qq.com/s/qen0ub82GCcF4s7RiE0C0A)
 
 
 
