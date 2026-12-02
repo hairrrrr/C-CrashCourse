@@ -14,10 +14,10 @@ typedef struct AddressBook {
 	int size;
 	int capacity;
 }AddressBook;
-// size 的含义是：
-// 数组 all_address 下标范围在 [0,size) 内的元素是有意义的
-//                            [size, 200) 是我们没有用到的
-// capacity 可用的空间大小
+// The size field counts live entries.
+// Indices in [0, size) identify contacts.
+//                            The remaining slots are available for new contacts.
+// capacity is the number of allocated contact slots.
 
 
 int Menu(void);

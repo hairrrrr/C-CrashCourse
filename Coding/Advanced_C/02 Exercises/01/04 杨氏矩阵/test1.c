@@ -1,12 +1,12 @@
-//#### 4. 杨氏矩阵
+// #### 4. Search a row- and column-sorted matrix
 //
-//有一个数字矩阵，矩阵的每行从左到右是递增的，矩阵从上到下是递增的，请编写程序在这样的矩阵中查找某个数字是否存在。
+// Find a target in a matrix whose rows and columns are individually sorted in ascending order.
 //
 //
 //
-//要求：时间复杂度小于O(N);
+// Use fewer comparisons than a full scan of all cells.
 //
-//*可以先不去管复杂度问题，这里给出一种方便理解的算法。[参考文章](https://blog.csdn.net/sgbfblog/article/details/7745450?depth_1-utm_source=distribute.pc_relevant_right.none-task&utm_source=distribute.pc_relevant_right.none-task)*
+// The reference article illustrates the corner-search algorithm. [Walkthrough](https://blog.csdn.net/sgbfblog/article/details/7745450?depth_1-utm_source=distribute.pc_relevant_right.none-task&utm_source=distribute.pc_relevant_right.none-task)
 
 
 #include<stdio.h>
@@ -21,9 +21,9 @@ int searchYangMatrix(int arr[ROW][COL], int row, int col, int target, int positi
 int main(void) {
 
 	int target;
-	int position[2] = {-1, -1};//目标数在矩阵中的位置
+	int position[2] = {-1, -1};// Coordinates of the matching value.
 
-	//注意：杨氏矩阵并不是有序数列
+	// The entries need not form one sorted sequence in row-major order.
 	int arr[ROW][COL] = {
 		{1, 3, 5},
 		{2, 4, 6},
@@ -60,21 +60,21 @@ int searchYangMatrix(int arr[ROW][COL], int row, int col, int target, int positi
 
 	assert(arr != NULL);
 
-	//从矩阵的右上角开始搜寻
+	// Start at the upper-right corner.
 	int i = 0;
 	int j = col - 1;
 
 	while (i < row && j >= 0) {
 
-		//如果目标数比右上角的数大，则去掉这一行（因为右上角的数是这一行中最大的）
+		// If the target is larger than this row's largest candidate, discard the row.
 		if (target > arr[i][j])
 			i++;
-		//如果目标数比右上角的小，则去掉这一列（因为右上角的数是这一列中最小的）
+		// If the target is smaller than this column's smallest candidate, discard the column.
 		else if (target < arr[i][j])
 			j--;
 		else {
-			position[0] = j;//如果将数组右下角的元素放在二位坐标系的原点上， x 和数组的 列是对应的：x = col（元素所在位置的 col）
-			position[1] = row - 1 - i;// y 与 数组行的关系是 y = ROW - 1 - row（元素所在位置的 row）
+			position[0] = j;// The horizontal coordinate is the zero-based column index.
+			position[1] = row - 1 - i;// Count the vertical coordinate from the bottom using row - 1 - i.
 			return 1;
 		}
 

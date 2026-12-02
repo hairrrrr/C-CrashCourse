@@ -1,11 +1,11 @@
 #define _CRT_SECURE_NO_WARNINGS 1
 
-// 这是 atoi 实现的另一个版本
-// 上一个版本其实和库里面的 atoi 实现有的地方不是一致的
-// 比如库函数 atoi 处理字符串 "abc123", 返回的结果是 0 ，而上一个我实现的 MyAtoi 会返回 123
-//                            "+-123", 返回的结果是 0， 而MyAtoi 会返回 -123
-// 其实我觉得我都 atoi 函数更强大哈哈
-// 但是我们也应该规范一点，毕竟是库函数
+// A second implementation of the integer conversion exercise.
+// The first version accepts inputs that the standard atoi does not parse.
+// For "abc123", atoi returns zero while the first MyAtoi extracts 123.
+//                            For "+-123", atoi returns zero while the first MyAtoi extracts -123.
+// The first version deliberately accepts more input formats.
+// This version follows the library's leading-sign convention more closely.
 
 #include<stdio.h>
 #include<stdlib.h>
@@ -21,14 +21,14 @@ int MyAtoi_2(const char* str) {
 		return 0;
 	}
 
-	// 判断是否为空白字符（空格，换行，制表，翻页 ...）
+	// Skip leading whitespace, including spaces, tabs, newlines, and form feeds.
 	while (isspace((unsigned char)*str)) {
 		str++;
 	}
 
-	// 判断是否为正负号
-	// 用库函数 atoi 试一下就知道 "+-123" 这种字符串是无法转成数字的，所以这是一种要处理的情况
-	// 如果符号位的下一个不是数字，则返回 0
+	// Check for a leading sign.
+	// Two signs in "+-123" do not form a valid integer prefix.
+	// Return zero when a sign is not followed by a digit.
 	if (*str == '+' || *str == '-' ) {
 		
 		if (str[1] == '\0') {
@@ -45,18 +45,18 @@ int MyAtoi_2(const char* str) {
 		str++;
 	}
 
-	// 处理数字字符
+	// Accumulate the digits.
 	while (*str != '\0') {
 		if (isdigit((unsigned char)*str)) {
 			
-			// 判断一下会不会超过 int 的范围
+			// Check the limit before multiplying by ten.
 			if (ret > (INT_MAX - (*str - '0')) / 10) {
 				return INT_MAX;
 			}
 			ret = ret * 10 + (*str - '0');
 			
-			// 在 MyAtoi 中，我选择用数组存储每一位，然后从后向前依次乘以每一位的权重
-			// 但是这样直接加一个数之前先乘以 10 的做法更为简洁
+			// MyAtoi stores the digits and later applies their place values in reverse order.
+			// Multiplying the running value by ten incorporates the next digit directly.
 		}
 		else {
 			return 0;

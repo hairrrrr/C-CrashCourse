@@ -26,7 +26,7 @@ void f(enum color x) {
 
 int main() {
 
-	// 变量 t 的类型是 enum color
+	// The variable t has type enum color.
 	enum  color t = yellow;
 
 	int y = blue;
@@ -35,7 +35,7 @@ int main() {
 
 	int choice;
 	if (scanf("%d", &choice) != 1) return 1;
-	t = (enum color)choice;//可以当作整数输入输出
+	t = (enum color)choice;// Read an integer before converting it to the enum type.
 
 	f(t);
 
@@ -195,12 +195,12 @@ struct date {
 	int month;
 	int day;
 	int year;
-	//月 - 日 - 年 咱得国际化！
+	// Fields are stored in month, day, year order.
 };
 
-bool isleap(struct date d);//判断是否为闰年
-int NumberOfDays(struct date d);//判断天数
-bool ErrorInputCheck(struct date d);//检查是否是合法输入
+bool isleap(struct date d);// Test for a leap year.
+int NumberOfDays(struct date d);// Return the number of days in the selected month.
+bool ErrorInputCheck(struct date d);// Check whether the entered date is valid.
 
 int main(void) {
 
@@ -302,7 +302,7 @@ int main(void) {
 
 	struct date* p = &myday;
 
-	//两种访问指针结构体变量成员方式
+	// Two equivalent ways to access a structure member through a pointer.
 	(*p).month = 12;
 
 	p->month = 12;
@@ -319,11 +319,11 @@ struct point {
 	int year;
 };
 
-struct point* getStruct(struct point* p);//输入结构体函数
+struct point* getStruct(struct point* p);// Read the fields of a structure.
 
-void outputStruct(struct point p);//输出结构体函数
+void outputStruct(struct point p);// Display the fields of a structure.
 
-void printStruct(const struct point* p);//输出结构体函数
+void printStruct(const struct point* p);// Display the fields of a structure.
 
 int main(void) {
 
@@ -423,7 +423,7 @@ int main(void) {
 	return 0;
 }
 
-//这个结构体表示 二维坐标系中点的坐标
+// A point in two-dimensional coordinates.
 
 #endif
 
@@ -433,7 +433,7 @@ struct point {
 	int y;
 };
 
-//这个结构体表示一个矩形 (两点确定一个矩形)
+// Two opposite corners describe this axis-aligned rectangle.
 struct rectangle {
 	struct point p1;
 	struct point p2;
@@ -468,8 +468,8 @@ int main(void) {
 
 	pr->p1.x;
 	(pr->p1).x;
-	//为什么访问 point 不需要用 -> 呢？
-	//因为在 rectangle 中 point 并不是指针结构体
+	// Use the dot operator to select fields of the embedded point.
+	// The rectangle stores the point directly as a structure member.
 
 	pr->p3->x;
 

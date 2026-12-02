@@ -1,7 +1,7 @@
 #include<stdio.h>
 #include<string.h>
 
-#define Max_SIZE 50 //定义通讯录的大小
+#define Max_SIZE 50 // Capacity of the fixed contact list.
 
 typedef struct PersonInfo {
 	char name[100];
@@ -14,15 +14,15 @@ typedef struct AddressBook {
 }AddressBook;
 
 int FindName(AddressBook *address_book, char search_name[100]);
-//size 的含义是：
-//数组 all_address 下标范围在 [0,size) 内的元素是有意义的
-//                            [size, 200) 是我们没有用到的
+// The size field counts live entries.
+// Indices in [0, size) identify contacts.
+//                            The remaining slots are available for new contacts.
 
-//初始化
+// Initialize an empty address book.
 void init(AddressBook* address_book) {
 	
 	address_book->size = 0;
-	//尽量少用 magic number(不明含义的数字)
+	// Name limits so their purpose is visible at the call site.
 	for (int i = 0; i < Max_SIZE; i++) {
 		strcpy(address_book->all_address->name, " ");
 		strcpy(address_book->all_address->phone, " ");
@@ -57,7 +57,7 @@ void AddPersonInfo(AddressBook* address_book) {
 	if (address_book->size >= Max_SIZE) {
 		printf("通讯录已满，请先清除！\n");
 		return;
-		//虽然函数类型是 void 但是也是可以用 return 滴
+		// A void function may return early without a value.
 	}
 	PersonInfo* info = &address_book->all_address[address_book->size];
 	
@@ -71,8 +71,8 @@ void AddPersonInfo(AddressBook* address_book) {
 
 void DelPersonInfo(AddressBook* address_book) {
 	
-	//删除的方法很多，可以根据姓名，电话，序号等等来删除，
-	//这里我们就用我个人比较常用的 搜索名字的删除方法
+	// A contact can be selected by name, phone number, or index.
+	// This operation selects contacts by name.
 
 	char search_name[100] = { 0 };
 
@@ -82,20 +82,20 @@ void DelPersonInfo(AddressBook* address_book) {
 
 	int name_exist = FindName(address_book, search_name);
 	
-	//这里注意 FindName 返回值设定，要被删除的元素下标可能是 0，这种情况下会返回 0
+	// Zero is a valid index returned by FindName.
 	if (name_exist == -1) {
 		printf("该联系人不存在！\n");
 		return;
 	}
 
-	//删除了相同姓名的第一个后，继续寻找改名字，如果找到了，重复上面的操作，如果没找到，退出循环
-	//相同的姓名的情况比较复杂，在修改，查找，排序等等场景都会带来麻烦，
-	//而且平时你的通讯录中难道会将两个相同姓名的人的备注写成一样的吗？
-	//所以，我仅仅在删除功能中实现一种针对相同姓名的情况的设计思路，后面的其他功能默认没有重复姓名的情况。
+	// After each deletion, search again for another contact with the same name.
+	// Duplicate names also affect lookup, editing, and sorting.
+	// A real address book may distinguish these people with different labels.
+	// This example handles duplicates during deletion. The other operations assume distinct names.
 	while (name_exist != -1) {
 		
-		//将 all_address 数组的最后一个元素赋值给要删除的元素，完成删除
-		//结构体类型是可以直接赋值的
+		// Fill the vacated slot with the last live entry.
+		// A structure assignment copies all its fields.
 		address_book->all_address[name_exist] = address_book->all_address[address_book->size - 1];
 		address_book->size--;
 		name_exist = FindName(address_book, search_name);
@@ -108,12 +108,12 @@ void DelPersonInfo(AddressBook* address_book) {
 int FindName(AddressBook* address_book, char search_name[100]) {
 	
 	for (int i = 0; i < address_book->size; i++) {
-		//找到返回数组下标
+		// Return the matching array index.
 		if (strcmp(address_book->all_address[i].name, search_name) == 0) {
 			return i;
 		}
 	}
-	//没有找到，返回 -1
+	// Return -1 when no contact matches.
 	return -1;
 }
 
@@ -121,13 +121,13 @@ void FindPersonInfo(AddressBook* address_book) {
 
 	char search_name[100] = { 0 };
 
-	//搜索人的方式也很多，我们这里用搜索名字的方法
+	// Look up the contact by name.
 	printf("更新联系人\n");
 	printf("请输入人名：");
 	scanf("%s", search_name);
 
 	for (int i = 0; i < address_book->size; i++) {
-		PersonInfo* info = &address_book->all_address[i];// 创建一个 PersonInfo 类型的变量简化程序，不然下面的姓名访问就太长了
+		PersonInfo* info = &address_book->all_address[i];// Use a local PersonInfo pointer to keep the field access readable.
 		if (strcmp(info->name, search_name) == 0) {
 			printf("[%d] %s  %s\n", i, info->name, info->phone);
 		}
@@ -152,7 +152,7 @@ void ModifyPersonInfo(AddressBook* address_book) {
 		return;
 	}
 	
-	//优化以下用户的体验
+	// Show the relevant details before asking for changes.
 	printf("请输入新的姓名，输入 0 跳过：");
 	scanf("%d", &isjump);
 	if (isjump) {
@@ -187,14 +187,14 @@ void PrintPersonInfo(AddressBook* address_book) {
 
 void ClearPersonInfo(AddressBook* address_book) {
 	
-	//清除所有信息是一种 危险的行为，我们最好让用户确认一次
-	//相比你应该在自己的手机上回复过出厂设置，系统应该会让你确认不止一次！
+	// Ask for confirmation before clearing every contact.
+	// The extra prompt gives the user a chance to cancel.
 	int is_continue = 0;
 
 	printf("清除所有联系人，你确定吗？输入 0 继续: ");
 	scanf("%d", &is_continue);
 	if(is_continue == 0) {
-		//将 size 置为 0 即可，不过你也可以将数组的每个元素都进行重置
+		// Resetting size to zero makes all slots available again.
 		address_book->size = 0;
 	}
 	printf("清除完成！\n");
@@ -208,10 +208,10 @@ void SortPersonInfo(AddressBook* address_book) {
 		for (int j = 0; j < address_book->size - 1 - i; j++) {
 			PersonInfo* info = &address_book->all_address[j];
 			PersonInfo* info_next = &address_book->all_address[j + 1];
-			//简单的用 strcmp 进行排序，不过排序的行为感觉是“未定义”的，
-			//看着有规律，但再多试试会发现很多情况并没有规律。
-			//也还有很多可以排血的函数。比如：strcoll,wcsscoll,wcscmp 这些只要你能弄懂，我想你也可以用。
-			//或者有其他更好的实现办法，但这并不是我们在这里的重点。
+			// strcmp orders names by their unsigned byte values.
+			// Encoded names can sort differently from the order a speaker expects.
+			// For locale-aware or wide-character comparisons, see strcoll, wcscoll, and wcscmp.
+			// This exercise uses bytewise comparison.
 			if (strcmp(info->name, info_next->name) > 0) {
 				PersonInfo tmp;
 				tmp = *info;
@@ -227,7 +227,7 @@ int main(int argc, char* argv[]) {
 	
 	AddressBook address_book;
 	
-	//声明一个函数指针类型
+	// Declare a pointer type for a menu handler.
 	typedef void (*Func)(AddressBook*);
 	Func func_table[] = {
 		NULL,
@@ -239,10 +239,10 @@ int main(int argc, char* argv[]) {
 		ClearPersonInfo,
 		SortPersonInfo,
 	};
-	//或者你也可以这么做：
-	//声明一个函数类型：
+	// An alternative declaration follows.
+	// Declare a function type.
 	//typedef void (Func)(AddressBook*);
-	//我们用的是指针数组，数组类型必须是指针类型，所以应该加上 *
+	// Use pointers to that function type for the dispatch table.
 	//Func* func_table[] = {
 	//NULL,
 	//AddPersonInfo,

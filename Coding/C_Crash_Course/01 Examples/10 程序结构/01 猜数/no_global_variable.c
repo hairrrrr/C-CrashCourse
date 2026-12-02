@@ -4,8 +4,8 @@
 
 #define MAX_NUMBER 100
 
-int generate_secret_number();// 随机数生成
-void read_guesses(int secret_number); // 猜的实现
+int generate_secret_number();// Choose a random secret number.
+void read_guesses(int secret_number); // Read guesses and report how they compare with the secret number.
 
 int main(void) {
 

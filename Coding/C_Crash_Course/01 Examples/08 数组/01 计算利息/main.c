@@ -18,14 +18,14 @@ int main(void) {
 	printf("\nYears");
 	for (int i = 0; i < NUM_RATES; i++) {
 		printf("%7d%%", rate + i);
-		value[i] = INITIAL_BALANCE; // 初始化
+		value[i] = INITIAL_BALANCE; // Initialize an empty address book.
 	}
 	printf("\n");
 
 	for (int i = 0; i < year; i++) {
-		printf("%3d   ", i); // 补空格，让第一行和下面的行对齐
+		printf("%3d   ", i); // Pad the heading to align it with the values below.
 		for (int j = 0; j < NUM_RATES; j++) {
-			value[j] += value[j] * (rate + j) / 100; // 注意这里不要写错
+			value[j] += value[j] * (rate + j) / 100; // Use the same rate for this column in every row.
 			printf("%8.2f", value[j]);
 		}
 		printf("\n");

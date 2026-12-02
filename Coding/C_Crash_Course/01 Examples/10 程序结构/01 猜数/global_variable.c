@@ -4,10 +4,10 @@
 
 #define MAX_NUMBER 100
 
-int secret_number;// 要猜的数
+int secret_number;// The number the player is trying to guess.
 
-void generate_secret_number();// 随机数生成
-void read_guesses(); // 猜的实现
+void generate_secret_number();// Choose a random secret number.
+void read_guesses(); // Read guesses and report how they compare with the secret number.
 
 int main(void) {
 
@@ -21,15 +21,15 @@ int main(void) {
 		read_guesses();
 		printf("Play again?(Y/N)");
 		if (scanf(" %c", &command) != 1)
-			break;// 注意 %c 前的空格，这很重要
+			break;// The space before %c consumes whitespace left by the previous conversion.
 		printf("\n");
 	} while (command == 'y' || command == 'Y');
 
 	return 0;
 }
 
-// 可以用这样的注释将函数的功能写在函数的定义的上方
-// 我个人比较喜欢将简单的注释写在函数原型处
+// A comment above a function can describe its contract.
+// Short descriptions can also go beside the prototype.
 
 /****************************************************************************
 *
@@ -48,7 +48,7 @@ void generate_secret_number() {
 
 /*****************************************************************
 *
-* read_guesses：Repeatedly reads user guesses and gives hints
+* read_guesses:Repeatedly reads user guesses and gives hints
 *               When guess is right,prints the total number of 
 *				guesses and returns
 *

@@ -6,7 +6,7 @@ int main(int argc, char* argv[]) {
 
 	AddressBook address_book;
 
-	//声明一个函数指针类型
+	// Declare a pointer type for a menu handler.
 	typedef void (*Func)(AddressBook*);
 	Func func_table[] = {
 		DestoryBook,
@@ -18,10 +18,10 @@ int main(int argc, char* argv[]) {
 		ClearPersonInfo,
 		SortPersonInfo,
 	};
-	//或者你也可以这么做：
-	//声明一个函数类型：
+	// An alternative declaration follows.
+	// Declare a function type.
 	//typedef void (Func)(AddressBook*);
-	//我们用的是指针数组，数组类型必须是指针类型，所以应该加上 *
+	// Use pointers to that function type for the dispatch table.
 	//Func* func_table[] = {
 	//NULL,
 	//AddPersonInfo,

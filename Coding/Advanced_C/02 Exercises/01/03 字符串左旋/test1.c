@@ -1,8 +1,8 @@
-//实现一个函数，可以左旋字符串中的k个字符。
+// Rotate a string by k positions to the left.
 //
-//例如：
-//ABCD左旋一个字符得到BCDA
-//ABCD左旋两个字符得到CDAB
+// Example rotations follow.
+// Rotating ABCD one place gives BCDA.
+// Rotating ABCD two places gives CDAB.
 
 #include<stdio.h>
 #include<string.h>
@@ -21,13 +21,13 @@ char* strRightReverse(char* str, int num) {
 		return str;
 	}
 
-	//我们先将不左旋的数放进 strReverse 数组中
+	// Copy the suffix into strReverse first.
 	strNotReverse += num;
 
 	for (i = 0; i < length - num; i++)
 		strAfterReverse[i] = *strNotReverse++;
 
-	//再将要左旋的数依次放入数组尾
+	// Append the prefix that moves to the end.
 	for (i = length - num; i < length; i++) {
 		strAfterReverse[i] = *strReverse++;
 	}

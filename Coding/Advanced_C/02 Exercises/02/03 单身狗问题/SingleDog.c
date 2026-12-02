@@ -1,12 +1,12 @@
 #define _CRT_SECURE_NO_WARNINGS 1
 
-// 找单身狗问题：
-// 1. 现有一个数组，只有一个元素只出现了一次，其他元素都出现了两次，请找出这个元素。
-// 2. 如果数组中有两个元素只出现了一次，其他都出现了两次，请找出这两个元素。
+// Find values that occur only once.
+// 1. Find the one unpaired value when every other element occurs twice.
+// 2. Find both unpaired values when all remaining elements occur twice.
 
-// 这两个问题都应用到了按位异或
-// 如果两个相同的数按位异或结果为零
-// 我们在前面的 两数平均值求法 中用异或来求出两数 二进制位 中 不同的位 表示的数的 和
+// Both exercises use bitwise XOR.
+// Two equal values cancel when XORed together.
+// In the average exercise, XOR identified the positions where two inputs differed.
 
 
 #include<stdio.h>
@@ -30,23 +30,23 @@ void FindTwoSingleDog(int arr[], int size, int* Dog1, int* Dog2) {
 	for (int i = 1; i < size; i++) {
 		rst = rst ^ arr[i];
 	}
-	//此时 rst 等价于 Dog1 ^ Dog2, 这个结果的比特位一定有一个是 1
+	// After cancellation, rst equals Dog1 XOR Dog2 and must have a set bit.
 	
-	// 找到第一个是 1 的比特位
+	// Find a bit that differs between the two unpaired values.
 	for (leftPos = 0; leftPos < 32; leftPos++) {
 		if ((rst & (1 << leftPos)) == 1) {
 			break;
 		}
 	}
 
-	// 将数组元素分成两部分，一部分 leftPos 位为 1，另一部分不为 1
-	// 那么 Dog1 和 Dog2 就在不同的组内了。再次按位异或，结果就是 Dog1 和 Dog2 的值
+	// Partition the elements according to the bit at leftPos.
+	// Each group contains one unpaired value. XOR the elements of each group to recover it.
 	
 	*Dog1 = 0;
 	*Dog2 = 0;
 
 	for (int i = 0; i < size; i++) {
-		// leftPos 为 1 的组
+		// The group with a set bit at leftPos.
 		if ((arr[i] & (1 << leftPos)) == 1) {
 			*Dog1 = *Dog1 ^ arr[i];
 		}

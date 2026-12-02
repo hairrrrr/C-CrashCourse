@@ -8,7 +8,7 @@
 #endif
 
 #if COURSE_EXAMPLE == 1 /* global state */
-//全局变量
+// File-scope variable.
 
 int f(void);
 
@@ -16,7 +16,7 @@ int gAll = 12;
 
 int main(void){
 	
-	//__func__ 可以打印出当前函数的函数名，下划线一边是两个
+	// The predefined identifier __func__ names the enclosing function.
 	printf("in %s gAll = %d\n", __func__, gAll);
 	f();
 	printf("again in %s gAll = %d\n", __func__, gAll);
@@ -188,7 +188,7 @@ int main(void) {
 #include<stdio.h>
 
 #define PI  3.14159
-//注意：不写分号 不写等于号
+// A macro definition needs neither an equals sign nor a trailing semicolon.
 
 int main(void) {
 

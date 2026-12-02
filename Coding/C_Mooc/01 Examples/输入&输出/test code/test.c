@@ -40,8 +40,8 @@ int main(void) {
 #if COURSE_EXAMPLE == 4 /* length modifiers */
 int main(void) {
 
-	printf("%hhd\n", (char)12345);//当作 1 个字节输出
-	printf("%hd\n", 12345);//当作 short 输出
+	printf("%hhd\n", (char)12345);// Format the value after conversion to signed char.
+	printf("%hd\n", 12345);// Format the value after conversion to short.
 	return 0;
 }
 
@@ -140,10 +140,10 @@ void getList(Student* Stu, int num) {
 
 	char format[STR_LEN];
 	sprintf(format, "%%%ds", STR_LEN - 1);
-	//向 format 中写入 %19s
-	//%%%ds 前两个%的意义是写入%
-	//%d 输出后面的参数，即：19
-	//最终写入的就是 %19s
+	// Build a field-width conversion such as %19s.
+	// The first two percent signs in %%%ds produce one literal percent sign.
+	// The %d conversion writes the width, here 19.
+	// The completed scanf conversion is %19s.
 
 	int i = 0;
 
@@ -156,7 +156,7 @@ void getList(Student* Stu, int num) {
 		scanf("%d", &Stu[i].gender);
 		printf("\t年龄:");
 		scanf("%d", &Stu[i].age);
-		//记得用scanf时，何时用 &
+		// Pass the address of a scalar destination to scanf.
 	}
 
 }
@@ -167,14 +167,14 @@ int save(Student* Stu, int num) {
 	FILE* fp = fopen("student.data", "w");
 	if (fp) {
 		ret = fwrite(Stu, sizeof(Student), num, fp);
-		//记录 fwrite 的返回值：写入文件的学生个数
+		// fwrite returns the number of complete student records written.
 		fclose(fp);
 	}
 	else
 		printf("文件打开失败！");
 
 	return (ret == num);
-	//如果写入的个数不等于总人数，返回0
+	// Return zero if the number of records written differs from the requested count.
 }
 
 #include<stdio.h>
@@ -186,8 +186,8 @@ int main(void) {
 
 	FILE* fp = fopen("student.data", "r");
 	if (fp) {
-		fseek(fp, 0L, SEEK_END);//将文件读/写开始的位置定到结尾
-		long size = ftell(fp);//获得从文件开始到文件结尾的字节数
+		fseek(fp, 0L, SEEK_END);// Seek to the end of the file.
+		long size = ftell(fp);// Measure the byte offset from the beginning of the file.
 		int index = 0;
 		int number = size / sizeof(Student);
 		printf("有 %d 个学生数据，你要看第几个\n", number);

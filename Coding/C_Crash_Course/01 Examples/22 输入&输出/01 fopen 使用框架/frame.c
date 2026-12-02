@@ -15,7 +15,7 @@ int main(void) {
 		exit(EXIT_FAILURE);
 	}
 	
-	// 执行操作
+	// Perform the file operations here.
 
 	fclose(fp);
 

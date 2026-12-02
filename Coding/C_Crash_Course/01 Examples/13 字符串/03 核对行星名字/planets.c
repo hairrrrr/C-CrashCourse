@@ -24,4 +24,4 @@ int main(int argc, char* argv[]) {
 
 	return 0;
 }
-// 程序会依次访问每个命令行参数，把它与 planets 中的字符串进行比较，直到找到匹配的名字或到了数组末尾才停止。
+// Compare each command-line argument with the planet names until it matches or the array ends.
