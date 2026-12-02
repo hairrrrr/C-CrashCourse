@@ -2,10 +2,10 @@
 
 int main(void) {
 
-	double balance = 0; // ���
+	double balance = 0; // 余额
 	double credit, debit;
 
-	// �˵�����ʽ�����Լ���ƣ���������һ����������þ������ֽ��棬��Ҫ�᱾��ĩ��
+	// 菜单，形式可以自己设计，尽量美观一点嘛，不过不用纠结这种界面，不要舍本逐末。
 
 	printf("**** ACME checkbook-balancing program ****\n");
 	printf("     Comands:                             \n");
@@ -15,10 +15,10 @@ int main(void) {
 	printf("             3 = balance                  \n");
 	printf("             4 = exit                     \n");
 
-	// ��Ŀ���Ѿ��涨����Щ������ 0��1��2��3��4 ���棬��ʵ������������ switch
-	// ��������� if else Ҳ��ȫ ok
+	// 题目中已经规定了这些功能用 0，1，2，3，4 代替，其实是想让我们用 switch
+	// 如果你想用 if else 也完全 ok
 
-	// ��ѭ�����û������ظ�ѡ��
+	// 死循环让用户可以重复选择
 	while (1) {
 		int choice;
 		printf("Enter command: ");
@@ -26,7 +26,7 @@ int main(void) {
 		
 		switch (choice) {
 					
-					// ����˻���һ�ֺܡ�Σ�ա��ľٶ����������û�ȷ��һ��
+					// 清除账户是一种很“危险”的举动，可以让用户确认一次
 
 			case 0:	printf("Are you sure to clear your balance?\n");
 					printf("1 = yes, 0 = no\n");

@@ -14,10 +14,10 @@ typedef struct AddressBook {
 	int size;
 	int capacity;
 }AddressBook;
-// size µÄº¬ÒåÊÇ£º
-// Êı×é all_address ÏÂ±ê·¶Î§ÔÚ [0,size) ÄÚµÄÔªËØÊÇÓĞÒâÒåµÄ
-//                            [size, 200) ÊÇÎÒÃÇÃ»ÓĞÓÃµ½µÄ
-// capacity ¿ÉÓÃµÄ¿Õ¼ä´óĞ¡ 
+// size çš„å«ä¹‰æ˜¯ï¼š
+// æ•°ç»„ all_address ä¸‹æ ‡èŒƒå›´åœ¨ [0,size) å†…çš„å…ƒç´ æ˜¯æœ‰æ„ä¹‰çš„
+//                            [size, 200) æ˜¯æˆ‘ä»¬æ²¡æœ‰ç”¨åˆ°çš„
+// capacity å¯ç”¨çš„ç©ºé—´å¤§å°
 
 
 int Menu(void);

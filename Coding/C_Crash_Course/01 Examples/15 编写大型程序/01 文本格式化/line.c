@@ -4,11 +4,11 @@
 #include<string.h>
 #include"line.h"
 
-#define MAX_LINE_LEN 60 // Ã¿ĞĞµÄ×î´ó×Ö·ûÊı
+#define MAX_LINE_LEN 60 // æ¯è¡Œçš„æœ€å¤§å­—ç¬¦æ•°
 
 char line[MAX_LINE_LEN + 1]; 
-int line_len = 0; // µ±Ç°ĞĞ³¤¶È
-int num_words = 0; // µ±Ç°ĞĞµÄµ¥´ÊÊı
+int line_len = 0; // å½“å‰è¡Œé•¿åº¦
+int num_words = 0; // å½“å‰è¡Œçš„å•è¯æ•°
 
 void clear_line() {
 	
@@ -19,7 +19,7 @@ void clear_line() {
 
 void add_word(const char* word) {
 
-	// ·ÇÊ×¸öµ¥´Ê,ĞèÒªÔÚÉÏÒ»¸öµ¥´ÊºóÌí¼Ó¿Õ¸ñ
+	// éé¦–ä¸ªå•è¯,éœ€è¦åœ¨ä¸Šä¸€ä¸ªå•è¯åæ·»åŠ ç©ºæ ¼
 	if (num_words > 0) {
 		line[line_len] = ' ';
 		line[line_len + 1] = '\0';
@@ -41,13 +41,13 @@ void write_line() {
 
 	int extra_space, spaces_to_insert, i, j;
 
-	extra_space = MAX_LINE_LEN - line_len; // µ±Ç°ĞĞÎ´±»ÌîÂúµÄ×Ö·ûÊı
+	extra_space = MAX_LINE_LEN - line_len; // å½“å‰è¡Œæœªè¢«å¡«æ»¡çš„å­—ç¬¦æ•°
 	for (i = 0; i < line_len; i++) {
 		if (line[i] != ' ')
 			putchar(line[i]);
 		else {
-			spaces_to_insert = extra_space / num_words; // ×ñÑ­Õâ¸ö¹«Ê½À´Ôö¼Ó¿Õ¸ñ
-			for (j = 0; j <= spaces_to_insert; j++) // Ê¹ÓÃ = È·±£ÖÁÉÙ´òÓ¡Ò»¸ö
+			spaces_to_insert = extra_space / num_words; // éµå¾ªè¿™ä¸ªå…¬å¼æ¥å¢åŠ ç©ºæ ¼
+			for (j = 0; j <= spaces_to_insert; j++) // ä½¿ç”¨ = ç¡®ä¿è‡³å°‘æ‰“å°ä¸€ä¸ª
 				putchar(' ');
 			extra_space -= spaces_to_insert;
 			num_words--;

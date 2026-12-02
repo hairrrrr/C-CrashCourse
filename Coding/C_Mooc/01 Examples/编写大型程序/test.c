@@ -8,7 +8,7 @@
 #endif
 
 #if COURSE_EXAMPLE == 1 /* global state */
-//È«¾Ö±äÁ¿
+//å…¨å±€å˜é‡
 
 int f(void);
 
@@ -16,7 +16,7 @@ int gAll = 12;
 
 int main(void){
 	
-	//__func__ ¿ÉÒÔ´òÓ¡³öµ±Ç°º¯ÊıµÄº¯ÊıÃû£¬ÏÂ»®ÏßÒ»±ßÊÇÁ½¸ö
+	//__func__ å¯ä»¥æ‰“å°å‡ºå½“å‰å‡½æ•°çš„å‡½æ•°åï¼Œä¸‹åˆ’çº¿ä¸€è¾¹æ˜¯ä¸¤ä¸ª
 	printf("in %s gAll = %d\n", __func__, gAll);
 	f();
 	printf("again in %s gAll = %d\n", __func__, gAll);
@@ -167,7 +167,7 @@ void g(void) {
 	return k;
 }
 
-±àÒëÔ¤´¦Àí Óë ºê
+ç¼–è¯‘é¢„å¤„ç† ä¸ å®
 
 #endif
 
@@ -188,7 +188,7 @@ int main(void) {
 #include<stdio.h>
 
 #define PI  3.14159
-//×¢Òâ£º²»Ğ´·ÖºÅ ²»Ğ´µÈÓÚºÅ
+//æ³¨æ„ï¼šä¸å†™åˆ†å· ä¸å†™ç­‰äºå·
 
 int main(void) {
 
@@ -268,7 +268,7 @@ int main(void) {
 	return 0;
 }
 
-´ó³ÌĞò½á¹¹
+å¤§ç¨‹åºç»“æ„
 
 #endif
 

@@ -10,7 +10,7 @@ int main(void) {
 	
 	int suit, rank, num_cards;
 
-	const char suit_code[] = {'H', 'D', 'C', 'S'}; // heartºìÌÒ diamand·½Æ¬ clubÃ·»¨ spadeºÚÌÒ
+	const char suit_code[] = {'H', 'D', 'C', 'S'}; // heartçº¢æ¡ƒ diamandæ–¹ç‰‡ clubæ¢…èŠ± spadeé»‘æ¡ƒ
 	const char rank_code[] = { '2', '3', '4', '5', '6', '7', '8', '9', 'T', 'J', 'Q', 'K', 'A' };
 	bool in_hand[NUM_SUIT][NUM_RANK] = { false };
 

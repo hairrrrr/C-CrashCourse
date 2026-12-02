@@ -9,10 +9,10 @@ int read_line(char str[], int read_num);
 
 int main(void) {
 
-	char reminders[MAX_REMIND][MSG_LEN + 3]; // ´æ·ÅÌáÊ¾µÄÊı×é
-	char day_str[3];//µ±Ç°ÈÕÆÚ×ª»»Îª×Ö·û´®
-	char msg_str[MSG_LEN + 1]; //µ±Ç°ÊäÈëµÄÌáÊ¾ÏûÏ¢
-	int day, num_remind = 0; // ÈÕÆÚºÍµ±Ç°ÌáÊ¾Êı
+	char reminders[MAX_REMIND][MSG_LEN + 3]; // å­˜æ”¾æç¤ºçš„æ•°ç»„
+	char day_str[3];//å½“å‰æ—¥æœŸè½¬æ¢ä¸ºå­—ç¬¦ä¸²
+	char msg_str[MSG_LEN + 1]; //å½“å‰è¾“å…¥çš„æç¤ºæ¶ˆæ¯
+	int day, num_remind = 0; // æ—¥æœŸå’Œå½“å‰æç¤ºæ•°
 	int i, j;
 
 
@@ -25,28 +25,28 @@ int main(void) {
 
 		printf("Enter day and reminder:");
 
-		scanf("%2d", &day); //Ã¿ÔÂµÄÈÕÆÚÖ»ÓÃÁ½¸öÊı±íÊ¾¼´¿É£¬Ö»¶Á 2 ¸ö×Ö¶Î
+		scanf("%2d", &day); //æ¯æœˆçš„æ—¥æœŸåªç”¨ä¸¤ä¸ªæ•°è¡¨ç¤ºå³å¯ï¼Œåªè¯» 2 ä¸ªå­—æ®µ
 		
 		if (day == 0)
 			break;
 		
-		sprintf(day_str, "%2d", day); // ½« day ÒÔ "%2d" µÄ¸ñÊ½Ğ´Èë day_str ×Ö·ûÊı×éÖĞ¡£"%2d" ±£Ö¤Ğ¡ÓÚ10µÄÌìÕ¼Á½Î»ÓÒ¶ÔÆë
+		sprintf(day_str, "%2d", day); // å°† day ä»¥ "%2d" çš„æ ¼å¼å†™å…¥ day_str å­—ç¬¦æ•°ç»„ä¸­ã€‚"%2d" ä¿è¯å°äº10çš„å¤©å ä¸¤ä½å³å¯¹é½
 		read_line(msg_str, MSG_LEN);
 		
-		// Ñ°ÕÒµ±Ç°ÊäÈëµÄÌáÊ¾Ó¦¸Ã·Åµ½ÌáÊ¾Êı×éµÄÄÇ¸öÎ»ÖÃ
+		// å¯»æ‰¾å½“å‰è¾“å…¥çš„æç¤ºåº”è¯¥æ”¾åˆ°æç¤ºæ•°ç»„çš„é‚£ä¸ªä½ç½®
 		for (i = 0; i < num_remind; i++) {
-			// ËµÃ÷µ±Ç°ÊäÈëµÄÈÕÆÚÓ¦¸ÃÅÅÔÚ´ËĞĞÇ°
+			// è¯´æ˜å½“å‰è¾“å…¥çš„æ—¥æœŸåº”è¯¥æ’åœ¨æ­¤è¡Œå‰
 			if(strcmp(day_str, reminders[i]) < 0)
 				break; 
 		}
 
-		// ½«µ±Ç°ÊäÈëµÄÌáÊ¾²åÈëµ½ÕıÈ·µÄÎ»ÖÃ
+		// å°†å½“å‰è¾“å…¥çš„æç¤ºæ’å…¥åˆ°æ­£ç¡®çš„ä½ç½®
 		for (j = num_remind; j > i; j--) {
 			strcpy(reminders[j], reminders[j - 1]);
 		}
 
 		strcpy(reminders[i], day_str);
-		strcat(reminders[i], msg_str);// ¸ÕºÃ½« day_str ¸´ÖÆ½øÈ¥µÄ¿Õ×Ö·û¸²¸ÇµôÁË
+		strcat(reminders[i], msg_str);// åˆšå¥½å°† day_str å¤åˆ¶è¿›å»çš„ç©ºå­—ç¬¦è¦†ç›–æ‰äº†
 
 		num_remind++;
 	}

@@ -1,14 +1,14 @@
 #define _CRT_SECURE_NO_WARNINGS 1
 
-// �ַ�������������������㣺
-// 1. �����ַ���
-// 2. �ж��ַ����Ƿ�����һ���ַ��������õ���
-// �������һ�������������⡣
+// 字符串的左旋问题包含两点：
+// 1. 左旋字符串
+// 2. 判断字符串是否是另一个字符串左旋得到的
+// 这次我们一起处理这两个问题。
 
 #include<stdio.h>
 #include<string.h>
 
-// ���ַ������������ǿ�����ʵ��һ����������һ���ַ���Ȼ������һ������ȥ�������������ʵ����ת����ַ�
+// 让字符串左旋，我们可以先实现一个函数左旋一个字符，然后用另一个函数去调用这个函数，实现旋转多个字符
 
 void LeftRotateOne(char str[], int size) {
 
@@ -21,10 +21,10 @@ void LeftRotateOne(char str[], int size) {
 	if (size == 1)
 		return;
 
-	// �ȱ����ַ�����һ��Ԫ��
+	// 先备份字符串第一个元素
 	tmp = str[0];
 	
-	// ���ַ����ӵڶ���Ԫ�ؿ�ʼ������ǰ�ƶ�һλ
+	// 将字符串从第二个元素开始依次向前移动一位
 	for (i = 1; i < size; i++) {
 		str[i - 1] = str[i];
 	} 
@@ -33,18 +33,18 @@ void LeftRotateOne(char str[], int size) {
 
 }
 
-// �������㷨����� size �Ƚϴ�Ч���Ǻܵ͵ģ���Ϊ����ÿ���ƶ����Ӷȶ��� O(n)
+// 这样的算法，如果 size 比较大，效率是很低的，因为数组每次移动复杂度都是 O(n)
 void LeftRotateN(char str[], int size, int n) {
 	
 	if (str == NULL)
 		return;
 
-	// ��ģ����Ϊ������ ��ABCD�� ���� 4 �� ����û����
+	// 求模是因为：比如 “ABCD” 左旋 4 次 等于没左旋
 	for (int i = 0; i < n % size; i++) {
 		LeftRotateOne(str, size);
 	}
 }
-// �ж� str1 str2 �Ƿ�Ϊ����
+// 判断 str1 str2 是否互为左旋
 int LeftRotateCmp(char str1[], char str2[]) {
 
 	int len1 = strlen(str1);
@@ -56,9 +56,9 @@ int LeftRotateCmp(char str1[], char str2[]) {
 	if (len1 != len2)
 		return 0;
 
-	// �� str1 �� for ѭ������ len1 �Σ�ÿ���������� str2 �Ƚ�
-	// ��ʵ���ֻ��ѭ�� len1 - 1 �μ��ɣ�������� д�� i < len1 - 1
-	// ���������ת�Ľ�����ᱻ�Ƚϣ������Ҽ�ʹ����ת��һ�Σ��൱���жϽ����� str1 ��λ�ˣ�һ�����ã�
+	// 将 str1 用 for 循环左旋 len1 次，每次左旋后与 str2 比较
+	// 其实最多只用循环 len1 - 1 次即可，但是如果 写成 i < len1 - 1
+	// 最后依次旋转的结果不会被比较！！而且即使多旋转了一次，相当于判断结束将 str1 归位了，一举两得！
 	for (int i = 0; i < len1; i++) {
 		if (strcmp(str1, str2) == 0) {
 			return 1;

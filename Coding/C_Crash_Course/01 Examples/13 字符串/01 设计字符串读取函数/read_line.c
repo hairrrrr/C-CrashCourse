@@ -5,7 +5,7 @@ int read_line(char str[], int read_num) {
 	int ch, i = 0;
 
 	while ((ch = getchar()) != '\n' && ch != EOF) {
-		// i ´óÓÚ read_num ²»Ö´ĞĞ²Ù×÷£¬Ìø¹ıºóÃæµÄ×Ö·û 
+		// i å¤§äº read_num ä¸æ‰§è¡Œæ“ä½œï¼Œè·³è¿‡åé¢çš„å­—ç¬¦
 		if (i < read_num)
 			str[i++] = ch;
 	}
@@ -15,4 +15,4 @@ int read_line(char str[], int read_num) {
 	return i;
 }
 
-// ch µÄÀàĞÍÊÇ int ¶ø²»ÊÇ char £¬Ö»ÊÇÒòÎª getchar °ÑËü¶ÁÈëµÄ×Ö·û×÷Îª int ÀàĞÍµÄÖµ·µ»Ø¡£ 
+// ch çš„ç±»å‹æ˜¯ int è€Œä¸æ˜¯ char ï¼Œåªæ˜¯å› ä¸º getchar æŠŠå®ƒè¯»å…¥çš„å­—ç¬¦ä½œä¸º int ç±»å‹çš„å€¼è¿”å›ã€‚

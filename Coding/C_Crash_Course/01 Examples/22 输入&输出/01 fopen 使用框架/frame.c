@@ -15,7 +15,7 @@ int main(void) {
 		exit(EXIT_FAILURE);
 	}
 	
-	// ж╢пп╡ывВ
+	// Ф┴╖Х║▄Ф⌠█Д╫°
 
 	fclose(fp);
 

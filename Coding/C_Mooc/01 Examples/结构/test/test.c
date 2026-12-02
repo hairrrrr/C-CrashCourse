@@ -26,7 +26,7 @@ void f(enum color x) {
 
 int main() {
 
-	// ±äÁ¿ t µÄÀàÐÍÊÇ enum color 
+	// å˜é‡ t çš„ç±»åž‹æ˜¯ enum color
 	enum  color t = yellow;
 
 	int y = blue;
@@ -35,7 +35,7 @@ int main() {
 
 	int choice;
 	if (scanf("%d", &choice) != 1) return 1;
-	t = (enum color)choice;//¿ÉÒÔµ±×÷ÕûÊýÊäÈëÊä³ö
+	t = (enum color)choice;//å¯ä»¥å½“ä½œæ•´æ•°è¾“å…¥è¾“å‡º
 
 	f(t);
 
@@ -58,7 +58,7 @@ int main() {
 	char* colorName = NULL;
 	int color = 0;
 
-	printf("ÊäÈëÄãÏ²»¶µÄÑÕÉ«Ëù¶ÔÓ¦µÄ´úÂë£º\n");
+	printf("è¾“å…¥ä½ å–œæ¬¢çš„é¢œè‰²æ‰€å¯¹åº”çš„ä»£ç ï¼š\n");
 	scanf("%d", &color);
 
 	if (color >= 0 && color < NumColors)
@@ -116,7 +116,7 @@ int main(void) {
 	today.month = 2;
 	today.day = 9;
 
-	printf("%dÄê - %dÔÂ - %dÈÕ\n", today.year, today.month, today.day);
+	printf("%då¹´ - %dæœˆ - %dæ—¥\n", today.year, today.month, today.day);
 
 	return 0;
 }
@@ -195,12 +195,12 @@ struct date {
 	int month;
 	int day;
 	int year;
-	//ÔÂ - ÈÕ - Äê ÔÛµÃ¹ú¼Ê»¯£¡
+	//æœˆ - æ—¥ - å¹´ å’±å¾—å›½é™…åŒ–ï¼
 };
 
-bool isleap(struct date d);//ÅÐ¶ÏÊÇ·ñÎªÈòÄê
-int NumberOfDays(struct date d);//ÅÐ¶ÏÌìÊý
-bool ErrorInputCheck(struct date d);//¼ì²éÊÇ·ñÊÇºÏ·¨ÊäÈë
+bool isleap(struct date d);//åˆ¤æ–­æ˜¯å¦ä¸ºé—°å¹´
+int NumberOfDays(struct date d);//åˆ¤æ–­å¤©æ•°
+bool ErrorInputCheck(struct date d);//æ£€æŸ¥æ˜¯å¦æ˜¯åˆæ³•è¾“å…¥
 
 int main(void) {
 
@@ -302,7 +302,7 @@ int main(void) {
 
 	struct date* p = &myday;
 
-	//Á½ÖÖ·ÃÎÊÖ¸Õë½á¹¹Ìå±äÁ¿³ÉÔ±·½Ê½
+	//ä¸¤ç§è®¿é—®æŒ‡é’ˆç»“æž„ä½“å˜é‡æˆå‘˜æ–¹å¼
 	(*p).month = 12;
 
 	p->month = 12;
@@ -319,11 +319,11 @@ struct point {
 	int year;
 };
 
-struct point* getStruct(struct point* p);//ÊäÈë½á¹¹Ìåº¯Êý
+struct point* getStruct(struct point* p);//è¾“å…¥ç»“æž„ä½“å‡½æ•°
 
-void outputStruct(struct point p);//Êä³ö½á¹¹Ìåº¯Êý
+void outputStruct(struct point p);//è¾“å‡ºç»“æž„ä½“å‡½æ•°
 
-void printStruct(const struct point* p);//Êä³ö½á¹¹Ìåº¯Êý
+void printStruct(const struct point* p);//è¾“å‡ºç»“æž„ä½“å‡½æ•°
 
 int main(void) {
 
@@ -352,7 +352,7 @@ struct point* getStruct(struct point* p) {
 
 void outputStruct(struct point p) {
 
-	printf("outputStruct£º\n");
+	printf("outputStructï¼š\n");
 	printf("%d - %d - %d\n", p.month, p.day, p.year);
 }
 
@@ -423,7 +423,7 @@ int main(void) {
 	return 0;
 }
 
-//Õâ¸ö½á¹¹Ìå±íÊ¾ ¶þÎ¬×ø±êÏµÖÐµãµÄ×ø±ê
+//è¿™ä¸ªç»“æž„ä½“è¡¨ç¤º äºŒç»´åæ ‡ç³»ä¸­ç‚¹çš„åæ ‡
 
 #endif
 
@@ -433,7 +433,7 @@ struct point {
 	int y;
 };
 
-//Õâ¸ö½á¹¹Ìå±íÊ¾Ò»¸ö¾ØÐÎ (Á½µãÈ·¶¨Ò»¸ö¾ØÐÎ)
+//è¿™ä¸ªç»“æž„ä½“è¡¨ç¤ºä¸€ä¸ªçŸ©å½¢ (ä¸¤ç‚¹ç¡®å®šä¸€ä¸ªçŸ©å½¢)
 struct rectangle {
 	struct point p1;
 	struct point p2;
@@ -468,8 +468,8 @@ int main(void) {
 
 	pr->p1.x;
 	(pr->p1).x;
-	//ÎªÊ²Ã´·ÃÎÊ point ²»ÐèÒªÓÃ -> ÄØ£¿
-	//ÒòÎªÔÚ rectangle ÖÐ point ²¢²»ÊÇÖ¸Õë½á¹¹Ìå
+	//ä¸ºä»€ä¹ˆè®¿é—® point ä¸éœ€è¦ç”¨ -> å‘¢ï¼Ÿ
+	//å› ä¸ºåœ¨ rectangle ä¸­ point å¹¶ä¸æ˜¯æŒ‡é’ˆç»“æž„ä½“
 
 	pr->p3->x;
 
@@ -538,8 +538,8 @@ D:	p.data.a;
 struct { int x; int y; }x;
 struct { int x; int y; }y;
 
-A: ¡Ì
-B : ¡Á
+A: âˆš
+B : Ã—
 
 #endif
 

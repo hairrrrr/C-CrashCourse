@@ -40,8 +40,8 @@ int main(void) {
 #if COURSE_EXAMPLE == 4 /* length modifiers */
 int main(void) {
 
-	printf("%hhd\n", (char)12345);//µ±×÷ 1 ¸ö×Ö½ÚÊä³ö
-	printf("%hd\n", 12345);//µ±×÷ short Êä³ö
+	printf("%hhd\n", (char)12345);//å½“ä½œ 1 ä¸ªå­—èŠ‚è¾“å‡º
+	printf("%hd\n", 12345);//å½“ä½œ short è¾“å‡º
 	return 0;
 }
 
@@ -121,17 +121,17 @@ int main(void) {
 
 	int num = 0;
 	
-	printf("ÇëÊäÈëÑ§ÉúÊıÁ¿£º\n");
+	printf("è¯·è¾“å…¥å­¦ç”Ÿæ•°é‡ï¼š\n");
 	scanf("%d", &num);
 	Student* Stu = (Student*)malloc(sizeof(Student) * num);
 
 	getList(Stu, num);
 	
 	if (save(Stu, num)) {
-		printf("±£´æ³É¹¦\n");
+		printf("ä¿å­˜æˆåŠŸ\n");
 	}
 	else
-		printf("±£´æÊ§°Ü\n");
+		printf("ä¿å­˜å¤±è´¥\n");
 
 	return 0;
 }
@@ -140,23 +140,23 @@ void getList(Student* Stu, int num) {
 
 	char format[STR_LEN];
 	sprintf(format, "%%%ds", STR_LEN - 1);
-	//Ïò format ÖĞĞ´Èë %19s
-	//%%%ds Ç°Á½¸ö%µÄÒâÒåÊÇĞ´Èë% 
-	//%d Êä³öºóÃæµÄ²ÎÊı£¬¼´£º19 
-	//×îÖÕĞ´ÈëµÄ¾ÍÊÇ %19s
+	//å‘ format ä¸­å†™å…¥ %19s
+	//%%%ds å‰ä¸¤ä¸ª%çš„æ„ä¹‰æ˜¯å†™å…¥%
+	//%d è¾“å‡ºåé¢çš„å‚æ•°ï¼Œå³ï¼š19
+	//æœ€ç»ˆå†™å…¥çš„å°±æ˜¯ %19s
 
 	int i = 0;
 
 	for (i = 0; i < num; i++) {
 
-		printf("µÚ %d ¸öÑ§Éú \n", i + 1);
-		printf("\tĞÕÃû£º");
+		printf("ç¬¬ %d ä¸ªå­¦ç”Ÿ \n", i + 1);
+		printf("\tå§“åï¼š");
 		scanf(format, Stu[i].name);
-		printf("\tĞÔ±ğ£¨0-ÄĞ 1-Å® 2-ÆäËû£©:");
+		printf("\tæ€§åˆ«ï¼ˆ0-ç”· 1-å¥³ 2-å…¶ä»–ï¼‰:");
 		scanf("%d", &Stu[i].gender);
-		printf("\tÄêÁä:");
+		printf("\tå¹´é¾„:");
 		scanf("%d", &Stu[i].age);
-		//¼ÇµÃÓÃscanfÊ±£¬ºÎÊ±ÓÃ & 
+		//è®°å¾—ç”¨scanfæ—¶ï¼Œä½•æ—¶ç”¨ &
 	}
 
 }
@@ -167,14 +167,14 @@ int save(Student* Stu, int num) {
 	FILE* fp = fopen("student.data", "w");
 	if (fp) {
 		ret = fwrite(Stu, sizeof(Student), num, fp);
-		//¼ÇÂ¼ fwrite µÄ·µ»ØÖµ£ºĞ´ÈëÎÄ¼şµÄÑ§Éú¸öÊı
+		//è®°å½• fwrite çš„è¿”å›å€¼ï¼šå†™å…¥æ–‡ä»¶çš„å­¦ç”Ÿä¸ªæ•°
 		fclose(fp);
 	}
 	else
-		printf("ÎÄ¼ş´ò¿ªÊ§°Ü£¡");
+		printf("æ–‡ä»¶æ‰“å¼€å¤±è´¥ï¼");
 
 	return (ret == num);
-	//Èç¹ûĞ´ÈëµÄ¸öÊı²»µÈÓÚ×ÜÈËÊı£¬·µ»Ø0
+	//å¦‚æœå†™å…¥çš„ä¸ªæ•°ä¸ç­‰äºæ€»äººæ•°ï¼Œè¿”å›0
 }
 
 #include<stdio.h>
@@ -186,16 +186,16 @@ int main(void) {
 
 	FILE* fp = fopen("student.data", "r");
 	if (fp) {
-		fseek(fp, 0L, SEEK_END);//½«ÎÄ¼ş¶Á/Ğ´¿ªÊ¼µÄÎ»ÖÃ¶¨µ½½áÎ²
-		long size = ftell(fp);//»ñµÃ´ÓÎÄ¼ş¿ªÊ¼µ½ÎÄ¼ş½áÎ²µÄ×Ö½ÚÊı
+		fseek(fp, 0L, SEEK_END);//å°†æ–‡ä»¶è¯»/å†™å¼€å§‹çš„ä½ç½®å®šåˆ°ç»“å°¾
+		long size = ftell(fp);//è·å¾—ä»æ–‡ä»¶å¼€å§‹åˆ°æ–‡ä»¶ç»“å°¾çš„å­—èŠ‚æ•°
 		int index = 0;
 		int number = size / sizeof(Student);
-		printf("ÓĞ %d ¸öÑ§ÉúÊı¾İ£¬ÄãÒª¿´µÚ¼¸¸ö\n", number);
+		printf("æœ‰ %d ä¸ªå­¦ç”Ÿæ•°æ®ï¼Œä½ è¦çœ‹ç¬¬å‡ ä¸ª\n", number);
 		scanf("%d", &index);
 		read(fp, index - 1);
 	}
 	else
-		printf("ÎÄ¼ş´ò¿ªÊ§°Ü£¡\n");
+		printf("æ–‡ä»¶æ‰“å¼€å¤±è´¥ï¼\n");
 }
 
 void read(FILE* fp, int index) {
@@ -205,21 +205,21 @@ void read(FILE* fp, int index) {
 	Student stu;
 
 	if (fread(&stu, sizeof(Student), 1, fp) == 1) {
-		printf("µÚ %d ¸öÑ§Éú£º\n", index + 1);
-		printf("\tĞÕÃû£º%s\n", stu.name);
-		printf("\tĞÔ±ğ£º");
+		printf("ç¬¬ %d ä¸ªå­¦ç”Ÿï¼š\n", index + 1);
+		printf("\tå§“åï¼š%s\n", stu.name);
+		printf("\tæ€§åˆ«ï¼š");
 		switch (stu.gender) {
 		case 0:
-			printf("ÄĞ\n");
+			printf("ç”·\n");
 			break;
 		case 1:
-			printf("Å®\n");
+			printf("å¥³\n");
 			break;
 		default:
-			printf("ÆäËû\n");
+			printf("å…¶ä»–\n");
 			break;
 		}
-		printf("\tÄêÁä£º%d\n", stu.age);
+		printf("\tå¹´é¾„ï¼š%d\n", stu.age);
 	}
 }
 

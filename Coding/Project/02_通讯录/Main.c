@@ -6,7 +6,7 @@ int main(int argc, char* argv[]) {
 
 	AddressBook address_book;
 
-	//ÉùÃ÷Ò»¸öº¯ÊıÖ¸ÕëÀàĞÍ
+	//å£°æ˜ä¸€ä¸ªå‡½æ•°æŒ‡é’ˆç±»å‹
 	typedef void (*Func)(AddressBook*);
 	Func func_table[] = {
 		DestoryBook,
@@ -18,10 +18,10 @@ int main(int argc, char* argv[]) {
 		ClearPersonInfo,
 		SortPersonInfo,
 	};
-	//»òÕßÄãÒ²¿ÉÒÔÕâÃ´×ö£º
-	//ÉùÃ÷Ò»¸öº¯ÊıÀàĞÍ£º
+	//æˆ–è€…ä½ ä¹Ÿå¯ä»¥è¿™ä¹ˆåšï¼š
+	//å£°æ˜ä¸€ä¸ªå‡½æ•°ç±»å‹ï¼š
 	//typedef void (Func)(AddressBook*);
-	//ÎÒÃÇÓÃµÄÊÇÖ¸ÕëÊı×é£¬Êı×éÀàĞÍ±ØĞëÊÇÖ¸ÕëÀàĞÍ£¬ËùÒÔÓ¦¸Ã¼ÓÉÏ * 
+	//æˆ‘ä»¬ç”¨çš„æ˜¯æŒ‡é’ˆæ•°ç»„ï¼Œæ•°ç»„ç±»å‹å¿…é¡»æ˜¯æŒ‡é’ˆç±»å‹ï¼Œæ‰€ä»¥åº”è¯¥åŠ ä¸Š *
 	//Func* func_table[] = {
 	//NULL,
 	//AddPersonInfo,
@@ -41,14 +41,14 @@ int main(int argc, char* argv[]) {
 		int choice = Menu();
 
 		if (choice < 0 || choice > 7) {
-			printf("ÊäÈë´íÎó£¡\n");
+			printf("è¾“å…¥é”™è¯¯ï¼\n");
 			continue;
 		}
 
 		func_table[choice](&address_book);
 
 		if (choice == 0) {
-			printf("\n ÔÙ¼û£¡\n");
+			printf("\n å†è§ï¼\n");
 			break;
 		}
 	}

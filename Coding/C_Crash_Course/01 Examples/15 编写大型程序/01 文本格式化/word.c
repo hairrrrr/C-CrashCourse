@@ -3,7 +3,7 @@
 #include<stdio.h>
 #include"word.h"
 
-// ½â¾ö»»ĞĞ·ûºÍÖÆ±í·ûÎÊÌâ
+// è§£å†³æ¢è¡Œç¬¦å’Œåˆ¶è¡¨ç¬¦é—®é¢˜
 int read_char(void) {
 
 	int ch = getchar();

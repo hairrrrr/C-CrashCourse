@@ -5,12 +5,12 @@ struct date {
 	int month;
 	int day;
 	int year;
-	//ÔÂ - ÈÕ - Äê ÔÛµÃ¹ú¼Ê»¯£¡
+	//æœˆ - æ—¥ - å¹´ å’±å¾—å›½é™…åŒ–ï¼
 };
 
-bool isleap(struct date d);//ÅĞ¶ÏÊÇ·ñÎªÈòÄê
-int NumberOfDays(struct date d);//ÅĞ¶ÏÌìÊı
-bool ErrorInputCheck(struct date d);//¼ì²éÊÇ·ñÊÇºÏ·¨ÊäÈë
+bool isleap(struct date d);//åˆ¤æ–­æ˜¯å¦ä¸ºé—°å¹´
+int NumberOfDays(struct date d);//åˆ¤æ–­å¤©æ•°
+bool ErrorInputCheck(struct date d);//æ£€æŸ¥æ˜¯å¦æ˜¯åˆæ³•è¾“å…¥
 
 int main(void) {
 	

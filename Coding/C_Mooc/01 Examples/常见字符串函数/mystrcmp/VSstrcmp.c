@@ -1,4 +1,4 @@
-//ÕâÊÇÎÒÄÜÀí½âµÄ¸ñÊ½
+//è¿™æ˜¯æˆ‘èƒ½ç†è§£çš„æ ¼å¼
 int mystrcmp(char* str1, char* str2) {
 
 	int ret = 0;
@@ -11,7 +11,7 @@ int mystrcmp(char* str1, char* str2) {
 }
 
 
-//Ô­°æÔÚÕâÀï
+//åŸç‰ˆåœ¨è¿™é‡Œ
 static int reference_strcmp(
 	const char* src,
 	const char* dst
@@ -24,6 +24,6 @@ static int reference_strcmp(
 		++src, ++dst;
 	}
 	
-	//ÕâÀï²»Ì«Àí½â£¬ÄÇ¸ö´óÉñÀí½âÁË¿ÉÒÔ¸øÎÒ½²Ò»ÏÂ£¬Ğ»Ğ»
+	//è¿™é‡Œä¸å¤ªç†è§£ï¼Œé‚£ä¸ªå¤§ç¥ç†è§£äº†å¯ä»¥ç»™æˆ‘è®²ä¸€ä¸‹ï¼Œè°¢è°¢
 	return ((-ret) < 0) - (ret < 0); // (if positive) - (if negative) generates branchless code
 }

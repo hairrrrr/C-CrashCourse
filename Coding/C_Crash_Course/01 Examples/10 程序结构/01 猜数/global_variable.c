@@ -4,10 +4,10 @@
 
 #define MAX_NUMBER 100
 
-int secret_number;// Òª²ÂµÄÊı
+int secret_number;// è¦çŒœçš„æ•°
 
-void generate_secret_number();// Ëæ»úÊıÉú³É
-void read_guesses(); // ²ÂµÄÊµÏÖ
+void generate_secret_number();// éšæœºæ•°ç”Ÿæˆ
+void read_guesses(); // çŒœçš„å®ç°
 
 int main(void) {
 
@@ -21,15 +21,15 @@ int main(void) {
 		read_guesses();
 		printf("Play again?(Y/N)");
 		if (scanf(" %c", &command) != 1)
-			break;// ×¢Òâ %c Ç°µÄ¿Õ¸ñ£¬ÕâºÜÖØÒª
+			break;// æ³¨æ„ %c å‰çš„ç©ºæ ¼ï¼Œè¿™å¾ˆé‡è¦
 		printf("\n");
 	} while (command == 'y' || command == 'Y');
 
 	return 0;
 }
 
-// ¿ÉÒÔÓÃÕâÑùµÄ×¢ÊÍ½«º¯ÊıµÄ¹¦ÄÜĞ´ÔÚº¯ÊıµÄ¶¨ÒåµÄÉÏ·½
-// ÎÒ¸öÈË±È½ÏÏ²»¶½«¼òµ¥µÄ×¢ÊÍĞ´ÔÚº¯ÊıÔ­ĞÍ´¦
+// å¯ä»¥ç”¨è¿™æ ·çš„æ³¨é‡Šå°†å‡½æ•°çš„åŠŸèƒ½å†™åœ¨å‡½æ•°çš„å®šä¹‰çš„ä¸Šæ–¹
+// æˆ‘ä¸ªäººæ¯”è¾ƒå–œæ¬¢å°†ç®€å•çš„æ³¨é‡Šå†™åœ¨å‡½æ•°åŸå‹å¤„
 
 /****************************************************************************
 *
@@ -48,7 +48,7 @@ void generate_secret_number() {
 
 /*****************************************************************
 *
-* read_guesses£ºRepeatedly reads user guesses and gives hints
+* read_guessesï¼šRepeatedly reads user guesses and gives hints
 *               When guess is right,prints the total number of 
 *				guesses and returns
 *

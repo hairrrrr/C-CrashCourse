@@ -4,8 +4,8 @@
 
 #define MAX_NUMBER 100
 
-int generate_secret_number();// Ëæ»úÊıÉú³É
-void read_guesses(int secret_number); // ²ÂµÄÊµÏÖ
+int generate_secret_number();// éšæœºæ•°ç”Ÿæˆ
+void read_guesses(int secret_number); // çŒœçš„å®ç°
 
 int main(void) {
 

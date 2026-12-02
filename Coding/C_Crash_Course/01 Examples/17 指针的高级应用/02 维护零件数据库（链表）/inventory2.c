@@ -79,7 +79,7 @@ part* find_part(part* head, int number) {
 
 	part* cur;
 
-	// Á´±íÊÇ°´ÕÕ±àºÅÉýÐòÅÅÐòµÄ
+	// é“¾è¡¨æ˜¯æŒ‰ç…§ç¼–å·å‡åºæŽ’åºçš„
 	for (cur = head->next; cur != NULL && cur->number > number;
 		cur = cur->next)
 		;
@@ -110,24 +110,24 @@ void insert(part* head) {
 	printf("Enter part number: ");
 	scanf("%d", &part_number);
 	
-	// Ñ°ÕÒ part_number ËùÓ¦²åÈëµÄÎ»ÖÃ£¬ÎÒÃÇÐèÒª cur ±éÀúÁ´±í£¬µ«ÊÇÓ¦¸Ã±£Áô cur Ç°ÃæµÄ½áµã prev 
-	// ÍË³öÑ­»·Ìõ¼þ£ºcur == NULL ËµÃ÷ÊÇÍ·²å»òÎ²²å
-	//				 cur->number > part_number ËµÃ÷ ÊäÈëµÄ±àºÅÖØ¸´
-	//												Ó¦¸ÃÔÚ cur ºÍ prev Ö®¼ä²åÈëÐÂµÄÁã¼þ »ò Í·²å
+	// å¯»æ‰¾ part_number æ‰€åº”æ’å…¥çš„ä½ç½®ï¼Œæˆ‘ä»¬éœ€è¦ cur éåŽ†é“¾è¡¨ï¼Œä½†æ˜¯åº”è¯¥ä¿ç•™ cur å‰é¢çš„ç»“ç‚¹ prev
+	// é€€å‡ºå¾ªçŽ¯æ¡ä»¶ï¼šcur == NULL è¯´æ˜Žæ˜¯å¤´æ’æˆ–å°¾æ’
+	//				 cur->number > part_number è¯´æ˜Ž è¾“å…¥çš„ç¼–å·é‡å¤
+	//												åº”è¯¥åœ¨ cur å’Œ prev ä¹‹é—´æ’å…¥æ–°çš„é›¶ä»¶ æˆ– å¤´æ’
 	for (cur = head->next, prev = NULL;cur != NULL && cur->number < part_number ;
 		prev = cur, cur = cur->next)
 		;
 	
-	// ÅÐ¶ÏÊäÈëµÄ±àºÅÊÇ·ñÓÚÊý¾Ý¿âÖÐµÄÏÖÓÐÖØ¸´
+	// åˆ¤æ–­è¾“å…¥çš„ç¼–å·æ˜¯å¦äºŽæ•°æ®åº“ä¸­çš„çŽ°æœ‰é‡å¤
 	if (cur != NULL && cur->number == part_number) {
 		printf("Part already exists.\n");
 		return;
 	}
 
-	// ÉêÇëÐÂ½áµã
+	// ç”³è¯·æ–°ç»“ç‚¹
 	new_part = (part*)malloc(sizeof(part));
 
-	// ÅÐ¶ÏÉêÇëÊÇ·ñ³É¹¦
+	// åˆ¤æ–­ç”³è¯·æ˜¯å¦æˆåŠŸ
 	if (new_part == NULL) {
 		printf("Database is full; can't add more parts.\n");
 		return;
@@ -140,12 +140,12 @@ void insert(part* head) {
 	printf("Enter quantity on hand: ");
 	scanf("%d", &new_part->on_hand);
 	
-	// ²åÈëµÄ·½Ê½£º
-	// Á´±íÎª¿ÕÊ±£º¶Ô head ½øÐÐ²Ù×÷£¨prev == NULL, cur == NULL£©
-	// Á´±í²»Îª¿Õ£º
-	//			  Í·²å£º¶Ô head ²Ù×÷ (prev == NULL, cur != NULL)
-	//			  Î²²å£º¶Ô prev ²Ù×÷ (prev != NULL, cur == NULL)
-	//			  ÆÕÍ¨Î»ÖÃ²åÈë£º¶Ô prev ²Ù×÷(prev,cur ¶¼²»Îª NULL)
+	// æ’å…¥çš„æ–¹å¼ï¼š
+	// é“¾è¡¨ä¸ºç©ºæ—¶ï¼šå¯¹ head è¿›è¡Œæ“ä½œï¼ˆprev == NULL, cur == NULLï¼‰
+	// é“¾è¡¨ä¸ä¸ºç©ºï¼š
+	//			  å¤´æ’ï¼šå¯¹ head æ“ä½œ (prev == NULL, cur != NULL)
+	//			  å°¾æ’ï¼šå¯¹ prev æ“ä½œ (prev != NULL, cur == NULL)
+	//			  æ™®é€šä½ç½®æ’å…¥ï¼šå¯¹ prev æ“ä½œ(prev,cur éƒ½ä¸ä¸º NULL)
 	new_part->next = cur;
 
 	if (prev == NULL)

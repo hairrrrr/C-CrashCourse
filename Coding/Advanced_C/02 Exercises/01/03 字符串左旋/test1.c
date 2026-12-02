@@ -1,8 +1,8 @@
-//ÊµÏÖÒ»¸öº¯Êı£¬¿ÉÒÔ×óĞı×Ö·û´®ÖĞµÄk¸ö×Ö·û¡£
+//å®ç°ä¸€ä¸ªå‡½æ•°ï¼Œå¯ä»¥å·¦æ—‹å­—ç¬¦ä¸²ä¸­çš„kä¸ªå­—ç¬¦ã€‚
 //
-//ÀıÈç£º
-//ABCD×óĞıÒ»¸ö×Ö·ûµÃµ½BCDA
-//ABCD×óĞıÁ½¸ö×Ö·ûµÃµ½CDAB
+//ä¾‹å¦‚ï¼š
+//ABCDå·¦æ—‹ä¸€ä¸ªå­—ç¬¦å¾—åˆ°BCDA
+//ABCDå·¦æ—‹ä¸¤ä¸ªå­—ç¬¦å¾—åˆ°CDAB
 
 #include<stdio.h>
 #include<string.h>
@@ -21,13 +21,13 @@ char* strRightReverse(char* str, int num) {
 		return str;
 	}
 
-	//ÎÒÃÇÏÈ½«²»×óĞıµÄÊı·Å½ø strReverse Êı×éÖĞ
+	//æˆ‘ä»¬å…ˆå°†ä¸å·¦æ—‹çš„æ•°æ”¾è¿› strReverse æ•°ç»„ä¸­
 	strNotReverse += num;
 
 	for (i = 0; i < length - num; i++)
 		strAfterReverse[i] = *strNotReverse++;
 
-	//ÔÙ½«Òª×óĞıµÄÊıÒÀ´Î·ÅÈëÊı×éÎ²
+	//å†å°†è¦å·¦æ—‹çš„æ•°ä¾æ¬¡æ”¾å…¥æ•°ç»„å°¾
 	for (i = length - num; i < length; i++) {
 		strAfterReverse[i] = *strReverse++;
 	}

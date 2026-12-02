@@ -8,7 +8,7 @@
 typedef struct stack_type {
 	int top;
 	int size;
-	Item contents[]; // ÈáĞÔÊı×é
+	Item contents[]; // æŸ”æ€§æ•°ç»„
 }stack_type;
 
 
@@ -20,7 +20,7 @@ static void terminate(char* message) {
 
 Stack create(int size) {
 
-	// sizeof(stack_type) µÄ´óĞ¡²»º¬ÓĞÈáĞÔÊı×é
+	// sizeof(stack_type) çš„å¤§å°ä¸å«æœ‰æŸ”æ€§æ•°ç»„
 	Stack s = (Stack)malloc(sizeof(stack_type) + sizeof(Item) * size);
 	if (s == NULL) {
 		terminate("Error in create: stack could not be created.\n");
@@ -35,7 +35,7 @@ Stack create(int size) {
 
 void destory(Stack s) {
 
-	free(s); // ÈáĞÔÊı×éÖ»ĞèÒªÊÍ·ÅÒ»´Î
+	free(s); // æŸ”æ€§æ•°ç»„åªéœ€è¦é‡Šæ”¾ä¸€æ¬¡
 }
 
 

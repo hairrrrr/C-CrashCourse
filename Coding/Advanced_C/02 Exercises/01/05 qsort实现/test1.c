@@ -1,6 +1,6 @@
 #include<stdio.h>
 
-//¶¨ÒåÒ»¸ö Cmp ÀàĞÍµÄº¯ÊıÖ¸Õë£¬º¯ÊıÖ¸Õë·µ»ØÖµÊÇ int,²ÎÊıÊÇ(int, int)
+//å®šä¹‰ä¸€ä¸ª Cmp ç±»å‹çš„å‡½æ•°æŒ‡é’ˆï¼Œå‡½æ•°æŒ‡é’ˆè¿”å›å€¼æ˜¯ int,å‚æ•°æ˜¯(int, int)
 typedef int(*Cmp)(int, int);
 
 void bubbleSort(int arr[], int size, Cmp cmp);
@@ -29,7 +29,7 @@ void bubbleSort(int arr[], int size, Cmp cmp) {
 
 	for (i = 0; i < size - 1; i++) {
 		for (j = 0; j < size - 1 - i; j++) {
-			//¸ù¾İ cmp º¯ÊıµÄ¹æÔò£¬Èç¹û·µ»Ø 1£¬½øĞĞ if Óï¾äÖĞµÄÎ»ÖÃ»¥»»
+			//æ ¹æ® cmp å‡½æ•°çš„è§„åˆ™ï¼Œå¦‚æœè¿”å› 1ï¼Œè¿›è¡Œ if è¯­å¥ä¸­çš„ä½ç½®äº’æ¢
 			if (cmp(arr[j], arr[j + 1]) == 1) {
 				tmp = arr[j];
 				arr[j] = arr[j + 1];
@@ -40,13 +40,13 @@ void bubbleSort(int arr[], int size, Cmp cmp) {
 	}
 
 }
-//ÉıĞò
+//å‡åº
 int Asc(int x, int y) {
-	//Èç¹ûµÚÒ»¸ö²ÎÊı±ÈµÚ¶ş¸ö²ÎÊı´ó·µ»Ø 1
+	//å¦‚æœç¬¬ä¸€ä¸ªå‚æ•°æ¯”ç¬¬äºŒä¸ªå‚æ•°å¤§è¿”å› 1
 	return (x > y ? 1 : 0);
 }
 
-//½µĞò
+//é™åº
 int Desc(int x, int y) {
 	return (x < y ? 1 : 0);
 }
