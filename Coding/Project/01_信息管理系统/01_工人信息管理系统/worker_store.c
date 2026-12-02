@@ -1,3 +1,6 @@
+#ifndef _WIN32
+#define _POSIX_C_SOURCE 200809L
+#endif
 #define _CRT_SECURE_NO_WARNINGS
 #include "worker.h"
 
@@ -6,7 +9,10 @@
 #include <stdlib.h>
 #include <string.h>
 #ifdef _WIN32
+#include <fcntl.h>
+#include <io.h>
 #include <share.h>
+#include <sys/stat.h>
 #include <windows.h>
 #else
 #include <sys/file.h>
@@ -95,6 +101,25 @@ int load_roster(const char *path, Roster *roster)
     return ok;
 }
 
+static FILE *create_temporary(const char *name)
+{
+#ifdef _WIN32
+    int fd = _open(name, _O_CREAT | _O_EXCL | _O_WRONLY | _O_BINARY, _S_IREAD | _S_IWRITE);
+    if (fd == -1)
+        return NULL;
+    FILE *stream = _fdopen(fd, "wb");
+    if (!stream) {
+        int problem = errno;
+        _close(fd);
+        remove(name);
+        errno = problem;
+    }
+    return stream;
+#else
+    return fopen(name, "wbx");
+#endif
+}
+
 int save_roster(const char *path, const Roster *roster)
 {
     /* Exclusive creation also protects an unrelated file with this suffix. */
@@ -106,7 +131,7 @@ int save_roster(const char *path, const Roster *roster)
         tmp = side_path(path, suffix);
         if (!tmp)
             return 0;
-        out = fopen(tmp, "wbx");
+        out = create_temporary(tmp);
         if (!out) {
             int problem = errno;
             free(tmp);
