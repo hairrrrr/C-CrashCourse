@@ -1,62 +1,55 @@
-#define _CRT_SECURE_NO_WARNINGS 1
+#include "bsearch.h"
 
-#include<stdio.h>
+#include <stddef.h>
 
-// 数组法（不对称边界）
-int* bsearch(int* arr, int n, int key) {
-	
-	//对于不对称边界来说，mid 的取值为 lo <= mid < hi
-	int lo = 0;
-	int hi = n;
+int *search_half_open(int *values, int n, int key)
+{
+    int lo = 0, hi = n;
 
-	while (lo < hi) {
-		int mid = (lo + hi) / 2;
-		if (arr[mid] > key)
-			hi = mid;
-		else if (arr[mid] < key)
-			lo = mid + 1;
-		else
-			return arr + mid;
-	}
-
-	return NULL;
+    while (lo < hi) {
+        int mid = lo + (hi - lo) / 2;
+        if (values[mid] < key)
+            lo = mid + 1;
+        else if (values[mid] > key)
+            hi = mid;
+        else
+            return &values[mid];
+    }
+    return NULL;
 }
 
-// 指针法（不对称边界）
-int* bsearch(int* arr, int n, int key) {
+int *search_by_pointer(int *values, int n, int key)
+{
+    if (n <= 0)
+        return NULL;
 
-	int* lo = arr;
-	int* hi = arr + n;
-
-	while (lo < hi) {
-		int* mid = lo + ((hi - lo)>>2); //指针的加法是没有意义的
-		if (*mid > key)
-			hi = mid;
-		else if (*mid < key)
-			lo = mid + 1;
-		else
-			return mid;
-	}
-
-	return NULL;
+    int *lo = values, *hi = values + n;
+    while (lo < hi) {
+        int *mid = lo + (hi - lo) / 2;
+        if (*mid < key)
+            lo = mid + 1;
+        else if (*mid > key)
+            hi = mid;
+        else
+            return mid;
+    }
+    return NULL;
 }
 
-// 数组法（对称边界）
-int* bsearch(int* arr, int n, int key) {
+int *search_closed(int *values, int n, int key)
+{
+    if (n <= 0)
+        return NULL;
 
-	//对于对称边界来说，mid 的取值为 lo <= mid <= hi
-	int lo = 0;
-	int hi = n - 1;
-
-	while (lo <= hi) {
-		int mid = (lo + hi) / 2;
-		if (arr[mid] > key)
-			hi = mid + 1;
-		else if (arr[mid] < key)
-			lo = mid + 1;
-		else
-			return arr + mid;
-	}
-
-	return NULL;
+    int lo = 0, hi = n - 1;
+    while (lo <= hi) {
+        int mid = lo + (hi - lo) / 2;
+        if (values[mid] < key)
+            lo = mid + 1;
+        else if (values[mid] > key)
+            hi = mid - 1;
+        else
+            return &values[mid];
+    }
+    return NULL;
 }
