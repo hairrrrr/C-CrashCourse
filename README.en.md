@@ -10,13 +10,12 @@ Starting from the first C program, learn the language rules by chapter, and then
 
 <div align="center">
     <a href="#"> <img src="https://img.shields.io/badge/language-C-orange"></a>
-    <a href="#get"> <img src="https://img.shields.io/badge/%E5%BE%AE%E4%BF%A1%E5%85%AC%E4%BC%97%E5%8F%B7-%E4%B8%8D%E4%BC%9A%E7%BC%96%E7%A8%8B%E7%9A%84%E7%A8%8B%E5%BA%8F%E5%9C%86-blue"></a>
 </div>
 
 <br>
 
 <div align="center">
-    <img src="https://hairrrrr.github.io/assets/logo.png" width="200px">
+    <img src="./img/logo/logo.png" width="200px">
 </div>
 
 <br>
@@ -38,7 +37,7 @@ When republishing an article, include a visible link to its source at the top.
 3. [Classic practice questions](#practice)
 4. [Mini games](#game)
 5. [Course design](#exam)
-6. [The reference books listed by the author](#get)
+6. [References and further reading](#course-references)
 7. [Build and browse the course examples](./Coding/readme.en.md)
 
 </div>
@@ -188,8 +187,8 @@ This part comes from "C Programming Pitfalls and Defects". After reading this bo
 
 <div id="exam">
 
-- Address book (based on file) · [Source](./Coding/Project/02_通讯录) · [Author's explanation](https://mp.weixin.qq.com/s/qC0o0Gd7fxFGaCpbJKPdBQ)
-- Worker Information Management System (based on files) · [Personnel records project](./Coding/Project/01_%E4%BF%A1%E6%81%AF%E7%AE%A1%E7%90%86%E7%B3%BB%E7%BB%9F/01_%E5%B7%A5%E4%BA%BA%E4%BF%A1%E6%81%AF%E7%AE%A1%E7%90%86%E7%B3%BB%E7%BB%9F/README.en.md) · [Author's explanation](https://mp.weixin.qq.com/s/qen0ub82GCcF4s7RiE0C0A)
+- Address book (based on file) · [Source](./Coding/Project/02_通讯录)
+- Worker Information Management System (based on files) · [Personnel records project](./Coding/Project/01_%E4%BF%A1%E6%81%AF%E7%AE%A1%E7%90%86%E7%B3%BB%E7%BB%9F/01_%E5%B7%A5%E4%BA%BA%E4%BF%A1%E6%81%AF%E7%AE%A1%E7%90%86%E7%B3%BB%E7%BB%9F/README.en.md)
 
 
 </div>
@@ -197,7 +196,10 @@ This part comes from "C Programming Pitfalls and Defects". After reading this bo
 <br>
 
 
-## References
+<a id="course-references"></a>
+
+## References and further reading
+
 The following authors, teachers, and websites have contributed to this work, and we would like to thank them, regardless of order.
 - Zhejiang University · Weng Kai mooc
 - "C Programming Language - Modern Approaches"
@@ -207,22 +209,8 @@ The following authors, teachers, and websites have contributed to this work, and
 - www.cppreference.com
 - www.cplusplus.com
 
+Additional reading
 
-## Free access to classic C language e-books.
-
-<div id="get">
-If there is any infringement, please contact me at shepardwang2020@outlook.com. I will delete the content immediately.
-
-The books listed below have been collected, and this repository continues to add more e-books. If this information is helpful to you, please click a star ~ so that more people can benefit.
-
-- "C Programming Language - Modern Approaches"
-- 《C Primer Plus》
 - 《C Primer Plus Fifth Edition Solutions to Exercises》
-- "C Programming Pitfalls and Defects"
-- "C Expert Programming"
 - "C and Pointers"
 - C Programming (Tan Haoqiang)
-
-**Follow the author's WeChat account, 不会编程的程序圆**, and send **cbook** to receive the link.
-
-</div>
