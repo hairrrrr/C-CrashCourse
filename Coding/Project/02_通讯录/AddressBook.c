@@ -83,7 +83,6 @@ PRIVATE void SaveBook(AddressBook* address_book) {
 int Menu(void) {
 	printf("\n\n\n\n\n\t\t\t\t\t\t AddressBook Management System\n");
 	printf("\t\t\t\t\t\t     @author：Shepard Wang \n");
-	printf("\t\t\t\t\t\033[0;42m 代码详细注释以及讲解见公众号：不会编程的程序圆 \033[0m \n");
 	printf("\t\t\t\t\t\t    ======================\n");
 	printf("\t\t\t\t\t\t    ***     0.退出     ***\n");
 	printf("\t\t\t\t\t\t    ***  1.新增联系人  ***\n");
