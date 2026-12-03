@@ -247,6 +247,4 @@ Using malloc allows creating arrays whose size can be changed at runtime.
 A:√
 B:❌
 
-To see the answer, please reply in the background: **2020 0204**. See the answer!
-***
-Welcome everyone to communicate and discuss with me!
+To check your reasoning, consider what happens if allocation fails and the program dereferences a null pointer. For the second question, distinguish an element count from a byte count. For resizing an allocation, see [Managing dynamic memory](./动态内存管理.en.md).

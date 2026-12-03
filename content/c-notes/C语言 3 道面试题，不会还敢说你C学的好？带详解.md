@@ -24,13 +24,13 @@ a = -1, b = -1, c = 255
 ```
 
 
-![img](https://imgconvert.csdnimg.cn/aHR0cHM6Ly9waWM0LnpoaW1nLmNvbS84MC92Mi03MWJmOTFkMjAxYzc5NDE5MjNiNjlkZDNjYjdjNjE3Y183MjB3LnBuZw?x-oss-process=image/format,png)
+本例假设一个字节有 8 位，且普通 `char` 带符号。将 `-1` 赋给 `a` 和 `b` 后，两者的值都是 `-1`。传给 `printf` 时，两者都提升为值为 `-1` 的 `int`。
 
 
-signed char 与 char 表示同一种类型，原理一样
+普通 `char` 的符号性由实现决定。如果它是无符号的，第一个输出值会变成 255。
 
 
-![img](https://imgconvert.csdnimg.cn/aHR0cHM6Ly9waWM0LnpoaW1nLmNvbS84MC92Mi05Y2YwM2M0MjlkNDQyZWJjNjE3YzZlNDZhMjc4NzVmMV83MjB3LnBuZw?x-oss-process=image/format,png)
+对于 `unsigned char c`，转换按 256 取模：`-1 + 256 = 255`。这里的 `int` 可以表示 255，传参时的整数提升保留该值，所以第三项打印 255。
 
 
 ### 问题 2
@@ -87,4 +87,4 @@ printf("a = %u, b = %u\n", a, b);
 
 ### 推荐阅读：
 
-[给你三个必须要学C语言的理由！](https://blog.csdn.net/qq_44954010/article/details/104334319)
+[为什么学习 C](./C%20语言还值得学习吗？C%20语言会过时吗？C%20语言解惑.md)

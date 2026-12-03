@@ -98,7 +98,6 @@ int main(void) {
 }
 ```
 后面还会继续详细讲解 这部分知识。可以自行思考一下，也可以查阅资料看看。
-我做了一个便于理解的图示，如果现在就想看，在公众号回复[0206]查看。
 
 *为了减少冗余，下面的程序我只写 main 函数部分，
 但是在你写程序到时候你要记得引用头文件 string.h*
@@ -206,8 +205,7 @@ int main() {
 const 的作用是什么？
 简单来说，如果你不希望这个函数改变你传入的数组，const 具有保护作用，使得 strlen 函数内部无法改变 str 数组每个元素的值。
 
-const详解可以参考这篇文章：
-[点击查看](https://mp.weixin.qq.com/s/Fc-sAgpXmJ1eVKufZCvN8A)
+[数组赋值与 const](./两个数组为何不能赋值.md)
 
 #### mystrlen
 mystrlen 的写法有很多，如果你的编译器是 VS，你甚至可以直接看编译器是如何去写的。
@@ -366,8 +364,7 @@ int main() {
 ```
 上面的 mystrcmp  看着很笨，当然是可以改进的。
 自己思考一下。
-答案放在了我的GitHub上。[点击查看](https://github.com/hairrrrr/C-CrashCourse/tree/master/C%20Crash%20Course/13%20String/Prelesson/code/mystrcmp)
-对你有帮助，麻烦给我点个小星星哦，方便下次查看。
+[对照本题的字符串比较实现](../../Coding/C_Mooc/01%20Examples/常见字符串函数/mystrcmp/mystrcmp.c)
 如果你有更好的解法，欢迎 pull request ！
 
 ![胜利在望！](https://img-blog.csdnimg.cn/20200208174239803.jpg)
@@ -491,7 +488,7 @@ char* mystrcpy(char* str1, char* str2) {
 	assert(str1 != NULL && str2 != NULL);
 	assert(strlen(str1) >= strlen(str2));
 
-	//核心代码从这里开始， 上面的不懂可以加QQ群问我（群在我公众号关注回复的消息里）
+	// Keep the start of the destination for the return value.
 	char* after = str1;
 
 	while (*str1++ = *str2++);
@@ -630,10 +627,7 @@ int main() {
 具体使用有机会再总结吧。
 
 ***
-**更多精彩内容：**
-
-[指针入门](https://mp.weixin.qq.com/s/0DD10hQQ4411ycbKSpghTw)
-[你不知道的素数判断方法](https://mp.weixin.qq.com/s/T-ovU-PIunKFrgH1ZVLOLw)
+[指针复习](../c-review/5-指针.md)
 
 
 参考资料：cppreference.com

@@ -2,9 +2,6 @@
 
 [English](./C%E8%AF%AD%E8%A8%80%20%E6%96%87%E4%BB%B6%20%E7%9C%8B%E8%BF%99%E4%B8%80%E7%AF%87%E5%B0%B1%E5%A4%9F%E4%BA%86.en.md)
 
-**想看更好排版，可以看原文**
-[点击看原文](https://mp.weixin.qq.com/s/H1Yp5miEf8NP4HdP8OECqg)
-
 ![本节思维导图](https://img-blog.csdnimg.cn/20200212165510350.jpg?x-oss-process=image/watermark,type_ZmFuZ3poZW5naGVpdGk,shadow_10,text_aHR0cHM6Ly9ibG9nLmNzZG4ubmV0L3FxXzQ0OTU0MDEw,size_16,color_FFFFFF,t_70)
 ### 文件
 #### 格式化的输入输出
@@ -424,10 +421,7 @@ else {
 ###### 程序演示
 现在我们想将学生的信息以二进制文本写入到 student.data 文件中
 
-应该如何写这个程序呢？
-
-关注公众号: 不会编程的程序圆  回复[0212 1]
-获取程序演示以及程序的详细注释！
+[查看写入学生记录的实现](../../Coding/C_Mooc/01%20Examples/输入%26输出/binary%20file/fwrite/student%20information/write.c)
 
 #### ftell
 >`long ftell( FILE *stream );`
@@ -478,10 +472,7 @@ else {
 ###### 程序演示
 上面一个程序我们将学生信息以二进制形式写入到了 student.data 文件中
 
-如何打开这个二进制文件呢？
-
-关注公众号: 不会编程的程序圆  回复[0212 1]
-获取程序演示以及程序的详细注释！
+[查看读取学生记录的实现](../../Coding/C_Mooc/01%20Examples/输入%26输出/binary%20file/fwrite/student%20information/read.c)
 
 ###### 可移植性
 这一节，我们看了到各种比较复杂的函数，

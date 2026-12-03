@@ -433,7 +433,12 @@ int main(void)
 ```
 
 
-![在这里插入图片描述](https://img-blog.csdnimg.cn/20200306012612708.png?x-oss-process=image/watermark,type_ZmFuZ3poZW5naGVpdGk,shadow_10,text_aHR0cHM6Ly9ibG9nLmNzZG4ubmV0L3FxXzQ0OTU0MDEw,size_16,color_FFFFFF,t_70)
+| 表达式 | 求值时的指针或字符串 | 输出 |
+| --- | --- | --- |
+| `**++cpp` | `cpp = cp + 1` | `POINT` |
+| `*--*++cpp + 3` | `cpp = cp + 2`, `cp[2] = c` | `ER` |
+| `*cpp[-2] + 3` | `*cp[0] = c[3]` | `ST` |
+| `cpp[-1][-1] + 1` | `cp[1][-1] = c[1]` | `EW` |
 
 
 单目运算符从右向左依次运算。

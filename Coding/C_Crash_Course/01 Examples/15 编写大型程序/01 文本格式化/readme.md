@@ -44,7 +44,11 @@ variety of environments. -- Dennis M. Ritchie
 
 最后用 justify.c 包含 main 函数
 
-![](./重定向.png)
+在 Windows 命令提示符中，将 `justify.exe` 和 `quote.txt` 放在同一目录。下面的命令从样本文本读入段落，把排版结果写入 `formatted.txt`。
+
+```bat
+justify.exe < quote.txt > formatted.txt
+```
 
 ## 源文件
 

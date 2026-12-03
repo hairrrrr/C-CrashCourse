@@ -10,13 +10,12 @@
 
 <div align="center">
     <a href="#"> <img src="https://img.shields.io/badge/language-C-orange"></a>
-    <a href="#get"> <img src="https://img.shields.io/badge/%E5%BE%AE%E4%BF%A1%E5%85%AC%E4%BC%97%E5%8F%B7-%E4%B8%8D%E4%BC%9A%E7%BC%96%E7%A8%8B%E7%9A%84%E7%A8%8B%E5%BA%8F%E5%9C%86-blue"></a>
 </div>
 
 <br>
 
 <div align="center">
-    <img src="https://hairrrrr.github.io/assets/logo.png" width="200px">
+    <img src="./img/logo/logo.png" width="200px">
 </div>
 
 <br>
@@ -38,7 +37,7 @@
 3. [经典练习题](#practice)
 4. [小游戏](#game)
 5. [课程设计](#exam)
-6. [作者列出的参考书](#get)
+6. [参考资料与书目](#course-references)
 7. [按目录浏览示例源码](./Coding/readme.md)
 
 </div>
@@ -188,8 +187,8 @@ C 语言初阶和进阶的内容来自我的博客
 
 <div id="exam">
 
-- 通讯录（基于文件） · [源码](./Coding/Project/02_通讯录) · [作者讲解](https://mp.weixin.qq.com/s/qC0o0Gd7fxFGaCpbJKPdBQ)
-- 工人信息管理系统（基于文件） · [源码和运行说明](./Coding/Project/01_信息管理系统/01_工人信息管理系统/README.md) · [作者讲解](https://mp.weixin.qq.com/s/qen0ub82GCcF4s7RiE0C0A)
+- 通讯录（基于文件） · [源码](./Coding/Project/02_通讯录)
+- 工人信息管理系统（基于文件） · [源码和运行说明](./Coding/Project/01_信息管理系统/01_工人信息管理系统/README.md)
 
 
 </div>
@@ -197,7 +196,10 @@ C 语言初阶和进阶的内容来自我的博客
 <br>
 
 
-## 参考资料
+<a id="course-references"></a>
+
+## 参考资料与书目
+
 以下排名不分先后，感谢这些优秀的作者，老师和网站。
 - 浙大·翁恺 mooc
 - 《C 语言程序设计——现代方法》
@@ -207,22 +209,8 @@ C 语言初阶和进阶的内容来自我的博客
 - www.cppreference.com
 - www.cplusplus.com
 
+延伸阅读
 
-## 免费获取 C 语言必读经典电子书
-
-<div id="get">
-如果侵权，请联系我的邮箱 shepardwang2020@outlook.com，我会第一时间删除
-
-下面的书已经收集，并且本仓库还在持续增加电子书。如果对你有帮助，请点一个 star ~ ，让更多的人获得帮助。
-
-- 《C 语言程序设计——现代方法》
-- 《C Primer Plus》
 - 《C primer Plus 第五版课后习题答案》
-- 《C 陷阱与缺陷》
-- 《C 专家编程》
 - 《C 和 指针》
 - 《C 程序设计》（谭浩强）
-
-获取方式：**关注微信公众号【不会编程的程序圆】** ，后台回复  **【cbook】** ，即可获得下载链接
-
-</div>
