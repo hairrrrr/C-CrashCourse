@@ -44,7 +44,11 @@ Output each line to create line.h and line.c.
 
 Finally, use justify.c to include main in the function.
 
-![](./重定向.png)
+In Windows Command Prompt, place `justify.exe` and `quote.txt` in the same directory. This command reads the sample paragraph and writes the formatted output to `formatted.txt`.
+
+```bat
+justify.exe < quote.txt > formatted.txt
+```
 
 ## Source files
 

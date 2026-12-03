@@ -433,7 +433,12 @@ int main(void)
 ```
 
 
-![Insert picture description here](https://img-blog.csdnimg.cn/20200306012612708.png?x-oss-process=image/watermark,type_ZmFuZ3poZW5naGVpdGk,shadow_10,text_aHR0cHM6Ly9ibG9nLmNzZG4ubmV0L3FxXzQ0OTU0MDEw,size_16,color_FFFFFF,t_70)
+| Expression | Pointer or string used | Output |
+| --- | --- | --- |
+| `**++cpp` | `cpp = cp + 1` | `POINT` |
+| `*--*++cpp + 3` | `cpp = cp + 2`, `cp[2] = c` | `ER` |
+| `*cpp[-2] + 3` | `*cp[0] = c[3]` | `ST` |
+| `cpp[-1][-1] + 1` | `cp[1][-1] = c[1]` | `EW` |
 
 
 The unary operator operates from right to left in sequence.

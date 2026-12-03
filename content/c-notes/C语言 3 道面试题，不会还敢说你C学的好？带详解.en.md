@@ -24,13 +24,13 @@ a = -1, b = -1, c = 255
 ```
 
 
-![img](https://imgconvert.csdnimg.cn/aHR0cHM6Ly9waWM0LnpoaW1nLmNvbS84MC92Mi03MWJmOTFkMjAxYzc5NDE5MjNiNjlkZDNjYjdjNjE3Y183MjB3LnBuZw?x-oss-process=image/format,png)
+This example assumes 8-bit bytes and signed plain `char`. Both `a` and `b` hold `-1`. Passing either to `printf` promotes it to an `int` with the value `-1`.
 
 
-signed, char, and char represent the same type, with the same principle.
+The implementation chooses whether plain `char` is signed. If it is unsigned, the first printed value becomes 255.
 
 
-![img](https://imgconvert.csdnimg.cn/aHR0cHM6Ly9waWM0LnpoaW1nLmNvbS84MC92Mi05Y2YwM2M0MjlkNDQyZWJjNjE3YzZlNDZhMjc4NzVmMV83MjB3LnBuZw?x-oss-process=image/format,png)
+For `unsigned char c`, conversion wraps modulo 256. Adding 256 to −1 gives 255. Here `int` can represent 255, so integer promotion preserves the value and the third field prints 255.
 
 
 ### Problem 2
