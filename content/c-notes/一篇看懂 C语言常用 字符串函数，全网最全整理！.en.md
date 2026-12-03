@@ -98,7 +98,6 @@ int main(void) {
 }
 ```
 This part of the knowledge will be explained in more detail later. You can think about it yourself or look up some materials for more information.
-I have created a diagram that is easy to understand. If you want to see it now, reply [0206] in the official account.
 
 To reduce redundancy, I only write the function part of main in the following program.
 But when you write the program, remember to reference the header file, string.h *
@@ -206,8 +205,7 @@ Finally, for `strnlen_s `, if strsz < strarray_size **,** directly returns strsz
 What is the purpose of const?
 Simply put, if you don't want this function to modify the array you pass, the const type provides a safeguard, preventing the strlen function from changing the values of each element in the str array.
 
-For details of const, please refer to this article:
-[Click to view](https://mp.weixin.qq.com/s/Fc-sAgpXmJ1eVKufZCvN8A)
+[Array assignment and const](./两个数组为何不能赋值.en.md)
 
 #### mystrlen
 There are many ways to write mystrlen. If you are using VS, you can even directly see how the compiler writes it.
@@ -366,8 +364,7 @@ int main() {
 ```
 The above mystrcmp seems quite rudimentary, and of course, it can be improved.
 Think about it yourself.
-The answer is placed on my GitHub. [Click to view](https://github.com/hairrrrr/C-CrashCourse/tree/master/C%20Crash%20Course/13%20String/Prelesson/code/mystrcmp)
-It's helpful to you. Please give me a little star so that I can check it next time.
+[Compare the string-comparison implementation](../../Coding/C_Mooc/01%20Examples/常见字符串函数/mystrcmp/mystrcmp.c)
 If you have a better solution, feel free to submit a pull request!
 
 ![Victory is in sight!](https://img-blog.csdnimg.cn/20200208174239803.jpg)
@@ -491,7 +488,7 @@ char* mystrcpy(char* str1, char* str2) {
 	assert(str1 != NULL && str2 != NULL);
 	assert(strlen(str1) >= strlen(str2));
 
-	//The core code starts here. If you don't understand anything, you can join the QQ group to ask me questions (join the group on my official account and follow the messages I send).
+	// Keep the start of the destination for the return value.
 	char* after = str1;
 
 	while (*str1++ = *str2++);
@@ -630,10 +627,7 @@ Actually, this is just a basic concept at the beginner level. To truly learn it,
 We'll summarize the specific usage later.
 
 ***
-More exciting content about **:**
-
-[Introduction to Pointers](https://mp.weixin.qq.com/s/0DD10hQQ4411ycbKSpghTw)
-[Prime number judgment method you don't know](https://mp.weixin.qq.com/s/T-ovU-PIunKFrgH1ZVLOLw)
+[Pointer review](../c-review/5-指针.en.md)
 
 
 Reference material: cppreference.com

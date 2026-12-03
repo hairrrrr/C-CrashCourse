@@ -25,7 +25,7 @@ Program description for **:**
 
   rand <stdlib.h>
 
-  These three functions combined can perform this function. The principle is explained in my other article: 【Random Number Generator】.
+  These functions work together. The [number-guessing example](../../../../../content/c-games/猜数字.en.md) shows how to seed the generator with the current time and then draw a number.
 
 - The generated random numbers must be between 0 ~ 3 and 0 ~ 13:
 

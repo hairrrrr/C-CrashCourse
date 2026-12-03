@@ -2,9 +2,6 @@
 
 [简体中文](./C%E8%AF%AD%E8%A8%80%20%E6%96%87%E4%BB%B6%20%E7%9C%8B%E8%BF%99%E4%B8%80%E7%AF%87%E5%B0%B1%E5%A4%9F%E4%BA%86.md)
 
-**If you want better formatting, you can read the original text**
-[Click to see the original text.](https://mp.weixin.qq.com/s/H1Yp5miEf8NP4HdP8OECqg)
-
 ![Mind map of this section](https://img-blog.csdnimg.cn/20200212165510350.jpg?x-oss-process=image/watermark,type_ZmFuZ3poZW5naGVpdGk,shadow_10,text_aHR0cHM6Ly9ibG9nLmNzZG4ubmV0L3FxXzQ0OTU0MDEw,size_16,color_FFFFFF,t_70)
 ### Files
 #### Formatted input/output
@@ -424,10 +421,7 @@ If successful, it returns the number of objects read (<= count); if failed, it r
 ###### Program demonstration
 Now we want to write the information of students as binary text into the student.data file.
 
-How should this program be written?
-
-Follow the official account: "Programmers who can't program" at [0212 1]
-Obtain the program demonstration and detailed comments on the program!
+[Inspect the student-record writer](../../Coding/C_Mooc/01%20Examples/输入%26输出/binary%20file/fwrite/student%20information/write.c)
 
 #### ftell
 >`long ftell( FILE *stream );`
@@ -478,10 +472,7 @@ Its meaning is to move the fp pointer 100 bytes from the file header.
 ###### Program demonstration
 In the above program, we write student information in binary format to the student.data file.
 
-How do I open this binary file?
-
-Follow the official account: "Programmers who can't program" at [0212 1]
-Obtain the program demonstration and detailed comments on the program!
+[Inspect the student-record reader](../../Coding/C_Mooc/01%20Examples/输入%26输出/binary%20file/fwrite/student%20information/read.c)
 
 ###### Portability
 In this section, we have looked at various relatively complex functions.

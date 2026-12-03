@@ -87,4 +87,4 @@ printf("a = %u, b = %u\n", a, b);
 
 ### Recommended reading:
 
-[Here are three reasons why you must learn C language!](https://blog.csdn.net/qq_44954010/article/details/104334319)
+[Why learn C?](./C%20语言还值得学习吗？C%20语言会过时吗？C%20语言解惑.en.md)
